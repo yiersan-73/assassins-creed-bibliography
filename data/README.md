@@ -11,7 +11,7 @@ This directory contains the open, sanitized snapshot exported from the **[Zotero
 
 ## Copyright & Privacy Safeguards
 
-- **Bibliographic Metadata (CC0 1.0)**: Titles, authors, editors, publication years, venues, publishers, volume/issue/pages, and DOI/URL identifiers are factual metadata derived from OpenAlex and Crossref.
+- **Bibliographic Metadata (CC0 1.0)**: Titles, authors, editors, publication years, venues, publishers, volume/issue/pages, and DOI/URL identifiers are factual metadata aggregated from OpenAlex, OpenAIRE, HAL, DataCite, DiGRA, DOAJ, CiNii, CNKI exports, and Crossref.
 - **Curated Taxonomy & AI Triage Summaries (CC BY 4.0)**: Four-dimensional collection assignments (`Games`, `Subjects`, `Topics`, `Languages`), controlled tags, and original English `ai_summary` annotations.
 - **Zero Publisher Abstracts or Full Texts**: Original `abstractNote` text and PDF attachments are strictly stripped from all downloadable files to respect publisher copyright. Always verify claims against the original full text before citing.
 - **Zero Personal Credentials**: Internal Zotero user IDs and `createdByUser` fields are never exported.

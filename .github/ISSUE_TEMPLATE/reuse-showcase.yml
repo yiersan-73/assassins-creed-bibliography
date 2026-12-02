@@ -1,0 +1,43 @@
+name: "Submit a Community Reuse Showcase / 提交跨学科复用案例"
+description: "Built an academic bibliography for another research domain using this open pipeline? Share it to be featured in the README!"
+title: "[Showcase] "
+labels: ["showcase"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        If you adapted `domain_config.json`, `taxonomy.json`, and this curation pipeline for another field (e.g., Film Studies, Digital Heritage, STS, Area Studies), share your project below! Verified community examples will be showcased in our README.
+  - type: input
+    id: project-name
+    attributes:
+      label: "Project / Bibliography Name (项目名称)"
+      placeholder: "e.g., Digital Dunhuang Open Bibliography"
+    validations:
+      required: true
+  - type: input
+    id: research-topic
+    attributes:
+      label: "Research Domain / Topic (学科领域或研究主题)"
+      placeholder: "e.g., Digital Humanities & Dunhuang Conservation"
+    validations:
+      required: true
+  - type: textarea
+    id: project-links
+    attributes:
+      label: "Links (GitHub Repo / Zotero Group / Live Web Catalog)"
+      placeholder: |
+        - GitHub: https://github.com/...
+        - Web Catalog: https://...
+        - Zotero Group: https://www.zotero.org/groups/...
+    validations:
+      required: true
+  - type: input
+    id: scale-and-sources
+    attributes:
+      label: "Catalog Size & Sources Used (收录规模与数据源，可选)"
+      placeholder: "e.g., 320 works via OpenAlex + HAL + local CNKI RIS exports"
+  - type: textarea
+    id: highlights
+    attributes:
+      label: "Taxonomy & Customization Highlights (分类维度与定制经验，可选)"
+      placeholder: "Anything interesting about your taxonomy dimensions, prompt rules, or multilingual workflow?"

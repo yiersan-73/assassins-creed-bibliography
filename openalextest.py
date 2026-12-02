@@ -303,7 +303,8 @@ def sanitize_publication_title(
 
     # 2. Detect dirty placeholders, eBook wrappers, or aggregator names and recover via Crossref DOI
     invalid_placeholders = {
-        "null", "undefined", "none", "n/a", "unknown", "untitled", "placeholder", "nan", "-"
+        "null", "undefined", "none", "n/a", "unknown", "untitled", "placeholder", "nan", "-",
+        ":none", ":unkn", ":unav", ":unal", ":tba", ":etal", "(:unkn) unknown",
     }
     aggregator_prefixes = (
         "doaj (", "la referencia", "dialnet", "dergipark", "cairn.info", "zenodo", "hal", "diva ", "diva -"
@@ -539,6 +540,8 @@ def build_runtime_config(
 
     search_phrases = [str(p).strip() for p in (domain_cfg.get("search_phrases") or []) if str(p).strip()]
     search_phrases_norm = [normalize_text(p) for p in search_phrases if normalize_text(p)]
+    multi_phrases = [str(p).strip() for p in (domain_cfg.get("multilingual_search_phrases") or []) if str(p).strip()]
+    multi_phrases_norm = [normalize_text(p) for p in multi_phrases if normalize_text(p)]
     topic_name = str(domain_cfg.get("topic_name") or "Target Topic").strip()
     entities = [str(e).strip() for e in (domain_cfg.get("entities") or ([topic_name] if topic_name else [])) if str(e).strip()]
     perspectives = [str(p).strip() for p in (domain_cfg.get("perspectives") or []) if str(p).strip()]
@@ -550,6 +553,8 @@ def build_runtime_config(
         "bot_name": str(domain_cfg.get("bot_name") or "Academic_Literature_Bot/1.0").strip(),
         "search_phrases": search_phrases,
         "search_phrases_norm": search_phrases_norm,
+        "multilingual_search_phrases": multi_phrases,
+        "multilingual_search_phrases_norm": multi_phrases_norm,
         "prefix_strip_regex": str(domain_cfg.get("prefix_strip_regex") or "").strip(),
         "seed_queries": seed_queries,
         "entities": entities,
@@ -576,6 +581,8 @@ TOPIC_DOMAIN: str = _RUNTIME["topic_domain"]
 BOT_NAME: str = _RUNTIME["bot_name"]
 SEARCH_PHRASES: List[str] = _RUNTIME["search_phrases"]
 SEARCH_PHRASES_NORM: List[str] = _RUNTIME["search_phrases_norm"]
+MULTILINGUAL_SEARCH_PHRASES: List[str] = _RUNTIME["multilingual_search_phrases"]
+MULTILINGUAL_SEARCH_PHRASES_NORM: List[str] = _RUNTIME["multilingual_search_phrases_norm"]
 PREFIX_STRIP_REGEX: str = _RUNTIME["prefix_strip_regex"]
 SEED_QUERIES: List[str] = _RUNTIME["seed_queries"]
 ENTITIES: List[str] = _RUNTIME["entities"]
@@ -685,6 +692,21 @@ def save_search_state(next_index: int, dry_queries: dict) -> None:
 # ==========================================
 # 6. Strict Academic Pre-Filter Pipeline
 # ==========================================
+def is_venue_blocked(venue_lower: str, blocked_venues: Optional[List[str]] = None) -> bool:
+    """Return True if a lowercased venue hits the blocklist (using word boundaries for short ASCII tokens like 'ign')."""
+    if not venue_lower:
+        return False
+    for bv in (blocked_venues if blocked_venues is not None else BLOCKED_VENUES):
+        if not bv:
+            continue
+        if len(bv) <= 4 and bv.isascii() and bv.isalpha():
+            if re.search(rf"\b{re.escape(bv)}\b", venue_lower):
+                return True
+        elif bv in venue_lower:
+            return True
+    return False
+
+
 def is_strictly_academic(work_data: dict, abstract: str) -> bool:
     if not isinstance(work_data, dict):
         return False
@@ -707,7 +729,7 @@ def is_strictly_academic(work_data: dict, abstract: str) -> bool:
         source = {}
     raw_venue = source.get("display_name") or ""
     venue_lower = (raw_venue if isinstance(raw_venue, str) else str(raw_venue)).lower()
-    if BLOCKED_VENUES and any(bv in venue_lower for bv in BLOCKED_VENUES):
+    if is_venue_blocked(venue_lower):
         return False
 
     if BLOCKED_AUTHORS:
@@ -863,6 +885,8 @@ _GENERIC_ABSTRACT_LANG_PREFIXES: List[Tuple[re.Pattern, str]] = [
     (re.compile(r"^\s*zusammenfassung\b", re.IGNORECASE), "German"),
     (re.compile(r"^\s*streszczenie\b", re.IGNORECASE), "Polish"),
     (re.compile(r"^\s*riassunto\b", re.IGNORECASE), "Italian"),
+    (re.compile(r"^\s*(?:\u6458\u8981|\u5185\u5bb9\u63d0\u8981|\u6458\s*\u8981)\s*[\uff1a:]?"), "Chinese"),
+    (re.compile(r"^\s*(?:\u8981\u7d04|\u8981\u65e8|\u6284\u9332)\s*[\uff1a:]?"), "Japanese"),
 ]
 
 
@@ -1152,6 +1176,7 @@ def _parse_openalex_work(
 
     raw_abs_idx = work.get("abstract_inverted_index")
     abstract = reconstruct_openalex_abstract(raw_abs_idx) if isinstance(raw_abs_idx, dict) else ""
+    abstract = re.sub(r"^\s*\[\[abstract\]\]\s*", "", abstract, flags=re.IGNORECASE).strip()
 
     if not is_strictly_academic(work, abstract):
         return None
@@ -1174,14 +1199,17 @@ def _parse_openalex_work(
         return None
 
     authors = []
+    inst_author_hints = ("\u5927\u5b78", "\u5927\u5b66", "university", "repository", "institute", "college")
     for authorship in (work.get("authorships") or []):
         if not isinstance(authorship, dict):
             continue
         author_obj = authorship.get("author")
-        if isinstance(author_obj, dict):
-            author_name = author_obj.get("display_name") or ""
-            if isinstance(author_name, str) and author_name.strip():
-                authors.append({"name": author_name.strip()})
+        raw_name = (authorship.get("raw_author_name") or "").strip()
+        author_name = (author_obj.get("display_name") or "").strip() if isinstance(author_obj, dict) else ""
+        if raw_name and (not author_name or any(h in author_name.lower() for h in inst_author_hints)):
+            author_name = raw_name
+        if isinstance(author_name, str) and author_name:
+            authors.append({"name": author_name})
 
     primary_loc = work.get("primary_location")
     if not isinstance(primary_loc, dict):
@@ -1690,7 +1718,7 @@ def classify_with_llm(
 classify_with_claude = classify_with_llm
 
 
-def prepare_zotero_item(paper_data: dict, ai_result: dict) -> dict:
+def prepare_zotero_item(paper_data: dict, ai_result: dict, source_tag: Optional[str] = None) -> dict:
     authors = paper_data.get("authors", [])
     creators = []
     seen_creators = set()
@@ -1770,11 +1798,12 @@ def prepare_zotero_item(paper_data: dict, ai_result: dict) -> dict:
     if ROOT_COLLECTION_KEY and ROOT_COLLECTION_KEY not in collections:
         collections.append(ROOT_COLLECTION_KEY)
 
+    resolved_source_tag = (source_tag or paper_data.get("sourceTag") or "#source/openalex").strip()
     zotero_tags = build_canonical_tags(
         relevance=item_relevance,
         doc_type=doc_type,
         collections=collections,
-        source_tag="#source/openalex",
+        source_tag=resolved_source_tag,
     )
 
     clean_title = re.sub(r"\s+", " ", html.unescape(paper_data.get("title") or "Untitled")).strip()

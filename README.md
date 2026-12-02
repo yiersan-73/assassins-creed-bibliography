@@ -2,28 +2,28 @@
 
 English | [简体中文](./README.zh-CN.md)
 
-An open, Zotero-backed scholarly bibliography of **586** curated academic works on *Assassin's Creed* (Game Studies & Digital Humanities), maintained with a reusable OpenAlex + Multi-LLM curation pipeline.
+An open, Zotero-backed scholarly bibliography of **702** curated academic works on *Assassin's Creed* (Game Studies & Digital Humanities), maintained with a reusable multi-source + Multi-LLM curation pipeline.
 
-[![Web Catalog](https://img.shields.io/badge/Web_Catalog-Interactive_Search-2563EB?style=flat-square&logo=githubpages&logoColor=white)](https://yiersan-73.github.io/assassins-creed-bibliography/) [![Open Zotero Library](https://img.shields.io/badge/Zotero_Library-586_Works-CC2936?style=flat-square&logo=zotero&logoColor=white)](https://www.zotero.org/groups/6777746/assassins_creed_research/library) [![Taxonomy](https://img.shields.io/badge/Taxonomy-58_Collections_%7C_32_Tags-2B6CB0?style=flat-square)](https://www.zotero.org/groups/6777746/assassins_creed_research/library) [![Languages](https://img.shields.io/badge/Languages-9_Scholarly_Languages-0D9488?style=flat-square)](https://www.zotero.org/groups/6777746/assassins_creed_research/library) [![Multi-LLM Pipeline](https://img.shields.io/badge/Pipeline-OpenAI_%7C_Claude_%7C_Ollama-10A37F?style=flat-square)](#-automated-curation-pipeline-for-developers) [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24557853-1682D4?style=flat-square&logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.24557853) [![License: MIT](https://img.shields.io/badge/Code_License-MIT-F7DF1E?style=flat-square)](./LICENSE)
+[![Web Catalog](https://img.shields.io/badge/Web_Catalog-Interactive_Search-2563EB?style=flat-square&logo=githubpages&logoColor=white)](https://yiersan-73.github.io/assassins-creed-bibliography/) [![Open Zotero Library](https://img.shields.io/badge/Zotero_Library-702_Works-CC2936?style=flat-square&logo=zotero&logoColor=white)](https://www.zotero.org/groups/6777746/assassins_creed_research/library) [![Taxonomy](https://img.shields.io/badge/Taxonomy-60_Collections_%7C_41_Tags-2B6CB0?style=flat-square)](https://www.zotero.org/groups/6777746/assassins_creed_research/library) [![Languages](https://img.shields.io/badge/Languages-11_Language_Buckets-0D9488?style=flat-square)](https://www.zotero.org/groups/6777746/assassins_creed_research/library) [![Multi-LLM Pipeline](https://img.shields.io/badge/Pipeline-OpenAI_%7C_Claude_%7C_Ollama-10A37F?style=flat-square)](#-automated-curation-pipeline-for-developers) [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24557853-1682D4?style=flat-square&logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.24557853) [![License: MIT](https://img.shields.io/badge/Code_License-MIT-F7DF1E?style=flat-square)](./LICENSE)
 
 > [!TIP]
-> **Looking for papers or writing a literature review? No login or coding needed!** Search 4D facets and copy citations instantly in the **[Interactive Web Catalog](https://yiersan-73.github.io/assassins-creed-bibliography/)**, or browse all 58 folders & 32 tags directly inside the **[Zotero Public Group (586 Works)](https://www.zotero.org/groups/6777746/assassins_creed_research/library)**.
+> **Looking for papers or writing a literature review? No login or coding needed!** Search 4D facets and copy citations instantly in the **[Interactive Web Catalog](https://yiersan-73.github.io/assassins-creed-bibliography/)**, or browse all 60 folders & 41 tags directly inside the **[Zotero Public Group (702 Works)](https://www.zotero.org/groups/6777746/assassins_creed_research/library)**.
 
 ---
 
 ## 📚 Collection Highlights & Coverage
 
-- **Curated Scholarly Scale**: **`586`** verified works (`311` journal articles, `123` theses, `90` book chapters, `36` conference papers, `26` monographs) with **`0`** passing-mention noise.
-- **High Currency**: **`32.6%`** (`191` works) were published between **2024 and 2026**, covering recent entries (*Mirage*, *Shadows*) alongside foundational scholarship.
-- **Citation & Full-Text Ready**: **`100%`** carry abstracts, publication years, and publisher DOI/URL links, enriched via Crossref with `volume`, `issue`, `pages`, `publisher`, and `editor` fields.
+- **Curated Scholarly Scale**: **`702`** verified works (`334` journal articles, `147` theses, `140` book chapters, `53` conference papers, `28` monographs; `401` `core` + `301` `case_study`) with **`0`** passing-mention noise.
+- **High Currency**: **`32.3%`** (`227` works) were published between **2024 and 2026**, covering recent entries (*Mirage*, *Shadows*) alongside foundational scholarship.
+- **Multi-Source & Citation Ready**: Aggregated across **OpenAlex**, **OpenAIRE**, **HAL**, **DataCite**, **DiGRA**, **DOAJ**, **CiNii**, and **CNKI** (`100%` carry verified publication years, publisher DOI/URL links, and concise English `AI Summary` triage notes, enriched via Crossref with `volume`, `issue`, `pages`, `publisher`, and `editor` fields).
 
 ### Top Coverage Snapshot
 
 | Dimension | Highest-Volume Categories | Scale |
 | :--- | :--- | :--- |
-| **Installments** | `Odyssey` (`117`), `Ezio Trilogy` (`106`), `Origins` (`90`), `Unity` (`84`), `AC1` (`79`) | 12 folders |
-| **Research Topics** | `History Memory` (`111`), `Authenticity` (`99`), `Pedagogy` (`92`), `Gender&Race` (`65`) | 19 folders |
-| **Languages** | `English` (`347`), `Portuguese` (`64`), `Spanish` (`50`), `French` (`41`), `German` (`17`) | 9 folders |
+| **Installments** | `Odyssey` (`136`), `Ezio Trilogy` (`121`), `Origins` (`100`), `Unity` (`90`), `AC1` (`84`), `AC3` (`84`) | 12 folders |
+| **Research Topics** | `History Memory` (`151`), `Pedagogy` (`134`), `Authenticity` (`117`), `Gender&Race` (`81`) | 19 folders |
+| **Languages** | `English` (`401`), `Portuguese` (`70`), `French` (`62`), `Spanish` (`57`), `German` (`25`), `Chinese` (`6`), `Japanese` (`1`) | 11 folders |
 
 ### What's Inside Every Record
 
@@ -32,10 +32,10 @@ Each entry in Zotero combines standardized citation fields with AI-assisted tria
 | Zotero Field | Included Content | Research Value |
 | :--- | :--- | :--- |
 | **Citation (`Info`)** | Native `Item Type`, cleaned `Author`/`Editor`, sanitized `Publication`, `Date`, `Volume`, `Issue`, `Pages` | 1-click **APA 7th** / **Chicago** / **GB/T 7714** export |
-| **Full-Text Links** | Verified `DOI` + official publisher, OpenAlex, or Semantic Scholar `URL` | Jump directly to the legal source |
-| **Full Abstract** | Complete original scholarly abstract (`100%` coverage) | Screen relevance without leaving Zotero |
+| **Full-Text Links** | Verified `DOI` + official publisher, OpenAlex, OpenAIRE, HAL, or CNKI `URL` | Jump directly to the legal source |
+| **Abstract** | Original scholarly abstract preserved in Zotero whenever available | Screen relevance without leaving Zotero |
 | **AI Triage (`Extra`)** | `Relevance`, `DocType`, retrieval `Citations`, and a concise **English `AI Summary`** | Skim core findings fast—even for non-English works |
-| **4D Index & Tags** | Cross-mounted `Collections` (`58`) + controlled `Tags` (`rel:*`, `type:*`, `game:*`, `lang:*`) | Intersect folder + tags in seconds |
+| **4D Index & Tags** | Cross-mounted `Collections` (`60`) + controlled `Tags` (`rel:*`, `type:*`, `game:*`, `lang:*`, `#source/*`) | Intersect folder + tags in seconds |
 
 <details>
 <summary>Preview a sample Zotero record (Info + Extra AI Summary)</summary>
@@ -58,12 +58,11 @@ Tags:       Controlled tags (rel:* / type:* / game:* / lang:* / #source/*)
 </details>
 
 <details>
-<summary>Methodology, inclusion criteria & future multi-source roadmap</summary>
+<summary>Methodology, inclusion criteria & multi-source architecture</summary>
 
-- **Current Sources & Maintenance**: Built from **OpenAlex** with **Crossref** bibliographic enrichment and manual quality audits; maintained via ongoing incremental polling (current snapshot: **2026-11**, `586` works).
-- **Inclusion & Filtering Criteria**: Requires an abstract (`≥ 120` chars), passes strict academic pre-filtering (excluding guides, trailers, fan novels, 3D assets, and journal/book index pages), and retains only LLM-verified `core` and `case_study` scholarship (`passing_mention` rejected).
-- **Known Limitations**: Current indexing relies primarily on OpenAlex, so coverage of regional databases and non-DOI monographs is still partial. The `AI Summary` in `Extra` is meant for rapid triage—always verify claims against the original full text before citing.
-- **Planned Multi-Source Expansion**: Future updates plan to integrate additional scholarly platforms—including Chinese databases (**CNKI**, **Wanfang**, **CQVIP**), Japanese academic indexes (**CiNii Research**, **J-STAGE**), Korean/European repositories (**KCI**, **HAL**, **DBLP**), and **Semantic Scholar / Google Scholar** cross-checks—for broader multilingual coverage.
+- **Current Sources & Maintenance**: Built from **OpenAlex** (including multilingual queries and reputable-publisher no-abstract book chapters), **OpenAIRE Graph v2**, **HAL**, **DataCite**, **DiGRA Digital Library**, **DOAJ**, **CiNii Research**, and legal local **CNKI** RefWorks exports, paired with **Crossref** bibliographic enrichment and manual quality audits (current snapshot: **2026-12**, `702` works).
+- **Inclusion & Filtering Criteria**: Passes multi-layer academic pre-filtering (excluding guides, trailers, official tie-in novels, art/puzzle/cookbooks, consumer magazines, 3D assets, and structural index pages), cross-source DOI + strict-title deduplication, and Multi-LLM triage retaining only verified `core` and `case_study` scholarship (`passing_mention` rejected).
+- **Known Limitations**: Coverage of non-DOI regional monographs and paywalled East Asian databases (CNKI/Wanfang/KCI) continues to expand incrementally via manual RIS/RefWorks exports. The `AI Summary` in `Extra` is meant for rapid triage—always verify claims against the original full text before citing.
 
 </details>
 
@@ -83,26 +82,26 @@ Zotero lets you intersect **`1 Folder` + `N Controlled Tags`** for precise, mult
 - **5. Sync to Local Zotero (Word / LaTeX)**: Multi-select items in the read-only Zotero Web Library, click the **Export** icon to download `.ris` or `.bib` (BibTeX), and import them into your own Zotero Desktop for Word/LaTeX citation plugins.
 
 <details>
-<summary>Expand full 4-dimensional taxonomy (58 collections) & 32 controlled tags</summary>
+<summary>Expand full 4-dimensional taxonomy (60 collections) & 41 controlled tags</summary>
 
 ### Four-Dimensional Collection Tree (`taxonomy.json`)
 
-> `58` collections total = `1` root collection + `4` dimension folders + `53` leaf subcollections below.
+> `60` collections total = `1` root collection + `4` dimension folders + `55` leaf subcollections below.
 
 | Dimension | Count | Included Subcollections |
 | :--- | :---: | :--- |
 | **Games** | 12 | `AC1`, `Ezio Trilogy`, `AC3`, `Black Flag`, `Unity`, `Syndicate`, `Origins`, `Odyssey`, `Valhalla`, `Mirage`, `Shadows`, `Other games` |
 | **Subjects** | 13 | `History`, `Education`, `Games studies`, `Narrative`, `Media&Adaptation Studies`, `Identity`, `Culture`, `Architecture`, `Heritage`, `Tourism&Spatial Studies`, `Religious Studies`, `Linguistics&Localization`, `Other subjects` |
 | **Topics** | 19 | `History Memory`, `Authenticity`, `Game-Based Learning & Pedagogy`, `Gender&Race`, `Game mechanism`, `Transmedia Adaptation`, `Player Experience & Affect`, `Power&Ideology`, `Virtual Tourism`, `Mythology & Classical Reception`, `Semiotics & Character Analysis`, `Games Industry`, `Postcolonialism`, `Audio&Music`, `Philosophy & Ontology of Game Worlds`, `Archaeogaming`, `Translation&Localization`, `Game AI, Rendering & Computational Methods`, `Other topics` |
-| **Languages** | 9 | `English`, `Portuguese`, `Spanish`, `French`, `German`, `Indonesian`, `Polish`, `Italian`, `Other languages` |
+| **Languages** | 11 | `Chinese`, `English`, `French`, `German`, `Indonesian`, `Italian`, `Japanese`, `Polish`, `Portuguese`, `Spanish`, `Other languages` |
 
-### 32 Controlled Tags (5 Orthogonal Namespaces)
+### 41 Controlled Tags (5 Orthogonal Namespaces)
 
 - **`rel:*` (`2`)**: `rel:core`, `rel:case-study`
 - **`type:*` (`7`)**: `type:research-article`, `type:thesis`, `type:book-chapter`, `type:conference-paper`, `type:book`, `type:book-review`, `type:other`
 - **`game:*` (`12`)**: `game:ac1` through `game:valhalla`, plus `game:other-games`
-- **`lang:*` (`9`)**: `lang:en`, `lang:pt`, `lang:es`, `lang:fr`, `lang:de`, `lang:id`, `lang:pl`, `lang:it`, `lang:other`
-- **`#source/*` (`2`)**: `#source/openalex`, `#source/auto-retrieved`
+- **`lang:*` (`11`)**: `lang:zh`, `lang:en`, `lang:fr`, `lang:de`, `lang:id`, `lang:it`, `lang:ja`, `lang:pl`, `lang:pt`, `lang:es`, `lang:other`
+- **`#source/*` (`9`)**: `#source/openalex`, `#source/auto-retrieved`, `#source/openaire`, `#source/hal`, `#source/datacite`, `#source/digra`, `#source/doaj`, `#source/cinii`, `#source/cnki`
 
 </details>
 
@@ -114,14 +113,17 @@ If you only need scholarly references, the Zotero link at the top is all you nee
 
 ```mermaid
 flowchart LR
-    A["OpenAlex API"] --> B["Pre-Filter & Dedup"]
+    A["OpenAlex + 9-Source Harvester + RIS/RefWorks"] --> B["Pre-Filter & Strict Dedup"]
     B --> C["Multi-LLM Classifier"]
     C -->|"passing_mention"| D["rejected_cache.json"]
     C -->|"core / case_study"| E["Crossref Biblio & Lang Guardrail"]
-    E --> F["Zotero Cloud + Cache"]
+    E --> F["Zotero Cloud + audit_library.py QA"]
+    F --> G["Static Web Catalog & Datasets"]
 ```
 
-- **Config-Driven & Topic-Agnostic**: All search phrases, query matrices, taxonomy mappings, and prompt rules live in `domain_config.json` and `taxonomy.json`.
+- **Config-Driven & Topic-Agnostic**: All search phrases, multilingual terms, query matrices, taxonomy mappings, and prompt rules live in `domain_config.json` and `taxonomy.json`.
+- **Zero-Key Multi-Source Harvester + Local Export Importer**: `harvest_multisource.py` fans out across `9` zero-key academic adapters (`hal`, `digra`, `openaire`, `doaj`, `datacite`, `jstage`, `cinii`, `openalex-multi`, `openalex-noabs`), while `ingest_exports.py` parses legal user-exported CNKI RefWorks `.txt`, `.ris`, `.enw`, and `.bib` files with zero extra dependencies.
+- **Post-Ingestion QA & Rollback CLI**: `audit_library.py` inspects any live library or public Zotero group (`--group-id`) for exact/fuzzy/cross-language duplicate mirrors, OCR prefixes, dirty creators, inline HTML, and 4D taxonomy-tag drift, with safe optimistic-locking `--fix-html` and `--rollback-batch`.
 - **Provider-Agnostic LLM Engine**: Supports OpenAI-compatible endpoints (OpenAI, DeepSeek, Gemini, Qwen, OpenRouter, local Ollama) alongside Anthropic Claude with prompt caching.
 - **OpenAlex Free-Plan Incremental Sync**: `openalex_incremental.py` combines `from_publication_date` + 30-day safety overlap (`publication`) and 4-call `full-diff` modes.
 - **Sustainable Catalog Auto-Sync**: `export_catalog.py` (`python export_catalog.py --group-id 6777746 --skip-if-unchanged`) & `.github/workflows/sync-catalog.yml` export sanitized CC0/CC BY snapshots (`data/`, `docs/data/catalog.json`) weekly with zero API secrets.
@@ -133,10 +135,14 @@ flowchart LR
 | `openalextest.py` | Shared core engine (OpenAlex, pre-filter, Multi-LLM, Crossref, Zotero) | No |
 | `openalex_sweep.py` | Stage-1 full-pool sweep CLI (`--dry-run`, `--limit`, `--chunk-size`) | No |
 | `openalex_incremental.py` | Free-Plan incremental monitor (`publication` & `full-diff` modes) | No |
+| `harvest_multisource.py` | 9-source zero-key academic harvester (HAL, OpenAIRE, DataCite, DiGRA, DOAJ, J-STAGE, CiNii, OpenAlex) | No |
+| `ingest_exports.py` | Zero-dependency local importer for CNKI RefWorks `.txt`, `.ris`, `.enw`, and `.bib` exports | No |
+| `audit_library.py` | Post-ingestion auditor (`--full`, `--latest-batch`, `--fix-html`, `--rollback-batch`) | No |
 | `export_catalog.py` | Public Zotero group exporter (`data/` CSV/JSON + web `catalog.json`) | Pass `--group-id` |
-| `docs/index.html` | Zero-dependency GitHub Pages 4D interactive web catalog | No |
+| `docs/index.html` | Zero-dependency GitHub Pages 4D catalog with Feedback/Report & GoatCounter config (`CATALOG_CONFIG`) | Optional |
+| `.github/ISSUE_TEMPLATE/` | Structured YAML forms (`suggest-paper`, `fix-metadata`, `reuse-showcase`) | Optional |
 | `data/` | CC0/CC BY sanitized `bibliography.csv`, `bibliography.json`, & data card | Auto-generated |
-| `domain_config.json` | Search phrases, query matrix, tag rules, & domain filters | Yes |
+| `domain_config.json` | Search phrases, multilingual queries, tag rules, & domain filters | Yes |
 | `taxonomy.json` | Zotero 8-character Collection Keys across custom dimensions | Yes |
 | `CITATION.cff` | Standard GitHub citation metadata (`Cite this repository`) | Yes |
 | `.github/workflows/sync-catalog.yml` | Weekly zero-secret GitHub Actions Zotero-to-Pages sync | Update `--group-id` |
@@ -161,6 +167,10 @@ cp .env.example .env
 
 python openalex_sweep.py --dry-run
 python openalex_incremental.py --days 30 --dry-run
+python harvest_multisource.py --source hal,digra,openaire --dry-run
+python ingest_exports.py --input path/to/cnki_or_ris_export.txt --dry-run
+python audit_library.py --group-id 6777746 --full
+python audit_library.py --latest-batch --export-report audit_report.md
 ```
 
 <details>
@@ -248,7 +258,7 @@ LLM_MODEL=claude-haiku-5-5
 
 ## 🤝 Contributing, Citation & Acknowledgments
 
-- **Suggest Missing Papers or Corrections**: The Zotero group is read-only (`Public, Closed Membership`) to preserve curation quality. Found a missing paper (including Chinese, Japanese, or regional studies) or a metadata typo? Open a **[GitHub Issue](https://github.com/yiersan-73/assassins-creed-bibliography/issues)** with the title, DOI/URL, and suggested category—Pull Requests for pipeline/config enhancements are also welcome.
+- **Suggest Missing Papers, Report Errors, or Share Your Reuse**: The Zotero group stays read-only (`Public, Closed Membership`) to preserve curation quality. Use the **Feedback / Suggest** button or per-card **Report** action directly in the **[Interactive Web Catalog](https://yiersan-73.github.io/assassins-creed-bibliography/)** (configured via `CATALOG_CONFIG` in `docs/index.html` with optional zero-login Tally & Tencent Forms plus prefilled GitHub links), or pick a structured **[GitHub Issue Form](https://github.com/yiersan-73/assassins-creed-bibliography/issues/new/choose)** (`Suggest a Missing Paper`, `Fix Metadata`, or `Submit a Reuse Showcase`). Pull Requests for pipeline enhancements are also welcome.
 - **Acknowledgments**: Built upon open scholarly metadata infrastructure provided by **OpenAlex**, **Crossref**, and **Zotero**.
 
 <details>

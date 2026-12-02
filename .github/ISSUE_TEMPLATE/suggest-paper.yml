@@ -1,0 +1,58 @@
+name: "Suggest a Missing Paper / 推荐遗漏文献"
+description: "Recommend an academic article, thesis, book chapter, or monograph missing from the bibliography."
+title: "[Suggest] "
+labels: ["paper-suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping expand this open bibliography! Both English and non-English scholarship (Chinese, Japanese, Korean, French, German, Spanish, Portuguese, etc.) are warmly welcome.
+  - type: input
+    id: paper-title
+    attributes:
+      label: "Paper / Thesis / Chapter Title (论文或章节标题)"
+      placeholder: "e.g., Orientalism in Assassin's Creed"
+    validations:
+      required: true
+  - type: input
+    id: authors-year
+    attributes:
+      label: "Author(s) & Publication Year (作者与年份)"
+      placeholder: "e.g., Mirt Komel (2014)"
+    validations:
+      required: true
+  - type: input
+    id: doi-or-url
+    attributes:
+      label: "DOI or Official Source URL (DOI 或原文链接)"
+      placeholder: "https://doi.org/... or journal / university repository link"
+    validations:
+      required: true
+  - type: dropdown
+    id: doc-language
+    attributes:
+      label: "Primary Language (文献语种)"
+      options:
+        - "English"
+        - "Chinese (中文)"
+        - "Japanese (日本語)"
+        - "Portuguese"
+        - "Spanish"
+        - "French"
+        - "German"
+        - "Indonesian"
+        - "Polish"
+        - "Italian"
+        - "Other language"
+    validations:
+      required: true
+  - type: textarea
+    id: suggested-taxonomy
+    attributes:
+      label: "Suggested Game / Subject / Topic (Optional, 建议分类)"
+      placeholder: "e.g., Games: Shadows | Subjects: History | Topics: Authenticity"
+  - type: textarea
+    id: notes
+    attributes:
+      label: "Why It Fits or Additional Notes (补充说明，可选)"
+      placeholder: "Briefly note whether the work focuses primarily on the franchise or uses it as a comparative case study."

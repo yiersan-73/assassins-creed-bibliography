@@ -1,0 +1,14 @@
+blank_issues_enabled: true
+contact_links:
+  - name: "Interactive Web Catalog (4D Search & Citations)"
+    url: "https://yiersan-73.github.io/assassins-creed-bibliography/"
+    about: "Browse all 702 curated works online, filter across 4D facets, and copy APA / GB/T 7714 / BibTeX citations."
+  - name: "Zotero Public Group (Read-Only Library)"
+    url: "https://www.zotero.org/groups/6777746/assassins_creed_research/library"
+    about: "Open the Zotero library directly to export collections or sync references into your own Zotero Desktop."
+  - name: "Zero-Login Anonymous Feedback (Tally / Global)"
+    url: "https://tally.so/r/rDAKNM"
+    about: "Suggest a paper or report an issue in 1 minute without a GitHub account."
+  - name: "免登录快速反馈与纠错入口 (腾讯问卷 / 中国大陆直连)"
+    url: "https://wj.qq.com/s2/28918568/l2zm/"
+    about: "无需 GitHub 账号，1 分钟内补充论文、反馈检索体验或提交纠错。"

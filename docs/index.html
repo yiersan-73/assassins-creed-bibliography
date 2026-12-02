@@ -105,6 +105,17 @@
       color: #ffffff;
     }
     .btn-primary:hover { opacity: 0.92; border-color: var(--accent); }
+    .btn-feedback {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--teal);
+    }
+    .btn-feedback:hover { background: var(--teal); color: #ffffff; border-color: var(--teal); }
+    .btn-report {
+      color: var(--muted);
+      border-style: dashed;
+    }
+    .btn-report:hover { color: var(--accent); border-color: var(--accent); }
     .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
 
     /* Stats Bar */
@@ -429,6 +440,109 @@
       z-index: 999;
     }
     .toast.show { opacity: 1; }
+
+    /* Feedback / Report Modal */
+    .modal-backdrop[hidden] { display: none; }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.56);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+    .modal-dialog {
+      width: 100%;
+      max-width: 560px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+      padding: 18px 20px;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+    .modal-header h2 { margin: 0; font-size: 1.12rem; }
+    .modal-close {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 3px 9px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      line-height: 1.3;
+    }
+    .modal-close:hover { border-color: var(--accent); color: var(--accent); }
+    .modal-body p.modal-desc {
+      margin: 0 0 12px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .modal-paper-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 8px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 0.83rem;
+    }
+    .modal-paper-box .paper-title { font-weight: 600; margin-bottom: 4px; color: var(--text); }
+    .modal-paper-box .paper-meta { color: var(--muted); margin-bottom: 8px; word-break: break-word; }
+    .modal-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+    .modal-option {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      padding: 11px 13px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      text-decoration: none;
+      transition: border-color 0.15s, transform 0.1s;
+    }
+    .modal-option:hover {
+      border-color: var(--blue);
+      text-decoration: none;
+      transform: translateY(-1px);
+    }
+    .modal-option-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+    .modal-option-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+    .option-badge {
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      white-space: nowrap;
+    }
+    .option-badge-blue { background: var(--blue-soft); color: var(--blue); }
   </style>
 </head>
 <body>
@@ -440,6 +554,7 @@
       </div>
       <div class="top-actions">
         <a id="link-zotero" class="btn btn-primary" href="https://www.zotero.org/groups/6777746/assassins_creed_research/library" target="_blank" rel="noopener">Zotero Library</a>
+        <button class="btn btn-feedback" id="btn-feedback" type="button">Feedback / Suggest Paper</button>
         <a class="btn" href="https://raw.githubusercontent.com/yiersan-73/assassins-creed-bibliography/main/data/bibliography.csv" target="_blank" rel="noopener" id="ui-dl-csv">Full CSV</a>
         <a class="btn" href="https://github.com/yiersan-73/assassins-creed-bibliography" target="_blank" rel="noopener">GitHub</a>
         <a class="btn" href="https://doi.org/10.5281/zenodo.24557853" target="_blank" rel="noopener">DOI</a>
@@ -506,14 +621,43 @@
     </footer>
   </div>
 
+  <div class="modal-backdrop" id="feedback-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-title">Feedback</h2>
+        <button type="button" class="modal-close" id="modal-close" aria-label="Close">×</button>
+      </div>
+      <div class="modal-body">
+        <p class="modal-desc" id="modal-desc"></p>
+        <div class="modal-paper-box" id="modal-paper-box" hidden></div>
+        <div class="modal-actions" id="modal-actions"></div>
+      </div>
+    </div>
+  </div>
+
   <div class="toast" id="toast">Copied!</div>
 
   <script>
+    // =========================================================================
+    // Maintainer Quick Config: Paste your form URLs and GoatCounter site code.
+    // Leave empty ("") if not configured yet — the UI degrades gracefully.
+    // =========================================================================
+    const CATALOG_CONFIG = {
+      // Global zero-login form (recommended: Tally, supports ?paper_key=&paper_title=&paper_doi=&source= prefill)
+      tallyFeedbackUrl: "https://tally.so/r/rDAKNM",
+      // Mainland China direct zero-login form (Tencent Forms / 腾讯问卷)
+      tencentFeedbackUrl: "https://wj.qq.com/s2/28918568/l2zm/",
+      // Privacy-friendly cookie-free analytics (GoatCounter subdomain code)
+      goatcounterCode: "yiersan",
+      githubRepo: "yiersan-73/assassins-creed-bibliography"
+    };
+
     const I18N = {
       en: {
         title: "Assassin's Creed Open Academic Bibliography",
         subtitle: "Search across curated Game Studies & Digital Humanities works with 4D facets and 1-click citations.",
         zoteroBtn: "Zotero Library",
+        feedbackBtn: "Feedback / Suggest",
         dlCsv: "Full CSV",
         filtersTitle: "Filters",
         reset: "Reset",
@@ -542,6 +686,7 @@
         copyGb: "GB/T 7714",
         copyBib: "BibTeX",
         openSrc: "Open Source / DOI",
+        reportBtn: "Report",
         copied: "Copied to clipboard!",
         exported: "Filtered export downloaded!",
         citations: "Citations",
@@ -549,7 +694,29 @@
         next: "Next",
         pageOf: (p, t) => `Page ${p} / ${t}`,
         compliance: "Metadata under CC0 1.0; curated 4D taxonomy & AI summaries under CC BY 4.0. Publisher abstracts & PDFs are excluded.",
-        missingLink: "Missing a paper? Suggest via GitHub Issues",
+        missingLink: "Missing a paper or spotted an error? Send Feedback",
+        modalGeneralTitle: "Feedback & Paper Suggestions",
+        modalGeneralDesc: "Tell us what papers you are searching for, suggest missing literature, or report UX issues — zero coding required.",
+        modalReportTitle: "Report Metadata / Taxonomy Issue",
+        modalReportDesc: "Choose your preferred channel below to report an error for this specific record:",
+        optTallyTitle: "Quick Anonymous Form (Tally)",
+        optTallyDesc: "No GitHub account required · ~1 minute · Auto-prefills selected paper details when reporting.",
+        optTencentTitle: "Quick Feedback Form (Tencent Forms / China Direct)",
+        optTencentDesc: "No login or VPN needed in mainland China · When reporting a record, paper info is auto-copied for quick paste.",
+        optTencentReportBtn: "Copy Paper Info & Open Tencent Form",
+        optGithubSuggestTitle: "Suggest a Missing Paper (GitHub Form)",
+        optGithubSuggestDesc: "Submit title, author, DOI/URL, and suggested 4D categories via structured GitHub Issue.",
+        optGithubFixTitle: "Report Error via GitHub Issue (Auto-Prefilled)",
+        optGithubFixDesc: "Opens a structured metadata-fix form with this record's title, Zotero Key, and DOI pre-filled.",
+        optGithubShowcaseTitle: "Submit a Reuse Showcase (GitHub Form)",
+        optGithubShowcaseDesc: "Built a bibliography for another topic using our pipeline? Share it to be featured in the README!",
+        copyPaperInfo: "Copy Paper Info",
+        paperInfoCopied: "Paper info copied! Paste into the form.",
+        close: "Close",
+        noLoginBadge: "No Login",
+        cnDirectBadge: "China Direct",
+        prefillBadge: "Prefilled",
+        githubBadge: "GitHub",
         sortYearDesc: "Year (Newest)",
         sortYearAsc: "Year (Oldest)",
         sortCiteDesc: "Citations (High to Low)",
@@ -559,6 +726,7 @@
         title: "《刺客信条》开放学术文献库",
         subtitle: "面向游戏研究与数字人文的四维分类检索站，支持实时筛选与一键导出中英文标准引文。",
         zoteroBtn: "Zotero 公开库",
+        feedbackBtn: "反馈 / 推荐论文",
         dlCsv: "下载全量 CSV",
         filtersTitle: "多维筛选",
         reset: "重置筛选",
@@ -587,6 +755,7 @@
         copyGb: "复制 GB/T 7714",
         copyBib: "复制 BibTeX",
         openSrc: "原文 / DOI",
+        reportBtn: "纠错",
         copied: "已复制到剪贴板",
         exported: "已导出当前筛选结果",
         citations: "被引",
@@ -594,7 +763,29 @@
         next: "下一页",
         pageOf: (p, t) => `第 ${p} / ${t} 页`,
         compliance: "题录元数据采用 CC0 1.0，四维分类与 AI 摘要采用 CC BY 4.0；已剥离出版商原始摘要与 PDF。",
-        missingLink: "发现遗漏文献或有误？点此提 Issue 补充",
+        missingLink: "发现遗漏文献或题录有误？点此反馈",
+        modalGeneralTitle: "使用反馈与遗漏文献推荐",
+        modalGeneralDesc: "无需 GitHub 账号！欢迎告诉我们你想找哪个方向的文献、推荐遗漏论文，或指出网页哪里不好用。",
+        modalReportTitle: "提交单条文献纠错 / 反馈",
+        modalReportDesc: "请选择以下任意通道反馈本条文献的重复、元数据错误、分类偏差或 AI 摘要问题：",
+        optTallyTitle: "国际匿名问卷 (Tally)",
+        optTallyDesc: "无需注册登录 · 1 分钟填完 · 单卡纠错时自动预填标题与 Zotero Key。",
+        optTencentTitle: "免登录快速问卷 (腾讯问卷 · 国内直连)",
+        optTencentDesc: "无需 GitHub 账号与科学上网 · 点击纠错时自动复制文献信息，打开粘贴即可。",
+        optTencentReportBtn: "复制文献信息并打开腾讯问卷",
+        optGithubSuggestTitle: "推荐遗漏文献 (GitHub Issue 模板)",
+        optGithubSuggestDesc: "提交缺失论文的标题、作者、DOI/链接及建议四维分类。",
+        optGithubFixTitle: "GitHub Issue 纠错 (已自动预填本条信息)",
+        optGithubFixDesc: "自动带出本文献的标题、Zotero Key 与 DOI 并打开结构化纠错表单。",
+        optGithubShowcaseTitle: "提交跨学科复用案例 (GitHub Showcase)",
+        optGithubShowcaseDesc: "基于本仓库搭建了其他学科文献库？欢迎投稿展示在 README 中！",
+        copyPaperInfo: "复制本条文献信息",
+        paperInfoCopied: "已复制文献 Key 与标题，可直接粘贴进问卷！",
+        close: "关闭",
+        noLoginBadge: "免登录",
+        cnDirectBadge: "国内直连",
+        prefillBadge: "自动预填",
+        githubBadge: "GitHub",
         sortYearDesc: "年份（从新到旧）",
         sortYearAsc: "年份（从旧到新）",
         sortCiteDesc: "被引次数（从高到低）",
@@ -622,8 +813,171 @@
       sort: "year_desc",
       page: 1,
       pageSize: 25,
-      filtered: []
+      filtered: [],
+      activeReportItem: null
     };
+
+    function initAnalytics() {
+      const code = (CATALOG_CONFIG.goatcounterCode || "").trim();
+      if (!code || document.querySelector("script[data-goatcounter]")) return;
+      const s = document.createElement("script");
+      s.async = true;
+      s.src = "https://gc.zgo.at/count.js";
+      s.setAttribute("data-goatcounter", `https://${code}.goatcounter.com/count`);
+      document.head.appendChild(s);
+    }
+
+    function trackEvent(eventName, title) {
+      try {
+        if (window.goatcounter && typeof window.goatcounter.count === "function") {
+          window.goatcounter.count({
+            path: `event/${eventName}`,
+            title: title || eventName,
+            event: true
+          });
+        }
+      } catch (_) {}
+    }
+
+    function formatPaperClipboardText(it) {
+      if (!it) return "";
+      const dims = Object.entries(it.dimensions || {})
+        .filter(([, subs]) => subs && subs.length)
+        .map(([dim, subs]) => `${dim}: ${subs.join(", ")}`)
+        .join(" | ");
+      return [
+        `[${it.key || ""}] ${it.title || ""}`,
+        it.year ? `Year: ${it.year}` : "",
+        it.doi ? `DOI: ${it.doi}` : "",
+        dims ? `Taxonomy: ${dims}` : ""
+      ].filter(Boolean).join(" | ");
+    }
+
+    function buildTallyUrl(item) {
+      const base = (CATALOG_CONFIG.tallyFeedbackUrl || "").trim();
+      if (!base) return "";
+      try {
+        const u = new URL(base);
+        if (item) {
+          u.searchParams.set("paper_key", item.key || "");
+          u.searchParams.set("paper_title", (item.title || "").slice(0, 180));
+          u.searchParams.set("paper_doi", item.doi || "");
+          u.searchParams.set("source", "card_report");
+        } else {
+          u.searchParams.set("source", "catalog_top");
+        }
+        return u.toString();
+      } catch (_) {
+        return base;
+      }
+    }
+
+    function buildGithubFixUrl(item) {
+      const base = `https://github.com/${CATALOG_CONFIG.githubRepo}/issues/new`;
+      const p = new URLSearchParams({
+        template: "fix-metadata.yml",
+        title: `[Fix] ${(item.title || "").slice(0, 72)}`,
+        "zotero-key": item.key || "",
+        "paper-title": item.title || "",
+        "paper-doi": item.doi || ""
+      });
+      return `${base}?${p.toString()}`;
+    }
+
+    function renderModalOption(href, title, desc, badgeText, badgeClass, trackName, extraAttr) {
+      const bCls = badgeClass ? `option-badge ${badgeClass}` : "option-badge";
+      return `
+        <a class="modal-option" href="${escapeHtml(href)}" target="_blank" rel="noopener" data-track="${escapeHtml(trackName)}" ${extraAttr || ""}>
+          <span class="modal-option-head">
+            <span>${escapeHtml(title)}</span>
+            ${badgeText ? `<span class="${bCls}">${escapeHtml(badgeText)}</span>` : ""}
+          </span>
+          <span class="modal-option-desc">${escapeHtml(desc)}</span>
+        </a>
+      `;
+    }
+
+    function openFeedbackModal(itemOrNull) {
+      const t = I18N[state.lang];
+      const item = itemOrNull || null;
+      state.activeReportItem = item;
+      const modal = document.getElementById("feedback-modal");
+      const titleEl = document.getElementById("modal-title");
+      const descEl = document.getElementById("modal-desc");
+      const boxEl = document.getElementById("modal-paper-box");
+      const actionsEl = document.getElementById("modal-actions");
+
+      const tallyUrl = buildTallyUrl(item);
+      const tencentUrl = (CATALOG_CONFIG.tencentFeedbackUrl || "").trim();
+      const ghBase = `https://github.com/${CATALOG_CONFIG.githubRepo}/issues/new`;
+      const options = [];
+
+      if (item) {
+        titleEl.textContent = t.modalReportTitle;
+        descEl.textContent = t.modalReportDesc;
+        const dimsText = Object.entries(item.dimensions || {})
+          .filter(([, subs]) => subs && subs.length)
+          .map(([dim, subs]) => `${dim}: ${subs.join(", ")}`)
+          .join(" · ");
+        boxEl.innerHTML = `
+          <div class="paper-title">${escapeHtml(item.title)}</div>
+          <div class="paper-meta">Key: <code>${escapeHtml(item.key)}</code> · Year: ${escapeHtml(item.year || "n.d.")}${item.doi ? ` · DOI: ${escapeHtml(item.doi)}` : ""}${dimsText ? `<br>${escapeHtml(dimsText)}` : ""}</div>
+          <button type="button" class="btn btn-sm" id="btn-copy-paper-info">${escapeHtml(t.copyPaperInfo)}</button>
+        `;
+        boxEl.hidden = false;
+
+        const formCards = [];
+        if (tallyUrl) {
+          formCards.push({
+            langPref: "en",
+            html: renderModalOption(tallyUrl, t.optTallyTitle, t.optTallyDesc, `${t.noLoginBadge} · ${t.prefillBadge}`, "", "feedback-tally", "")
+          });
+        }
+        if (tencentUrl) {
+          formCards.push({
+            langPref: "zh",
+            html: renderModalOption(tencentUrl, t.optTencentReportBtn, t.optTencentDesc, t.cnDirectBadge, "", "feedback-tencent", 'data-copy-on-open="1"')
+          });
+        }
+        formCards.sort((a, b) => (a.langPref === state.lang ? -1 : 1) - (b.langPref === state.lang ? -1 : 1));
+        formCards.forEach((c) => options.push(c.html));
+        options.push(renderModalOption(buildGithubFixUrl(item), t.optGithubFixTitle, t.optGithubFixDesc, t.prefillBadge, "option-badge-blue", "feedback-github", ""));
+        trackEvent("report-item", item.key);
+      } else {
+        titleEl.textContent = t.modalGeneralTitle;
+        descEl.textContent = t.modalGeneralDesc;
+        boxEl.innerHTML = "";
+        boxEl.hidden = true;
+
+        const formCards = [];
+        if (tallyUrl) {
+          formCards.push({
+            langPref: "en",
+            html: renderModalOption(tallyUrl, t.optTallyTitle, t.optTallyDesc, t.noLoginBadge, "", "feedback-tally", "")
+          });
+        }
+        if (tencentUrl) {
+          formCards.push({
+            langPref: "zh",
+            html: renderModalOption(tencentUrl, t.optTencentTitle, t.optTencentDesc, `${t.noLoginBadge} · ${t.cnDirectBadge}`, "", "feedback-tencent", "")
+          });
+        }
+        formCards.sort((a, b) => (a.langPref === state.lang ? -1 : 1) - (b.langPref === state.lang ? -1 : 1));
+        formCards.forEach((c) => options.push(c.html));
+        options.push(renderModalOption(`${ghBase}?template=suggest-paper.yml`, t.optGithubSuggestTitle, t.optGithubSuggestDesc, t.githubBadge, "option-badge-blue", "feedback-github", ""));
+        options.push(renderModalOption(`${ghBase}?template=reuse-showcase.yml`, t.optGithubShowcaseTitle, t.optGithubShowcaseDesc, t.githubBadge, "option-badge-blue", "feedback-github", ""));
+        trackEvent("open-feedback", "General Feedback");
+      }
+
+      actionsEl.innerHTML = options.join("");
+      modal.hidden = false;
+    }
+
+    function closeFeedbackModal() {
+      const modal = document.getElementById("feedback-modal");
+      if (modal) modal.hidden = true;
+      state.activeReportItem = null;
+    }
 
     function escapeHtml(str) {
       return String(str || "")
@@ -767,6 +1121,8 @@
       document.getElementById("ui-title").textContent = t.title;
       document.getElementById("ui-subtitle").textContent = t.subtitle;
       document.getElementById("link-zotero").textContent = t.zoteroBtn;
+      document.getElementById("btn-feedback").textContent = t.feedbackBtn;
+      document.getElementById("modal-close").setAttribute("aria-label", t.close);
       document.getElementById("ui-dl-csv").textContent = t.dlCsv;
       document.getElementById("btn-lang").textContent = state.lang === "zh" ? "English" : "中文";
       document.getElementById("ui-filters-title").textContent = t.filtersTitle;
@@ -809,7 +1165,7 @@
         document.getElementById("link-zotero").href = m.zotero_group_url;
       }
       document.getElementById("footer-compliance").innerHTML =
-        `${escapeHtml(t.compliance)} · <a href="https://github.com/yiersan-73/assassins-creed-bibliography/issues" target="_blank" rel="noopener">${escapeHtml(t.missingLink)}</a>`;
+        `${escapeHtml(t.compliance)} · <a href="https://github.com/${escapeHtml(CATALOG_CONFIG.githubRepo)}/issues" id="footer-feedback-link">${escapeHtml(t.missingLink)}</a>`;
       document.getElementById("footer-sync").innerHTML =
         `Snapshot: ${escapeHtml((m.generated_at || "").slice(0, 10))} (Zotero v${escapeHtml(m.zotero_library_version || "?")}) · <a href="https://doi.org/10.5281/zenodo.24557853" target="_blank" rel="noopener">DOI: 10.5281/zenodo.24557853</a>`;
     }
@@ -943,7 +1299,8 @@
               <button type="button" class="btn btn-sm" data-copy="apa" data-idx="${globalIdx}">${escapeHtml(t.copyApa)}</button>
               <button type="button" class="btn btn-sm" data-copy="gb" data-idx="${globalIdx}">${escapeHtml(t.copyGb)}</button>
               <button type="button" class="btn btn-sm" data-copy="bib" data-idx="${globalIdx}">${escapeHtml(t.copyBib)}</button>
-              ${href ? `<a class="btn btn-sm" href="${escapeHtml(href)}" target="_blank" rel="noopener">${escapeHtml(t.openSrc)}</a>` : ""}
+              ${href ? `<a class="btn btn-sm" href="${escapeHtml(href)}" target="_blank" rel="noopener" data-open-src="1">${escapeHtml(t.openSrc)}</a>` : ""}
+              <button type="button" class="btn btn-sm btn-report" data-report="${globalIdx}">${escapeHtml(t.reportBtn)}</button>
             </div>
           </article>
         `;
@@ -981,6 +1338,7 @@
     }
 
     function exportFilteredCsv() {
+      trackEvent("export-csv", "Export Filtered CSV");
       const dims = Object.keys(state.catalog.taxonomy_tree || {});
       const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
       const header = ["zotero_key", "item_type", "title", "authors", "year", "venue", "doi", "url", "relevance", "doc_type", ...dims, "ai_summary"];
@@ -998,14 +1356,16 @@
     }
 
     function exportFilteredBib() {
+      trackEvent("export-bib", "Export Filtered BibTeX");
       const content = state.filtered.map(buildBibtex).join("\n\n");
       downloadFile("filtered_bibliography.bib", content, "application/x-bibtex;charset=utf-8;");
     }
 
-    async function copyText(txt) {
+    async function copyText(txt, toastMsg) {
+      const msg = toastMsg || I18N[state.lang].copied;
       try {
         await navigator.clipboard.writeText(txt);
-        showToast(I18N[state.lang].copied);
+        showToast(msg);
       } catch (_) {
         const ta = document.createElement("textarea");
         ta.value = txt;
@@ -1013,7 +1373,7 @@
         ta.select();
         document.execCommand("copy");
         document.body.removeChild(ta);
-        showToast(I18N[state.lang].copied);
+        showToast(msg);
       }
     }
 
@@ -1021,12 +1381,45 @@
       document.getElementById("btn-theme").addEventListener("click", () => {
         state.theme = state.theme === "dark" ? "light" : "dark";
         applyTheme();
+        trackEvent("theme-toggle", state.theme);
       });
       document.getElementById("btn-lang").addEventListener("click", () => {
         state.lang = state.lang === "zh" ? "en" : "zh";
         localStorage.setItem("ac_bib_lang", state.lang);
         renderStaticText();
         renderAll();
+        trackEvent(`lang-switch-${state.lang}`, state.lang);
+      });
+      document.getElementById("btn-feedback").addEventListener("click", () => openFeedbackModal(null));
+      document.getElementById("footer-compliance").addEventListener("click", (e) => {
+        const link = e.target.closest("#footer-feedback-link");
+        if (!link) return;
+        e.preventDefault();
+        openFeedbackModal(null);
+      });
+      document.getElementById("modal-close").addEventListener("click", closeFeedbackModal);
+      document.getElementById("feedback-modal").addEventListener("click", (e) => {
+        if (e.target.id === "feedback-modal") {
+          closeFeedbackModal();
+          return;
+        }
+        const copyInfoBtn = e.target.closest("#btn-copy-paper-info");
+        if (copyInfoBtn && state.activeReportItem) {
+          copyText(formatPaperClipboardText(state.activeReportItem), I18N[state.lang].paperInfoCopied);
+          return;
+        }
+        const optLink = e.target.closest("a.modal-option");
+        if (optLink) {
+          if (optLink.dataset.copyOnOpen === "1" && state.activeReportItem) {
+            copyText(formatPaperClipboardText(state.activeReportItem), I18N[state.lang].paperInfoCopied);
+          }
+          if (optLink.dataset.track) trackEvent(optLink.dataset.track);
+        }
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape" && !document.getElementById("feedback-modal").hidden) {
+          closeFeedbackModal();
+        }
       });
       document.getElementById("btn-reset").addEventListener("click", () => {
         state.query = "";
@@ -1096,13 +1489,24 @@
           toggleDimOption(tagBtn.dataset.quickDim, tagBtn.dataset.quickSub);
           return;
         }
+        const reportBtn = e.target.closest("[data-report]");
+        if (reportBtn) {
+          const repIt = state.filtered[Number(reportBtn.dataset.report)];
+          if (repIt) openFeedbackModal(repIt);
+          return;
+        }
+        const srcLink = e.target.closest("[data-open-src]");
+        if (srcLink) {
+          trackEvent("open-source");
+          return;
+        }
         const copyBtn = e.target.closest("[data-copy]");
         if (!copyBtn) return;
         const it = state.filtered[Number(copyBtn.dataset.idx)];
         if (!it) return;
-        if (copyBtn.dataset.copy === "apa") copyText(buildApaCitation(it));
-        else if (copyBtn.dataset.copy === "gb") copyText(buildGbCitation(it));
-        else if (copyBtn.dataset.copy === "bib") copyText(buildBibtex(it));
+        if (copyBtn.dataset.copy === "apa") { trackEvent("copy-apa"); copyText(buildApaCitation(it)); }
+        else if (copyBtn.dataset.copy === "gb") { trackEvent("copy-gbt7714"); copyText(buildGbCitation(it)); }
+        else if (copyBtn.dataset.copy === "bib") { trackEvent("copy-bibtex"); copyText(buildBibtex(it)); }
       });
       document.getElementById("pagination").addEventListener("click", (e) => {
         if (e.target.id === "pg-prev" && state.page > 1) {
@@ -1120,6 +1524,7 @@
     }
 
     async function init() {
+      initAnalytics();
       renderStaticText();
       wireEvents();
       try {

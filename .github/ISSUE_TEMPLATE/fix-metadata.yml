@@ -1,0 +1,44 @@
+name: "Fix Metadata, Classification, or AI Summary / 文献纠错"
+description: "Report a duplicate entry, metadata typo, wrong 4D category/language tag, or inaccurate AI summary."
+title: "[Fix] "
+labels: ["metadata-fix"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Spotted an error in a record? If you opened this form from the Web Catalog's **Report** button, key fields are pre-filled automatically.
+  - type: input
+    id: zotero-key
+    attributes:
+      label: "Zotero Key (条目 Key，可选)"
+      placeholder: "e.g., A1B2C3D4"
+  - type: input
+    id: paper-title
+    attributes:
+      label: "Paper Title (文献标题)"
+      placeholder: "Exact or partial title shown in the catalog"
+    validations:
+      required: true
+  - type: input
+    id: paper-doi
+    attributes:
+      label: "DOI / URL (Optional)"
+      placeholder: "e.g., 10.xxxx/..."
+  - type: checkboxes
+    id: issue-types
+    attributes:
+      label: "What needs fixing? (问题类型)"
+      options:
+        - label: "Duplicate entry / 重复条目"
+        - label: "Author, year, or title typo / 作者、年份或标题错误"
+        - label: "Venue, publisher, or page numbers error / 期刊、出版社或页码错误"
+        - label: "Wrong 4D collection or language/game tag / 四维分类或标签错误"
+        - label: "Inaccurate AI triage summary / AI 摘要不准确"
+        - label: "Broken link or non-academic noise / 链接失效或非学术噪声"
+  - type: textarea
+    id: correction
+    attributes:
+      label: "Suggested Correction (具体修改建议)"
+      placeholder: "Describe what should be updated, merged, or removed (and link a reference if helpful)."
+    validations:
+      required: true

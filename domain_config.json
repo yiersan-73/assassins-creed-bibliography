@@ -7,6 +7,15 @@
     "assassins creed",
     "assassin creed"
   ],
+  "multilingual_search_phrases": [
+    "刺客信条",
+    "刺客教條",
+    "アサシンクリード",
+    "アサシン・クリード",
+    "アサシン クリード",
+    "어쌔신 크리드",
+    "кредо ассасина"
+  ],
   "prefix_strip_regex": "^\\s*(?:assassin['’]?s?\\s+creed)\\b[\\s:,\\-–—]*",
   "seed_queries": [
     "Assassin's Creed",
@@ -80,11 +89,13 @@
     "Languages": {
       "prefix": "lang",
       "aliases": {
+        "Chinese": "zh",
         "English": "en",
         "French": "fr",
         "German": "de",
         "Indonesian": "id",
         "Italian": "it",
+        "Japanese": "ja",
         "Polish": "pl",
         "Portuguese": "pt",
         "Spanish": "es",
@@ -95,7 +106,7 @@
   "custom_prompt_rules": [
     "CATEGORY-SPECIFIC RULES FOR \"Games\":",
     "1. SPAN & MULTI-GAME EXPANSION: Only assign specific subcollection keys for titles explicitly analyzed in the paper. If a paper analyzes multiple specific installments, assign ALL corresponding keys.",
-    "2. NO OVER-EXPANSION: Series-wide papers that discuss the franchise broadly without deep analysis of specific titles MUST ONLY be assigned the \"Other games\" fallback key. NEVER assign an installment released after the paper's publication year.",
+    "2. NO OVER-EXPANSION: Series-wide papers that discuss the franchise broadly without deep analysis of specific titles MUST ONLY be assigned the \"Other games\" fallback key. NEVER assign an installment released after the paper's publication year. IMPORTANT: \"Other games\" strictly refers to OTHER installments/spin-offs or franchise-wide coverage of the target subject—NEVER assign it merely because a comparative paper also discusses unrelated video games (e.g., Civilization, Horizon, Red Dead Redemption).",
     "3. SPIN-OFFS & SUB-TITLES: If a paper analyzes a spin-off or sub-title (e.g., \"Liberation\" linked to \"AC3\"), assign BOTH the related main entry key AND the \"Other games\" key."
   ],
   "relevance_examples": {
@@ -107,7 +118,8 @@
     "oliver bowden",
     "christie golden",
     "anton gill",
-    "matthew j. kirby"
+    "matthew j. kirby",
+    "matthew kirby"
   ],
   "blocked_venues": [
     "computer animation festival",
@@ -116,24 +128,69 @@
     "old testament abstracts",
     "new testament abstracts",
     "fotogramas",
-    "微型计算机"
+    "微型计算机",
+    "大众软件",
+    "家用电器",
+    "电脑爱好者",
+    "电子游戏软件",
+    "电脑迷",
+    "电器",
+    "炎黄纵横",
+    "週刊現代",
+    "weekly gendai",
+    "nba特刊",
+    "少年电脑世界",
+    "小学科学",
+    "中学生天地",
+    "课堂内外",
+    "计算机与网络",
+    "电子竞技",
+    "网友世界",
+    "个人电脑",
+    "数字通信",
+    "今日科苑",
+    "中国广告",
+    "ign",
+    "kotaku",
+    "eurogamer",
+    "pc gamer",
+    "polygon",
+    "gamespot"
   ],
   "blocked_title_keywords": [
     "the art of assassin",
+    "art of assassin",
     "official guide",
     "complete visual history",
     "comic-reviews",
     "podcast",
     "cosa nostra #",
     "game review:",
+    "announcement trailer",
+    "official trailer",
+    "gameplay trailer",
     "cinematic trailer",
     "e3 trailer",
+    "narrative director leaves",
     "jaque al asesino",
     "fatalna ostatnia część",
     "recenzja gry",
     "critique du film",
     "spielkritik",
-    "dawn of ragnarok pc"
+    "dawn of ragnarok pc",
+    "主线剧情攻略",
+    "支线任务大全",
+    "实地测试",
+    "超级电视",
+    "ウクライナ裏戦記",
+    "アートオブアサシン",
+    "assassin's creed brotherhood go level",
+    "game accessibility guidelines audit",
+    "codex culinaire",
+    "livre des énigmes",
+    "last descendants",
+    "assassin's creed graphics",
+    "el arte de assassin"
   ],
   "blocked_asset_regexes": [
     "\\bhelmet gladiator\\b"

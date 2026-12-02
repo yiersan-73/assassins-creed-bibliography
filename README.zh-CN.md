@@ -2,28 +2,28 @@
 
 [English](./README.md) | 简体中文
 
-面向游戏研究（Game Studies）与数字人文（Digital Humanities）的 **《刺客信条》开放 Zotero 学术文献库（`586` 篇）**，配套配置驱动的 OpenAlex + Multi-LLM 自动策展工具。
+面向游戏研究（Game Studies）与数字人文（Digital Humanities）的 **《刺客信条》开放 Zotero 学术文献库（`702` 篇）**，配套配置驱动的多源学术抓取 + Multi-LLM 自动策展工具。
 
-[![Web Catalog](https://img.shields.io/badge/在线检索站-四维交互查询-2563EB?style=flat-square&logo=githubpages&logoColor=white)](https://yiersan-73.github.io/assassins-creed-bibliography/) [![Open Zotero Library](https://img.shields.io/badge/Zotero_文献库-586_篇-CC2936?style=flat-square&logo=zotero&logoColor=white)](https://www.zotero.org/groups/6777746/assassins_creed_research/library) [![Taxonomy](https://img.shields.io/badge/分类体系-58_集合_%7C_32_标签-2B6CB0?style=flat-square)](https://www.zotero.org/groups/6777746/assassins_creed_research/library) [![Languages](https://img.shields.io/badge/收录语种-9_种学术语言-0D9488?style=flat-square)](https://www.zotero.org/groups/6777746/assassins_creed_research/library) [![Multi-LLM Pipeline](https://img.shields.io/badge/策展引擎-OpenAI_%7C_Claude_%7C_Ollama-10A37F?style=flat-square)](#-%E8%87%AA%E5%8A%A8%E5%8C%96%E7%AD%96%E5%B1%95%E5%BC%95%E6%93%8E%E9%9D%A2%E5%90%91%E5%BC%80%E5%8F%91%E8%80%85%E4%B8%8E%E5%A4%8D%E7%94%A8%E8%80%85) [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24557853-1682D4?style=flat-square&logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.24557853) [![License: MIT](https://img.shields.io/badge/Code_License-MIT-F7DF1E?style=flat-square)](./LICENSE)
+[![Web Catalog](https://img.shields.io/badge/在线检索站-四维交互查询-2563EB?style=flat-square&logo=githubpages&logoColor=white)](https://yiersan-73.github.io/assassins-creed-bibliography/) [![Open Zotero Library](https://img.shields.io/badge/Zotero_文献库-702_篇-CC2936?style=flat-square&logo=zotero&logoColor=white)](https://www.zotero.org/groups/6777746/assassins_creed_research/library) [![Taxonomy](https://img.shields.io/badge/分类体系-60_集合_%7C_41_标签-2B6CB0?style=flat-square)](https://www.zotero.org/groups/6777746/assassins_creed_research/library) [![Languages](https://img.shields.io/badge/收录语种-11_类语言分区-0D9488?style=flat-square)](https://www.zotero.org/groups/6777746/assassins_creed_research/library) [![Multi-LLM Pipeline](https://img.shields.io/badge/策展引擎-OpenAI_%7C_Claude_%7C_Ollama-10A37F?style=flat-square)](#-%E8%87%AA%E5%8A%A8%E5%8C%96%E7%AD%96%E5%B1%95%E5%BC%95%E6%93%8E%E9%9D%A2%E5%90%91%E5%BC%80%E5%8F%91%E8%80%85%E4%B8%8E%E5%A4%8D%E7%94%A8%E8%80%85) [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24557853-1682D4?style=flat-square&logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.24557853) [![License: MIT](https://img.shields.io/badge/Code_License-MIT-F7DF1E?style=flat-square)](./LICENSE)
 
 > [!TIP]
-> **需要找论文、写课程论文或毕业论文文献综述？无需注册账号、无需懂代码！** 可直接打开 **[在线交互检索站（支持四维筛选与一键引文）](https://yiersan-73.github.io/assassins-creed-bibliography/)**，或进入 **[Zotero 公开文献库（586 篇）](https://www.zotero.org/groups/6777746/assassins_creed_research/library)** 按 58 个四维目录与 32 个标签浏览导出。
+> **需要找论文、写课程论文或毕业论文文献综述？无需注册账号、无需懂代码！** 可直接打开 **[在线交互检索站（支持四维筛选与一键引文）](https://yiersan-73.github.io/assassins-creed-bibliography/)**，或进入 **[Zotero 公开文献库（702 篇）](https://www.zotero.org/groups/6777746/assassins_creed_research/library)** 按 60 个四维目录与 41 个标签浏览导出。
 
 ---
 
 ## 📚 文献库收录概览
 
-- **学术体量与纯度**：共收录 **`586`** 篇严格去重清洗的文献（期刊论文 `311`、学位论文 `123`、书章节 `90`、会议论文 `36`、专著 `26`），**`0`** 篇擦边文残留（已自动拦截全部 `passing-mention`）。
-- **高前沿时效性**：**`32.6%`**（`191` 篇）发表于 **2024–2026 年**，兼顾 *Mirage* / *Shadows* 前沿动态与经典奠基文献。
-- **引文与全文即用**：**`100%`** 附带摘要、年份与 DOI/URL 直达链接，并已通过 Crossref 补齐期刊卷/期/页码与书章节出版社、主编字段。
+- **学术体量与纯度**：共收录 **`702`** 篇严格去重清洗的文献（期刊论文 `334`、学位论文 `147`、书章节 `140`、会议论文 `53`、专著 `28`；`core=401`、`case-study=301`），**`0`** 篇擦边文残留（已自动拦截全部 `passing-mention`）。
+- **高前沿时效性**：**`32.3%`**（`227` 篇）发表于 **2024–2026 年**，兼顾 *Mirage* / *Shadows* 前沿动态与经典奠基文献。
+- **多源聚合与引文即用**：覆盖 **OpenAlex**、**OpenAIRE**、**HAL**、**DataCite**、**DiGRA**、**DOAJ**、**CiNii** 与 **CNKI**，**`100%`** 附带核验年份、出版商 DOI/URL 链接与英文 `AI Summary` 速读卡片，并已通过 Crossref 补齐期刊卷/期/页码与书章节出版社、主编字段。
 
 ### 热门维度覆盖速览
 
 | 维度 | 高频代表分类（篇数） | 目录规模 |
 | :--- | :--- | :--- |
-| **游戏作品** | `Odyssey` (`117`)、`Ezio Trilogy` (`106`)、`Origins` (`90`)、`Unity` (`84`)、`AC1` (`79`) | 12 个子类 |
-| **核心议题** | `History Memory` (`111`)、`Authenticity` (`99`)、`Pedagogy` (`92`)、`Gender&Race` (`65`) | 19 个子类 |
-| **学术语种** | `English` (`347`)、`Portuguese` (`64`)、`Spanish` (`50`)、`French` (`41`)、`German` (`17`) | 9 个语种 |
+| **游戏作品** | `Odyssey` (`136`)、`Ezio Trilogy` (`121`)、`Origins` (`100`)、`Unity` (`90`)、`AC1` (`84`)、`AC3` (`84`) | 12 个子类 |
+| **核心议题** | `History Memory` (`151`)、`Pedagogy` (`134`)、`Authenticity` (`117`)、`Gender&Race` (`81`) | 19 个子类 |
+| **学术语种** | `English` (`401`)、`Portuguese` (`70`)、`French` (`62`)、`Spanish` (`57`)、`German` (`25`)、`Chinese` (`6`)、`Japanese` (`1`) | 11 个语种 |
 
 ### 每篇文献包含哪些字段
 
@@ -32,10 +32,10 @@
 | Zotero 字段位置 | 收录内容 | 对检索与写作的帮助 |
 | :--- | :--- | :--- |
 | **基础题录（`Info`）** | 原生文献类型（期刊/书章节/学位论文等）、规范化作者/主编、清洗后刊名/出版社、年份、卷/期/页码 | 一键导出合规的 **APA 7th** / **Chicago** / **GB/T 7714** 引文 |
-| **全文直达（`DOI` / `URL`）** | 核验后的 `DOI` 与出版商、OpenAlex 或 Semantic Scholar 原文落地页链接 | 一键跳转合法获取全文 |
-| **完整摘要（`Abstract`）** | 保留完整原始学术摘要（`100%` 覆盖） | 无需离开 Zotero 即可判断是否切题 |
-| **AI 速读卡片（`Extra`）** | 结构化标注 `Relevance`（核心/案例）、`DocType`、入库时 `Citations` 及精炼的 **英文 `AI Summary`** | 几秒速览核心论点，看葡/西/法/印尼语等非英语文献也无障碍 |
-| **多维归档与标签（`Tags`）** | 跨四维挂载于 `58` 个目录，并附带 `rel:*`、`type:*`、`game:*`、`lang:*` 受控标签 | 左侧选目录 + 左下角叠标签，秒级锁定精准文献池 |
+| **全文直达（`DOI` / `URL`）** | 核验后的 `DOI` 与出版商、OpenAlex、OpenAIRE、HAL 或 CNKI 原文落地页链接 | 一键跳转合法获取全文 |
+| **学术摘要（`Abstract`）** | 公开 Zotero 群组尽可能完整保留原始学术摘要 | 无需离开 Zotero 即可判断是否切题 |
+| **AI 速读卡片（`Extra`）** | 结构化标注 `Relevance`（核心/案例）、`DocType`、入库时 `Citations` 及精炼的 **英文 `AI Summary`** | 几秒速览核心论点，看葡/西/法/德/中/日等非英语文献也无障碍 |
+| **多维归档与标签（`Tags`）** | 跨四维挂载于 `60` 个目录，并附带 `rel:*`、`type:*`、`game:*`、`lang:*`、`#source/*` 受控标签 | 左侧选目录 + 左下角叠标签，秒级锁定精准文献池 |
 
 <details>
 <summary>点击展开查看单条 Zotero 文献完整字段示例</summary>
@@ -58,12 +58,11 @@ Tags:       Controlled tags (rel:* / type:* / game:* / lang:* / #source/*)
 </details>
 
 <details>
-<summary>点击展开查看收录方法论、学术边界与未来多平台扩展计划</summary>
+<summary>点击展开查看收录方法论、学术边界与多源策展架构</summary>
 
-- **当前数据源与更新节奏**：以 **OpenAlex** 为主数据源，结合 **Crossref** 引文补全与人工质量审计构建；持续通过增量巡检更新（当前快照截至 **2026-11**，共 `586` 篇）。
-- **收录与过滤标准**：要求具备完整摘要（`≥ 120` 字符），通过严格学术预过滤（剔除游戏攻略、预告片、官方同人小说、3D 模型资产及期刊/图书目录页），仅保留经 LLM 判定的核心专论（`core`）与实质性案例研究（`case_study`），拦截全部擦边文（`passing_mention`）。
-- **已知学术边界**：现阶段主要依赖 OpenAlex 索引，对区域性数据库与无 DOI 专著的覆盖尚不完全；`Extra` 中的 `AI Summary` 仅供快速初筛，正式论文引用前请务必核对原文全文。
-- **未来多平台扩展计划**：后续计划逐步对接更多国际与区域学术平台——包括中文学术库（如 **知网 CNKI**、**万方**、**维普**）、日文学术索引（如 **CiNii Research**、**J-STAGE**）、韩文与欧洲知识库（如 **KCI**、**HAL**、**DBLP**）以及 **Semantic Scholar / Google Scholar** 交叉补漏，持续拓宽多语种覆盖面。
+- **当前数据源与更新节奏**：以 **OpenAlex**（含多语种检索与权威出版商无摘要专著/书章节补漏）、**OpenAIRE Graph v2**、**HAL**、**DataCite**、**DiGRA**、**DOAJ**、**CiNii Research** 及合规本地 **CNKI** RefWorks 导出文件构建，结合 **Crossref** 引文补全与人工质量审计（当前快照截至 **2026-12**，共 `702` 篇）。
+- **收录与过滤标准**：通过多层学术预过滤（剔除游戏攻略、预告片、官方同人小说、设定集/谜题书/菜谱书、非学术消费类杂志、3D 模型资产及期刊/图书目录页）、跨源 DOI 与严格标题去重，以及 Multi-LLM 门控，仅保留经核验的核心专论（`core`）与实质性案例研究（`case_study`），拦截全部擦边文（`passing_mention`）。
+- **已知学术边界**：对无 DOI 区域专著与东亚付费库（知网/万方/KCI）的覆盖仍在通过本地 RIS/RefWorks 增量导入持续补齐；`Extra` 中的 `AI Summary` 仅供快速初筛，正式论文引用前请务必核对原文全文。
 
 </details>
 
@@ -83,26 +82,26 @@ Zotero 客户端与网页版均支持 **「左侧单选 1 个文件夹」 + 「�
 - **5. 导入本地 Zotero 配合 Word / LaTeX 写作**：在只读网页库中勾选所需文献，点击顶部导出图标下载 `.ris` 或 `.bib`（BibTeX），拖入自己的 Zotero 桌面端即可联动 Word / LaTeX 插件自动插引文。
 
 <details>
-<summary>点击展开查看完整四维分类体系（58 个集合）与 32 个受控标签清单</summary>
+<summary>点击展开查看完整四维分类体系（60 个集合）与 41 个受控标签清单</summary>
 
 ### 四维分类目录树（`taxonomy.json`）
 
-> 总计 `58` 个集合 = `1` 个根集合 + `4` 个维度目录 + 下表 `53` 个叶子子类。
+> 总计 `60` 个集合 = `1` 个根集合 + `4` 个维度目录 + 下表 `55` 个叶子子类。
 
 | 维度 | 数量 | 包含子类 |
 | :--- | :---: | :--- |
 | **Games** | 12 | `AC1`、`Ezio Trilogy`、`AC3`、`Black Flag`、`Unity`、`Syndicate`、`Origins`、`Odyssey`、`Valhalla`、`Mirage`、`Shadows`、`Other games` |
 | **Subjects** | 13 | `History`、`Education`、`Games studies`、`Narrative`、`Media&Adaptation Studies`、`Identity`、`Culture`、`Architecture`、`Heritage`、`Tourism&Spatial Studies`、`Religious Studies`、`Linguistics&Localization`、`Other subjects` |
 | **Topics** | 19 | `History Memory`、`Authenticity`、`Game-Based Learning & Pedagogy`、`Gender&Race`、`Game mechanism`、`Transmedia Adaptation`、`Player Experience & Affect`、`Power&Ideology`、`Virtual Tourism`、`Mythology & Classical Reception`、`Semiotics & Character Analysis`、`Games Industry`、`Postcolonialism`、`Audio&Music`、`Philosophy & Ontology of Game Worlds`、`Archaeogaming`、`Translation&Localization`、`Game AI, Rendering & Computational Methods`、`Other topics` |
-| **Languages** | 9 | `English`、`Portuguese`、`Spanish`、`French`、`German`、`Indonesian`、`Polish`、`Italian`、`Other languages` |
+| **Languages** | 11 | `Chinese`、`English`、`French`、`German`、`Indonesian`、`Italian`、`Japanese`、`Polish`、`Portuguese`、`Spanish`、`Other languages` |
 
-### 32 个受控标签（5 组正交命名空间）
+### 41 个受控标签（5 组正交命名空间）
 
 - **`rel:*`（`2`）**：`rel:core`（核心专论）、`rel:case-study`（实质性案例研究）
 - **`type:*`（`7`）**：`type:research-article`、`type:thesis`、`type:book-chapter`、`type:conference-paper`、`type:book`、`type:book-review`、`type:other`
 - **`game:*`（`12`）**：`game:ac1` 至 `game:valhalla`，以及 `game:other-games`
-- **`lang:*`（`9`）**：`lang:en`、`lang:pt`、`lang:es`、`lang:fr`、`lang:de`、`lang:id`、`lang:pl`、`lang:it`、`lang:other`
-- **`#source/*`（`2`）**：`#source/openalex`、`#source/auto-retrieved`
+- **`lang:*`（`11`）**：`lang:zh`、`lang:en`、`lang:fr`、`lang:de`、`lang:id`、`lang:it`、`lang:ja`、`lang:pl`、`lang:pt`、`lang:es`、`lang:other`
+- **`#source/*`（`9`）**：`#source/openalex`、`#source/auto-retrieved`、`#source/openaire`、`#source/hal`、`#source/datacite`、`#source/digra`、`#source/doaj`、`#source/cinii`、`#source/cnki`
 
 </details>
 
@@ -114,14 +113,17 @@ Zotero 客户端与网页版均支持 **「左侧单选 1 个文件夹」 + 「�
 
 ```mermaid
 flowchart LR
-    A["OpenAlex API"] --> B["学术预过滤与去重"]
+    A["OpenAlex + 9 源抓取 + RIS/RefWorks"] --> B["学术预过滤与严格去重"]
     B --> C["Multi-LLM 分类门控"]
     C -->|"passing_mention"| D["rejected_cache.json"]
     C -->|"core / case_study"| E["Crossref 引文补全与语种护栏"]
-    E --> F["Zotero 云端与本地缓存"]
+    E --> F["Zotero 云端与 audit_library.py 质检"]
+    F --> G["静态检索站与开放数据集"]
 ```
 
-- **配置与题材彻底解耦**：检索短语、词库矩阵、分类树与 Prompt 规则全部外置在 `domain_config.json` 与 `taxonomy.json`，换研究题材无需改代码。
+- **配置与题材彻底解耦**：检索短语、多语种词表、词库矩阵、分类树与 Prompt 规则全部外置在 `domain_config.json` 与 `taxonomy.json`，换研究题材无需改代码。
+- **零 Key 多源抓取 + 合规本地导出导入**：`harvest_multisource.py` 内置 `9` 个零密钥学术数据源适配器（`hal`、`digra`、`openaire`、`doaj`、`datacite`、`jstage`、`cinii`、`openalex-multi`、`openalex-noabs`），`ingest_exports.py` 零额外依赖解析用户导出的知网 RefWorks `.txt`、`.ris`、`.enw` 与 `.bib` 文件。
+- **入库后质量审计与批次安全回滚**：`audit_library.py` 支持针对私有 `.env` 文库或公开 Zotero 群组（`--group-id`，免密钥）扫描精确/模糊/跨语种重复镜像、OCR 前置数字、脏作者、残留 HTML 与四维目录标签一致性，并支持基于乐观锁的 `--fix-html` 与 `--rollback-batch`。
 - **全大模型通用适配**：一套接口兼容 OpenAI 协议（OpenAI、DeepSeek、Gemini、通义千问、OpenRouter、本地 Ollama）与 Anthropic Claude（保留 Prompt Caching 加速）。
 - **OpenAlex 免费档增量巡检**：`openalex_incremental.py` 通过 `from_publication_date` + 30 天安全重叠窗口与 4 次全池差量回溯实现长期自动更新。
 - **可持续自动快照同步**：`export_catalog.py`（`python export_catalog.py --group-id 6777746 --skip-if-unchanged`）与 `.github/workflows/sync-catalog.yml` 无需任何 API 密钥即可每周自动将公开群组更新至 `data/` 与网页检索站。
@@ -133,10 +135,14 @@ flowchart LR
 | `openalextest.py` | 共享核心引擎（OpenAlex、学术过滤、Multi-LLM、Crossref、Zotero） | 无需修改 |
 | `openalex_sweep.py` | Stage-1 全库直扫脚本（支持 `--dry-run` / `--limit` / `--chunk-size`） | 无需修改 |
 | `openalex_incremental.py` | OpenAlex 免费档增量巡检脚本（`publication` 与 `full-diff` 模式） | 无需修改 |
+| `harvest_multisource.py` | 9 源零密钥学术扩展抓取器（HAL、OpenAIRE、DataCite、DiGRA、DOAJ、J-STAGE、CiNii、OpenAlex） | 无需修改 |
+| `ingest_exports.py` | 零依赖本地导入器（解析知网 RefWorks `.txt`、`.ris`、`.enw`、`.bib`） | 无需修改 |
+| `audit_library.py` | 入库后自动化质量审计与安全回滚 CLI（`--full`、`--latest-batch`、`--fix-html`、`--rollback-batch`） | 无需修改 |
 | `export_catalog.py` | Zotero 公开群组导出器（生成合规 `data/` CSV/JSON 与网页检索数据） | 传入 `--group-id` |
-| `docs/index.html` | 零依赖 GitHub Pages 四维交互检索站（无前端打包要求） | 无需修改 |
+| `docs/index.html` | 零依赖 GitHub Pages 四维交互检索站（内置 `CATALOG_CONFIG` 反馈与 GoatCounter 统计入口） | 按需配置 |
+| `.github/ISSUE_TEMPLATE/` | 结构化 GitHub Issue 表单模板（遗漏文献推荐、单卡纠错、复用案例投稿） | 按需定制 |
 | `data/` | CC0/CC BY 合规 `bibliography.csv`、`bibliography.json` 与数据字典 | 自动生成 |
-| `domain_config.json` | 领域配置文件（检索短语、矩阵词库、标签规则与过滤项） | 需定制 |
+| `domain_config.json` | 领域配置文件（检索短语、多语种词表、标签规则与过滤项） | 需定制 |
 | `taxonomy.json` | Zotero 8 位 Collection Key 分类映射字典 | 需定制 |
 | `CITATION.cff` | GitHub 标准学术引用元数据（`Cite this repository`） | 需定制 |
 | `.github/workflows/sync-catalog.yml` | 免密钥 GitHub Actions 每周自动同步流水线 | 修改 `--group-id` |
@@ -161,6 +167,10 @@ cp .env.example .env
 
 python openalex_sweep.py --dry-run
 python openalex_incremental.py --days 30 --dry-run
+python harvest_multisource.py --source hal,digra,openaire --dry-run
+python ingest_exports.py --input path/to/cnki_or_ris_export.txt --dry-run
+python audit_library.py --group-id 6777746 --full
+python audit_library.py --latest-batch --export-report audit_report.md
 ```
 
 <details>
@@ -248,7 +258,7 @@ LLM_MODEL=claude-haiku-5-5
 
 ## 🤝 参与贡献、引用与致谢
 
-- **补充遗漏论文或纠错反馈**：为保障分类质量，公开 Zotero 群组保持只读（`Public, Closed Membership`）。若发现漏收文献（包括中文、日文及其他语种研究）或题录/分类有误，欢迎提交 **[GitHub Issue](https://github.com/yiersan-73/assassins-creed-bibliography/issues)**（附标题、DOI/链接及建议分类），也欢迎提交代码或配置 PR。
+- **补充遗漏论文、纠错反馈或投稿复用案例**：为保障分类质量，公开 Zotero 群组保持只读（`Public, Closed Membership`）。你可以直接点击 **[在线交互检索站](https://yiersan-73.github.io/assassins-creed-bibliography/)** 顶部的「反馈 / 推荐论文」或每篇文献卡片右下角的「纠错」按钮提交建议（支持在 `docs/index.html` 的 `CATALOG_CONFIG` 接入免登录 Tally 与腾讯问卷），或选择结构化 **[GitHub Issue 表单](https://github.com/yiersan-73/assassins-creed-bibliography/issues/new/choose)**（`推荐遗漏文献`、`文献纠错`、`提交跨学科复用案例`）。同样欢迎提交 PR 改进流水线。
 - **致谢**：感谢 **OpenAlex**、**Crossref** 与 **Zotero** 提供的开放学术元数据与文献管理基础设施。
 
 <details>
