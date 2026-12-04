@@ -4,8 +4,8 @@ message: "If you use this bibliographic dataset or curation pipeline in your res
 type: dataset
 authors:
   - alias: "yiersan-73"
-version: 1.2.0
-date-released: 2026-12-02
+version: 1.3.0
+date-released: 2026-12-04
 doi: "10.5281/zenodo.24557853"
 license: MIT
 repository-code: "https://github.com/yiersan-73/assassins-creed-bibliography"

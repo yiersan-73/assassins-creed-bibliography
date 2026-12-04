@@ -121,7 +121,7 @@ flowchart LR
     F --> G["静态检索站与开放数据集"]
 ```
 
-- **配置与题材彻底解耦**：检索短语、多语种词表、词库矩阵、分类树与 Prompt 规则全部外置在 `domain_config.json` 与 `taxonomy.json`，换研究题材无需改代码。
+- **配置与题材彻底解耦（支持跨学科复杂检索）**：扁平检索词、跨学科布尔合取组（`search_groups`：`(A组) AND (B组) AND (C组)`）、多语种词表、种子 DOI 双向引文雪球（`seed_dois` + `snowball`）、期刊别名保护与学生拦截词、分类树与 Prompt 规则全部外置在 `domain_config.json` 与 `taxonomy.json`。所有 `--dry-run` 试跑均做到零副作用（不回溯加载上级 `.env`、不访问 Zotero API、不写入状态文件）。
 - **零 Key 多源抓取 + 合规本地导出导入**：`harvest_multisource.py` 内置 `9` 个零密钥学术数据源适配器（`hal`、`digra`、`openaire`、`doaj`、`datacite`、`jstage`、`cinii`、`openalex-multi`、`openalex-noabs`），`ingest_exports.py` 零额外依赖解析用户导出的知网 RefWorks `.txt`、`.ris`、`.enw` 与 `.bib` 文件。
 - **入库后质量审计与批次安全回滚**：`audit_library.py` 支持针对私有 `.env` 文库或公开 Zotero 群组（`--group-id`，免密钥）扫描精确/模糊/跨语种重复镜像、OCR 前置数字、脏作者、残留 HTML 与四维目录标签一致性，并支持基于乐观锁的 `--fix-html` 与 `--rollback-batch`。
 - **全大模型通用适配**：一套接口兼容 OpenAI 协议（OpenAI、DeepSeek、Gemini、通义千问、OpenRouter、本地 Ollama）与 Anthropic Claude（保留 Prompt Caching 加速）。
@@ -132,13 +132,14 @@ flowchart LR
 
 | 文件名 | 核心职责 | 换主题需修改? |
 | :--- | :--- | :---: |
-| `openalextest.py` | 共享核心引擎（OpenAlex、学术过滤、Multi-LLM、Crossref、Zotero） | 无需修改 |
-| `openalex_sweep.py` | Stage-1 全库直扫脚本（支持 `--dry-run` / `--limit` / `--chunk-size`） | 无需修改 |
+| `openalextest.py` | 共享核心引擎（OpenAlex CNF/双向雪球、学术过滤、Multi-LLM、Crossref、Zotero） | 无需修改 |
+| `openalex_sweep.py` | Stage-1 全库直扫脚本（支持 `--dry-run` / `--sort` / `--from-year` / `--export-preview`） | 无需修改 |
 | `openalex_incremental.py` | OpenAlex 免费档增量巡检脚本（`publication` 与 `full-diff` 模式） | 无需修改 |
 | `harvest_multisource.py` | 9 源零密钥学术扩展抓取器（HAL、OpenAIRE、DataCite、DiGRA、DOAJ、J-STAGE、CiNii、OpenAlex） | 无需修改 |
 | `ingest_exports.py` | 零依赖本地导入器（解析知网 RefWorks `.txt`、`.ris`、`.enw`、`.bib`） | 无需修改 |
 | `audit_library.py` | 入库后自动化质量审计与安全回滚 CLI（`--full`、`--latest-batch`、`--fix-html`、`--rollback-batch`） | 无需修改 |
 | `export_catalog.py` | Zotero 公开群组导出器（生成合规 `data/` CSV/JSON 与网页检索数据） | 传入 `--group-id` |
+| `test_core.py` | 零联网离线回归测试脚本（锁死 CNF、归一化、隔离与模拟入库链路） | 无需修改 |
 | `docs/index.html` | 零依赖 GitHub Pages 四维交互检索站（内置 `CATALOG_CONFIG` 反馈与 GoatCounter 统计入口） | 按需配置 |
 | `.github/ISSUE_TEMPLATE/` | 结构化 GitHub Issue 表单模板（遗漏文献推荐、单卡纠错、复用案例投稿） | 按需定制 |
 | `data/` | CC0/CC BY 合规 `bibliography.csv`、`bibliography.json` 与数据字典 | 自动生成 |
@@ -165,7 +166,9 @@ pip install -r requirements.txt
 cp .env.example .env
 # 编辑 .env，填入大模型接口/密钥、Zotero 账号与 ZOTERO_ROOT_COLLECTION_KEY
 
-python openalex_sweep.py --dry-run
+python test_core.py
+python openalex_sweep.py --dry-run --sort cited_by_count:desc --limit 30 --export-preview preview.csv
+python openalextest.py --dry-run --snowball-only --export-preview snowball.json
 python openalex_incremental.py --days 30 --dry-run
 python harvest_multisource.py --source hal,digra,openaire --dry-run
 python ingest_exports.py --input path/to/cnki_or_ris_export.txt --dry-run
@@ -228,26 +231,40 @@ LLM_MODEL=claude-haiku-5-5
 </details>
 
 <details>
-<summary>点击展开查看跨题材复用 domain_config.json 示例（如 Digital Dunhuang）</summary>
+<summary>点击展开查看跨题材复用 domain_config.json 示例（支持交叉学科 CNF 检索组与双向引文雪球）</summary>
 
 ```json
 {
-  "topic_name": "Digital Dunhuang",
-  "topic_domain": "Digital Humanities & Dunhuang Mogao Caves studies",
-  "search_phrases": ["digital dunhuang", "mogao caves"],
-  "entities": ["Digital Dunhuang", "Mogao Caves"],
-  "perspectives": ["photogrammetry", "cultural heritage", "virtual conservation"],
+  "topic_name": "Urban Street-Canyon Microclimate",
+  "topic_domain": "Urban geography & pedestrian thermal/PM2.5 exposure",
+  "search_groups": [
+    ["street canyon", "sky view factor", "shade", "building morphology"],
+    ["microclimate", "thermal comfort", "PM2.5", "air quality"],
+    ["pedestrian", "walkability", "sidewalk", "urban street"]
+  ],
+  "search_match_min_groups": 3,
+  "exact_override_phrases": ["pedestrian thermal comfort"],
+  "seed_dois": ["10.3390/su152416884"],
+  "snowball": {
+    "directions": ["cites", "cited_by"],
+    "filter_mode": "relaxed",
+    "relaxed_min_groups": 1,
+    "extra_terms": ["walkability", "street environment"],
+    "max_per_seed": 20
+  },
+  "blocked_student_keywords": ["9th grade", "homework", "coursework"],
+  "entities": ["street canyon", "pedestrian corridor"],
+  "perspectives": ["thermal comfort", "PM2.5", "mobile monitoring"],
   "taxonomy_defaults": {
-    "Periods": "General",
-    "Themes": "Other themes",
+    "Dimensions": "General",
     "Languages": "English"
   },
   "tag_dimensions": {
-    "Periods": { "prefix": "period" },
     "Languages": { "prefix": "lang", "aliases": { "English": "en" } }
   }
 }
 ```
+> **提示**：单一实体题材（如 *Assassin's Creed* 或 *Digital Dunhuang*）仍可继续使用扁平 `"search_phrases": [...]` 无需配置 `search_groups`。本地匹配会自动对上下标（如 `PM₂.₅`）、连字符（`pedestrian-level`）与英文缩写词边界（如 `GIS`、`SVF`）完成归一化处理。
 
 </details>
 
@@ -284,7 +301,11 @@ LLM_MODEL=claude-haiku-5-5
 
 ---
 
-## 📄 开源协议
+## 📄 开源协议与免责声明
 
-- **策展书目元数据**：公开 Zotero 文献元数据采用 **CC BY 4.0 / CC0** 开放共享，仅供学术检索与引用。
 - **源代码与配置模板**：遵循 [MIT License](./LICENSE) 开源许可。
+- **客观书目元数据**：标题、作者、年份、期刊/出版社、DOI 与 URL 等客观事实元数据按 **CC0 1.0** 开放共享。
+- **人工设计的 4D 分类体系结构**：四维分类树（`Games`、`Subjects`、`Topics`、`Languages`）及受控标签体系按 **CC BY 4.0** 共享。
+- **LLM 生成的一句话分诊摘要（`ai_summary`）**：按 **CC0 1.0 / 按现状（as-is）** 提供，不主张著作权；引用前请务必核对原文全文。
+
+> **免责声明 / Disclaimer**：本项目为独立开源学术文献书目项目，与育碧（Ubisoft）无任何隶属、背书或赞助关系。Independent open-source academic bibliography project; not affiliated with, endorsed by, or sponsored by Ubisoft.

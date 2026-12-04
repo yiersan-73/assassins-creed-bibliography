@@ -368,11 +368,11 @@ def classify_and_ingest(papers: List[dict], chunk_size: int = 50) -> Dict[str, i
                 source_type=source_type,
             )
 
-            ac_rel = ai_result.get("relevance") or ai_result.get("ac_relevance", "case_study")
+            relevance = ai_result.get("relevance") or "case_study"
             doc_type = ai_result.get("doc_type", "research-article")
-            print(f"🎯 Relevance: {ac_rel} | DocType: {doc_type}")
+            print(f"🎯 Relevance: {relevance} | DocType: {doc_type}")
 
-            if ac_rel == "passing_mention":
+            if relevance == "passing_mention":
                 print(
                     f"🚫 [Gatekeeper] Classified as passing_mention; skipping Zotero and recording in {core.REJECTED_CACHE_FILE}"
                 )
@@ -390,7 +390,7 @@ def classify_and_ingest(papers: List[dict], chunk_size: int = 50) -> Dict[str, i
                 time.sleep(0.3)
                 continue
 
-            if ac_rel == "core":
+            if relevance == "core":
                 totals["core"] += 1
             else:
                 totals["case_study"] += 1
@@ -517,9 +517,12 @@ def main(argv: Optional[List[str]] = None) -> None:
     else:
         print(f"🗓️ Incremental start date: {since_date} ({reason}) | Strategy: publication (from_publication_date)")
 
-    existing_titles, existing_dois = core.get_existing_zotero_cache(
-        core.ROOT_COLLECTION_KEY
-    )
+    if args.dry_run:
+        existing_titles, existing_dois = core.load_local_cache_offline()
+    else:
+        existing_titles, existing_dois = core.get_existing_zotero_cache(
+            core.ROOT_COLLECTION_KEY
+        )
     rejected_titles, rejected_dois = core.load_rejected_cache()
     seen_titles = existing_titles | rejected_titles
     seen_dois = existing_dois | rejected_dois

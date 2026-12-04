@@ -9,10 +9,10 @@ candidates through the shared `openalextest.py` pipeline (LLM classification
 + passing_mention gatekeeper + native Zotero push).
 
 Usage:
-  python openalex_sweep.py                     # Sweep & ingest all remaining Stage-1 papers
-  python openalex_sweep.py --dry-run           # Preview remaining candidates without LLM/Zotero writes
-  python openalex_sweep.py --limit 50          # Cap candidates processed in this run
-  python openalex_sweep.py --chunk-size 50     # Checkpoint & push every N candidates (default: 50)
+  python openalex_sweep.py                                        # Sweep & ingest all remaining Stage-1 papers
+  python openalex_sweep.py --dry-run --sort cited_by_count:desc   # Preview top-cited candidates (zero writes)
+  python openalex_sweep.py --dry-run --limit 50 --export-preview preview.csv
+  python openalex_sweep.py --limit 50 --chunk-size 50             # Cap & checkpoint every N candidates
 """
 
 import argparse
@@ -35,12 +35,14 @@ def fetch_stage1_pool(
     max_retries: int = 3,
     max_rate_retries: int = 5,
     sort: Optional[str] = "publication_date:desc",
+    from_year: Optional[int] = None,
+    to_year: Optional[int] = None,
 ) -> Tuple[List[dict], Dict[str, int]]:
     """
-    Directly sweep the OpenAlex Stage-1 exact-phrase pool (bypassing the query matrix)
+    Directly sweep the OpenAlex Stage-1 pool (bypassing the query matrix)
     and return all new candidate papers passing the academic pre-filter.
-    Automatically backs off on transient HTTP 429 pacing limits and raises
-    OpenAlexQuotaExceededError with partial_papers when the daily budget is exhausted.
+    Supports CNF `search_groups` or flat `search_phrases`, configurable sort order,
+    and optional publication-year bounds (`from_year` / `to_year`).
     """
     valid_papers: List[dict] = []
     stats = {
@@ -51,15 +53,23 @@ def fetch_stage1_pool(
     }
     page = 1
 
+    flt = core.OPENALEX_BASE_FILTER
+    if from_year is not None and to_year is not None:
+        flt = f"{flt},publication_year:{from_year}-{to_year}"
+    elif from_year is not None:
+        flt = f"{flt},publication_year:>{from_year - 1}"
+    elif to_year is not None:
+        flt = f"{flt},publication_year:<{to_year + 1}"
+
     print(
-        f"🔍 [OpenAlex Sweep] Scanning Stage-1 exact-phrase pool (per_page={per_page}"
+        f"🔍 [OpenAlex Sweep] Scanning Stage-1 pool (per_page={per_page}, sort={sort or 'default'}, max_pages={max_pages}"
         + (f", limit={limit}" if limit else ", unlimited")
         + ")..."
     )
 
     while page <= max_pages and (limit is None or len(valid_papers) < limit):
         params = {
-            "filter": core.OPENALEX_BASE_FILTER,
+            "filter": flt,
             "per_page": per_page,
             "page": page,
         }
@@ -211,36 +221,47 @@ def fetch_stage1_pool(
     return valid_papers, stats
 
 
-def print_dry_run_summary(papers: List[dict], stats: Dict[str, int]) -> None:
-    """Read-only preview mode: print candidate distribution and samples without calling the LLM or writing caches."""
+def print_dry_run_summary(
+    papers: List[dict],
+    stats: Dict[str, int],
+    preview_count: int = 20,
+) -> None:
+    """Read-only preview mode: print candidate distribution and untrimmed samples without LLM or Zotero writes."""
     title_hits = 0
     abs_only = 0
     type_counter: Counter = Counter()
+    venue_counter: Counter = Counter()
 
     for p in papers:
-        nt = core.normalize_text(p.get("title", ""))
-        if core.SEARCH_PHRASES_NORM and any(kw in nt for kw in core.SEARCH_PHRASES_NORM):
+        hit_title, _ = core.matches_domain_topic(p.get("title") or "")
+        if hit_title:
             title_hits += 1
         else:
             abs_only += 1
         type_counter[p.get("workType") or "unknown"] += 1
+        v = (p.get("venue") or "").strip()
+        if v:
+            venue_counter[v] += 1
 
-    print("\n" + "=" * 56)
-    print("🧪 [DRY-RUN COMPLETE] LLM was not called; no Zotero or local cache writes performed")
+    print("\n" + "=" * 64)
+    print("🧪 [DRY-RUN COMPLETE] Zero LLM calls; zero Zotero or cache writes")
     print(
         f"📊 Total OpenAlex hits: {stats.get('total_hits', 0)} | Pages scanned: {stats.get('pages_scanned', 0)} | "
         f"New filtered candidates: {len(papers)}"
     )
-    print(f"   • Topic in title: {title_hits} | Topic in abstract only: {abs_only}")
+    print(f"   • Topic matched in title: {title_hits} | Abstract/combined: {abs_only}")
     print(f"   • OpenAlex work types: {dict(type_counter)}")
+    if venue_counter:
+        print(f"   • Top venues: {dict(venue_counter.most_common(6))}")
     if papers:
-        print("   • First 10 candidates:")
-        for i, p in enumerate(papers[:10], 1):
+        show_n = min(max(1, preview_count), len(papers))
+        print(f"   • First {show_n} candidates:")
+        for i, p in enumerate(papers[:show_n], 1):
             print(
                 f"     [{i:2d}] [{p.get('year') or '?'}] ({p.get('workType') or '?'}) "
-                f"cite={p.get('citationCount', 0):3d} | {(p.get('title') or '')[:75]}"
+                f"cite={p.get('citationCount', 0):4d} | {p.get('title') or ''}"
             )
-    print("=" * 56)
+    print("=" * 64)
 
 
 def classify_and_ingest_in_chunks(papers: List[dict], chunk_size: int = 50) -> Dict[str, int]:
@@ -288,11 +309,11 @@ def classify_and_ingest_in_chunks(papers: List[dict], chunk_size: int = 50) -> D
                 source_type=source_type,
             )
 
-            ac_rel = ai_result.get("relevance") or ai_result.get("ac_relevance", "case_study")
+            relevance = ai_result.get("relevance") or "case_study"
             doc_type = ai_result.get("doc_type", "research-article")
-            print(f"🎯 Relevance: {ac_rel} | DocType: {doc_type}")
+            print(f"🎯 Relevance: {relevance} | DocType: {doc_type}")
 
-            if ac_rel == "passing_mention":
+            if relevance == "passing_mention":
                 print(
                     f"🚫 [Gatekeeper] Classified as passing_mention; skipping Zotero and recording in {core.REJECTED_CACHE_FILE}"
                 )
@@ -310,7 +331,7 @@ def classify_and_ingest_in_chunks(papers: List[dict], chunk_size: int = 50) -> D
                 time.sleep(0.3)
                 continue
 
-            if ac_rel == "core":
+            if relevance == "core":
                 totals["core"] += 1
             else:
                 totals["case_study"] += 1
@@ -362,18 +383,52 @@ def classify_and_ingest_in_chunks(papers: List[dict], chunk_size: int = 50) -> D
 
 def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="OpenAlex Stage-1 full-pool direct sweep script (bypasses the configured entity-perspective keyword matrix)"
+        description="OpenAlex Stage-1 full-pool direct sweep script (supports CNF search_groups, sorting, and preview export)"
     )
     parser.add_argument(
         "--dry-run",
         action="store_true",
-        help="Read-only preview: scan and count unharvested candidates without calling the LLM or writing to Zotero/caches",
+        help="Read-only preview: zero Zotero/LLM network calls and zero local cache writes",
     )
     parser.add_argument(
         "--limit",
         type=int,
         default=None,
         help="Maximum number of new candidates to process in this run (default: unlimited full Stage-1 sweep)",
+    )
+    parser.add_argument(
+        "--max-pages",
+        type=int,
+        default=50,
+        help="Maximum OpenAlex pages (200 items/page) to scan in this run (default: 50)",
+    )
+    parser.add_argument(
+        "--sort",
+        default="publication_date:desc",
+        help="OpenAlex sort order (e.g., publication_date:desc, cited_by_count:desc, relevance_score:desc, publication_date:asc)",
+    )
+    parser.add_argument(
+        "--from-year",
+        type=int,
+        default=None,
+        help="Optional lower publication year bound (inclusive, e.g., 2015)",
+    )
+    parser.add_argument(
+        "--to-year",
+        type=int,
+        default=None,
+        help="Optional upper publication year bound (inclusive, e.g., 2026)",
+    )
+    parser.add_argument(
+        "--export-preview",
+        default=None,
+        help="Optional .json or .csv output path to export full candidate metadata for human audit",
+    )
+    parser.add_argument(
+        "--preview-count",
+        type=int,
+        default=20,
+        help="Number of untrimmed candidates printed in --dry-run terminal output (default: 20)",
     )
     parser.add_argument(
         "--chunk-size",
@@ -388,6 +443,8 @@ def main(argv: Optional[List[str]] = None) -> None:
     args = parse_args(argv)
     if args.limit is not None and args.limit <= 0:
         raise SystemExit("❌ --limit must be a positive integer.")
+    if args.max_pages <= 0:
+        raise SystemExit("❌ --max-pages must be a positive integer.")
     core.validate_runtime_credentials(
         require_llm=not args.dry_run, require_zotero=not args.dry_run
     )
@@ -396,11 +453,15 @@ def main(argv: Optional[List[str]] = None) -> None:
         print("🔑 OpenAlex API Key loaded ($1.00/day dedicated quota mode)")
     else:
         print("⚠️ OPENALEX_API_KEY not configured; using shared anonymous IP quota mode")
-    print(f"🤖 LLM Provider: {core.LLM_PROVIDER} | Model: {core.LLM_MODEL}")
+    if not args.dry_run:
+        print(f"🤖 LLM Provider: {core.LLM_PROVIDER} | Model: {core.LLM_MODEL}")
 
-    existing_titles, existing_dois = core.get_existing_zotero_cache(
-        core.ROOT_COLLECTION_KEY
-    )
+    if args.dry_run:
+        existing_titles, existing_dois = core.load_local_cache_offline()
+    else:
+        existing_titles, existing_dois = core.get_existing_zotero_cache(
+            core.ROOT_COLLECTION_KEY
+        )
     rejected_titles, rejected_dois = core.load_rejected_cache()
     seen_titles = existing_titles | rejected_titles
     seen_dois = existing_dois | rejected_dois
@@ -415,6 +476,10 @@ def main(argv: Optional[List[str]] = None) -> None:
             existing_titles=seen_titles,
             existing_dois=seen_dois,
             limit=args.limit,
+            max_pages=args.max_pages,
+            sort=args.sort,
+            from_year=args.from_year,
+            to_year=args.to_year,
         )
     except core.OpenAlexQuotaExceededError as e:
         papers = e.partial_papers
@@ -429,8 +494,16 @@ def main(argv: Optional[List[str]] = None) -> None:
         print(f"❌ OpenAlex sweep request failed: {e}")
         return
 
+    if args.export_preview:
+        core.export_preview_file(
+            args.export_preview,
+            papers,
+            meta={"sort": args.sort, "stats": stats, "dry_run": args.dry_run},
+        )
+        print(f"💾 Exported {len(papers)} candidate preview record(s) to: {args.export_preview}")
+
     if args.dry_run:
-        print_dry_run_summary(papers, stats)
+        print_dry_run_summary(papers, stats, preview_count=args.preview_count)
         return
 
     if not papers:

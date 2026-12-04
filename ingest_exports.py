@@ -490,8 +490,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     if not resolved_files:
         raise SystemExit(f"❌ No files matched: {args.input}")
 
-    if args.dry_run and (core._is_placeholder(core.ZOTERO_API_KEY) or core._is_placeholder(core.ZOTERO_USER_ID)):
-        existing_titles, existing_dois = set(), set()
+    if args.dry_run:
+        existing_titles, existing_dois = core.load_local_cache_offline()
     else:
         existing_titles, existing_dois = core.get_existing_zotero_cache(core.ROOT_COLLECTION_KEY)
     rejected_titles, rejected_dois = core.load_rejected_cache()
@@ -519,7 +519,7 @@ def main(argv: Optional[List[str]] = None) -> int:
 
             if args.skip_topic_check:
                 venue_low = f"{paper.get('venue', '')} {paper.get('publisher', '')}".lower()
-                ok = (paper.get("workType") != "newspaper") and not any(bv in venue_low for bv in (core.BLOCKED_VENUES or []))
+                ok = (paper.get("workType") != "newspaper") and not core.is_venue_blocked(venue_low)
             else:
                 ok = multi.is_valid_multisource_candidate(
                     paper,

@@ -121,7 +121,7 @@ flowchart LR
     F --> G["Static Web Catalog & Datasets"]
 ```
 
-- **Config-Driven & Topic-Agnostic**: All search phrases, multilingual terms, query matrices, taxonomy mappings, and prompt rules live in `domain_config.json` and `taxonomy.json`.
+- **Config-Driven & Cross-Domain Ready**: All search phrases (or Boolean CNF AND-of-ORs `search_groups` for interdisciplinary queries), multilingual terms, `seed_dois` bidirectional citation snowballing, venue aliases, student-filter rules, taxonomy mappings, and prompt rules live in `domain_config.json` and `taxonomy.json`. All `--dry-run` workflows are strictly side-effect-free (no parent `.env` leakage, no Zotero API calls, no state writes).
 - **Zero-Key Multi-Source Harvester + Local Export Importer**: `harvest_multisource.py` fans out across `9` zero-key academic adapters (`hal`, `digra`, `openaire`, `doaj`, `datacite`, `jstage`, `cinii`, `openalex-multi`, `openalex-noabs`), while `ingest_exports.py` parses legal user-exported CNKI RefWorks `.txt`, `.ris`, `.enw`, and `.bib` files with zero extra dependencies.
 - **Post-Ingestion QA & Rollback CLI**: `audit_library.py` inspects any live library or public Zotero group (`--group-id`) for exact/fuzzy/cross-language duplicate mirrors, OCR prefixes, dirty creators, inline HTML, and 4D taxonomy-tag drift, with safe optimistic-locking `--fix-html` and `--rollback-batch`.
 - **Provider-Agnostic LLM Engine**: Supports OpenAI-compatible endpoints (OpenAI, DeepSeek, Gemini, Qwen, OpenRouter, local Ollama) alongside Anthropic Claude with prompt caching.
@@ -132,13 +132,14 @@ flowchart LR
 
 | File | Role | Edit for New Topic? |
 | :--- | :--- | :---: |
-| `openalextest.py` | Shared core engine (OpenAlex, pre-filter, Multi-LLM, Crossref, Zotero) | No |
-| `openalex_sweep.py` | Stage-1 full-pool sweep CLI (`--dry-run`, `--limit`, `--chunk-size`) | No |
+| `openalextest.py` | Shared core engine (OpenAlex CNF/snowball, pre-filter, Multi-LLM, Crossref, Zotero) | No |
+| `openalex_sweep.py` | Stage-1 full-pool sweep CLI (`--dry-run`, `--sort`, `--from-year`, `--export-preview`) | No |
 | `openalex_incremental.py` | Free-Plan incremental monitor (`publication` & `full-diff` modes) | No |
 | `harvest_multisource.py` | 9-source zero-key academic harvester (HAL, OpenAIRE, DataCite, DiGRA, DOAJ, J-STAGE, CiNii, OpenAlex) | No |
 | `ingest_exports.py` | Zero-dependency local importer for CNKI RefWorks `.txt`, `.ris`, `.enw`, and `.bib` exports | No |
 | `audit_library.py` | Post-ingestion auditor (`--full`, `--latest-batch`, `--fix-html`, `--rollback-batch`) | No |
 | `export_catalog.py` | Public Zotero group exporter (`data/` CSV/JSON + web `catalog.json`) | Pass `--group-id` |
+| `test_core.py` | Zero-network offline regression test suite (CNF, normalization, isolation, mocks) | No |
 | `docs/index.html` | Zero-dependency GitHub Pages 4D catalog with Feedback/Report & GoatCounter config (`CATALOG_CONFIG`) | Optional |
 | `.github/ISSUE_TEMPLATE/` | Structured YAML forms (`suggest-paper`, `fix-metadata`, `reuse-showcase`) | Optional |
 | `data/` | CC0/CC BY sanitized `bibliography.csv`, `bibliography.json`, & data card | Auto-generated |
@@ -165,7 +166,9 @@ pip install -r requirements.txt
 cp .env.example .env
 # Edit .env with your LLM endpoint/key, Zotero credentials, and ZOTERO_ROOT_COLLECTION_KEY
 
-python openalex_sweep.py --dry-run
+python test_core.py
+python openalex_sweep.py --dry-run --sort cited_by_count:desc --limit 30 --export-preview preview.csv
+python openalextest.py --dry-run --snowball-only --export-preview snowball.json
 python openalex_incremental.py --days 30 --dry-run
 python harvest_multisource.py --source hal,digra,openaire --dry-run
 python ingest_exports.py --input path/to/cnki_or_ris_export.txt --dry-run
@@ -232,22 +235,36 @@ LLM_MODEL=claude-haiku-5-5
 
 ```json
 {
-  "topic_name": "Digital Dunhuang",
-  "topic_domain": "Digital Humanities & Dunhuang Mogao Caves studies",
-  "search_phrases": ["digital dunhuang", "mogao caves"],
-  "entities": ["Digital Dunhuang", "Mogao Caves"],
-  "perspectives": ["photogrammetry", "cultural heritage", "virtual conservation"],
+  "topic_name": "Urban Street-Canyon Microclimate",
+  "topic_domain": "Urban geography & pedestrian thermal/PM2.5 exposure",
+  "search_groups": [
+    ["street canyon", "sky view factor", "shade", "building morphology"],
+    ["microclimate", "thermal comfort", "PM2.5", "air quality"],
+    ["pedestrian", "walkability", "sidewalk", "urban street"]
+  ],
+  "search_match_min_groups": 3,
+  "exact_override_phrases": ["pedestrian thermal comfort"],
+  "seed_dois": ["10.3390/su152416884"],
+  "snowball": {
+    "directions": ["cites", "cited_by"],
+    "filter_mode": "relaxed",
+    "relaxed_min_groups": 1,
+    "extra_terms": ["walkability", "street environment"],
+    "max_per_seed": 20
+  },
+  "blocked_student_keywords": ["9th grade", "homework", "coursework"],
+  "entities": ["street canyon", "pedestrian corridor"],
+  "perspectives": ["thermal comfort", "PM2.5", "mobile monitoring"],
   "taxonomy_defaults": {
-    "Periods": "General",
-    "Themes": "Other themes",
+    "Dimensions": "General",
     "Languages": "English"
   },
   "tag_dimensions": {
-    "Periods": { "prefix": "period" },
     "Languages": { "prefix": "lang", "aliases": { "English": "en" } }
   }
 }
 ```
+> **Note**: Simple single-entity topics (such as *Digital Dunhuang* or *Assassin's Creed*) can simply use flat `"search_phrases": [...]` instead of `"search_groups"`. Unicode subscripts (`PM₂.₅`), hyphens (`pedestrian-level`), and short-acronym word boundaries (`GIS`, `SVF`) are normalized automatically during local matching.
 
 </details>
 
@@ -284,7 +301,11 @@ LLM_MODEL=claude-haiku-5-5
 
 ---
 
-## 📄 License
+## 📄 License & Disclaimer
 
-- **Bibliographic Metadata**: Curated Zotero metadata is openly shared under **CC BY 4.0 / CC0** for academic research and citation indexing.
 - **Source Code & Templates**: Released under the [MIT License](./LICENSE).
+- **Objective Bibliographic Metadata**: Factual citation metadata (titles, authors, years, venues, DOIs, URLs) is dedicated under **CC0 1.0**.
+- **Human-Designed 4D Taxonomy Structure**: The four-dimensional collection taxonomy (`Games`, `Subjects`, `Topics`, `Languages`) and controlled tag architecture are licensed under **CC BY 4.0**.
+- **LLM-Generated One-Sentence Triage Summaries (`ai_summary`)**: Provided under **CC0 1.0 / as-is** with no copyright claim.
+
+> **Disclaimer**: Independent open-source academic bibliography project; not affiliated with, endorsed by, or sponsored by Ubisoft.

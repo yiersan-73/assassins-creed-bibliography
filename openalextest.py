@@ -11,6 +11,8 @@ Features:
 - Provider-Agnostic Multi-LLM Classification (OpenAI-Compatible & Anthropic) & Guardrails
 """
 
+import argparse
+import csv
 import datetime
 import html
 import json
@@ -18,12 +20,31 @@ import os
 import re
 import tempfile
 import time
+import unicodedata
 from typing import Any, Dict, List, Optional, Set, Tuple
 
 from dotenv import load_dotenv
 
-# Automatically load .env from the working directory
-load_dotenv()
+
+def _load_local_dotenv() -> None:
+    """
+    Load .env strictly from DOTENV_PATH or the current working directory.
+    Never traverses parent directories so child experiment folders cannot
+    accidentally inherit a parent workspace's production credentials.
+    """
+    if str(os.getenv("PYTHON_DOTENV_DISABLED") or "").strip().lower() in ("1", "true", "yes"):
+        return
+    explicit = (os.getenv("DOTENV_PATH") or "").strip()
+    if explicit:
+        if os.path.exists(explicit):
+            load_dotenv(dotenv_path=explicit)
+        return
+    local_env = os.path.join(os.getcwd(), ".env")
+    if os.path.isfile(local_env):
+        load_dotenv(dotenv_path=local_env)
+
+
+_load_local_dotenv()
 
 import requests
 from pyzotero import zotero
@@ -80,10 +101,10 @@ def _is_placeholder(val: str) -> bool:
 
 
 def validate_runtime_credentials(require_llm: bool = True, require_zotero: bool = True) -> None:
-    """Validate required .env credentials and root collection key before network execution."""
-    if _is_placeholder(ROOT_COLLECTION_KEY):
-        raise SystemExit("❌ ZOTERO_ROOT_COLLECTION_KEY is missing or still set to a placeholder in .env.")
+    """Validate required .env credentials before live network writes."""
     if require_zotero:
+        if _is_placeholder(ROOT_COLLECTION_KEY):
+            raise SystemExit("❌ ZOTERO_ROOT_COLLECTION_KEY is missing or still set to a placeholder in .env.")
         if _is_placeholder(ZOTERO_USER_ID):
             raise SystemExit("❌ ZOTERO_USER_ID is missing or still set to a placeholder in .env.")
         if _is_placeholder(ZOTERO_API_KEY):
@@ -147,28 +168,26 @@ def atomic_json_write(filepath: str, data: Any) -> None:
 # ==========================================
 # 3. Venue Sanitizer & Crossref DOI Recovery
 # ==========================================
-_LOADING_VARIANTS = {
-    "loading",
-    "loading...",
-    "loading..",
-    "loading ..",
-    "loading...: the journal of the canadian game studies association",
-}
-_CANONICAL_PUB_ALIASES = {
-    "games cult.": "Games and Culture",
-    "trans. digit. games res. assoc.": "Transactions of the Digital Games Research Association",
-}
+CANONICAL_VENUE_ALIASES: Dict[str, str] = {}
+PRESERVED_VENUE_NAMES: Set[str] = set()
 
 
 def _canonicalize_pub_title(title: str) -> str:
-    """Unescape HTML entities, collapse whitespace, and normalize known journal aliases."""
+    """Unescape HTML entities, collapse whitespace, and normalize configured venue aliases."""
     cleaned = re.sub(r"\s+", " ", html.unescape(title)).strip()
     low = cleaned.lower()
-    if low in _LOADING_VARIANTS:
-        return "Loading...: The Journal of the Canadian Game Studies Association"
-    if low in _CANONICAL_PUB_ALIASES:
-        return _CANONICAL_PUB_ALIASES[low]
+    if low in CANONICAL_VENUE_ALIASES:
+        return CANONICAL_VENUE_ALIASES[low]
     return cleaned
+
+
+def is_preserved_venue(venue: str) -> bool:
+    """Return True if a venue name (or alias) is explicitly protected in domain_config.json."""
+    if not venue or not isinstance(venue, str):
+        return False
+    cleaned = _canonicalize_pub_title(venue)
+    low_raw = re.sub(r"\s+", " ", html.unescape(venue)).strip().lower()
+    return (cleaned.lower() in PRESERVED_VENUE_NAMES) or (low_raw in PRESERVED_VENUE_NAMES)
 
 
 _THESIS_UNIV_RE = re.compile(r"^.+?\(([^()]+)\)\s*$")
@@ -289,16 +308,16 @@ def sanitize_publication_title(
 ) -> str:
     """
     Sanitize publication venue fields (publicationTitle / bookTitle / proceedingsTitle / university / publisher).
-    Preserves the peer-reviewed journal 'Loading...' (ISSN: 1923-2691), unescapes HTML entities,
-    filters invalid placeholders/eBook wrappers/aggregators, and attempts Crossref DOI recovery.
+    Preserves any venue configured in `preserved_venue_names` / `canonical_venue_aliases`, unescapes HTML
+    entities, filters invalid placeholders/eBook wrappers/aggregators, and attempts Crossref DOI recovery.
     """
     if not raw_pub_title or not isinstance(raw_pub_title, str):
         cleaned_title = ""
     else:
         cleaned_title = _canonicalize_pub_title(raw_pub_title)
 
-    # 1. Legitimate journal exception: 'Loading...' is the Canadian Game Studies Association journal
-    if cleaned_title == "Loading...: The Journal of the Canadian Game Studies Association":
+    # 1. Domain-configured preserved venue exception (e.g., journals with short/ellipsis names)
+    if cleaned_title and is_preserved_venue(cleaned_title):
         return cleaned_title
 
     # 2. Detect dirty placeholders, eBook wrappers, or aggregator names and recover via Crossref DOI
@@ -360,27 +379,113 @@ def sanitize_publication_title(
 # ==========================================
 # 4. Dynamic Domain & Taxonomy Runtime Config
 # ==========================================
+OPENALEX_NON_JUNK_TYPE_FILTER = (
+    "type:!paratext,type:!editorial,type:!erratum,type:!dataset,type:!retraction,type:!software,type:!other"
+)
+DEFAULT_BLOCKED_STUDENT_KEYWORDS = ["9th grade", "homework", "coursework"]
+
+
 def normalize_text(text: str) -> str:
+    """Stable lowercase/apostrophe normalization used for deduplication fingerprint caches."""
     if not text:
         return ""
-    return re.sub(r"[’'‘`\u2019\u2018]", "'", text.lower()).strip()
+    return re.sub(r"[\u2019'\u2018`]", "'", text.lower()).strip()
+
+
+def normalize_for_match(text: str) -> str:
+    """
+    Rich Unicode & punctuation normalization for topic/phrase matching:
+      - NFKC folds subscripts/superscripts & fullwidth chars (PM2.5, CO2, m2, ligatures)
+      - Converts hyphens/dashes/slashes into spaces (pedestrian-level == pedestrian level, H/W == h w)
+      - Collapses common pollutant spacing (pm 2.5 -> pm2.5, pm 10 -> pm10)
+    """
+    if not text:
+        return ""
+    s = unicodedata.normalize("NFKC", str(text)).lower()
+    s = re.sub(r"[\u2019'\u2018`]", "'", s)
+    s = re.sub(r"[\-\u2010\u2011\u2012\u2013\u2014\u2015\u2212/]+", " ", s)
+    s = re.sub(r"\b(pm)\s*(2\s*[.,\u00b7]\s*5)\b", "pm2.5", s)
+    s = re.sub(r"\b(pm)\s+(10|1)\b", r"\1\2", s)
+    s = re.sub(r"\b(co|no|so)\s+(2|x)\b", r"\1\2", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _compile_match_rule(phrase: str) -> Optional[Tuple[str, Optional[re.Pattern]]]:
+    """
+    Compile a normalized phrase into (raw_label, optional_boundary_regex).
+    Pure ASCII terms use alphanumeric word-boundary regexes so short acronyms
+    like 'GIS' or 'SVF' never false-match inside longer words like 'logistics'.
+    Non-ASCII scripts (CJK, Thai, etc.) use substring matching on normalized text.
+    """
+    raw = str(phrase or "").strip()
+    norm = normalize_for_match(raw)
+    if not norm:
+        return None
+    if norm.isascii():
+        pat = re.compile(rf"(?<![a-z0-9]){re.escape(norm)}(?![a-z0-9])")
+        return raw, pat
+    return raw, None
+
+
+def _matches_compiled_rule(norm_text: str, rule: Tuple[str, Optional[re.Pattern]]) -> bool:
+    raw, pat = rule
+    if pat is not None:
+        return bool(pat.search(norm_text))
+    return normalize_for_match(raw) in norm_text
 
 
 def _slugify_tag_part(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", (text or "").lower()).strip("-") or "other"
 
 
-def build_openalex_base_filter(search_phrases: List[str]) -> str:
-    """Build OpenAlex Stage-1 filter string dynamically from domain search phrases."""
-    clean_phrases = [str(p).strip() for p in (search_phrases or []) if str(p).strip()]
+def _quote_openalex_term(term: str) -> str:
+    clean = str(term or "").replace('"', "").strip()
+    return f'"{clean}"' if clean else ""
+
+
+def build_openalex_base_filter(
+    search_phrases: List[str],
+    search_groups: Optional[List[List[str]]] = None,
+) -> str:
+    """
+    Build OpenAlex Stage-1 filter string dynamically:
+      - If `search_groups` (list of OR-groups) is configured, emits repeated
+        `title_and_abstract.search:"a"|"b"` clauses joined by commas (CNF AND-of-ORs).
+      - Otherwise emits a single flat OR clause over `search_phrases`.
+    """
     base_parts = ["has_abstract:true"]
-    if clean_phrases:
-        phrase_expr = "|".join(f'"{p}"' for p in clean_phrases)
-        base_parts.append(f"title_and_abstract.search:{phrase_expr}")
-    base_parts.append(
-        "type:!paratext,type:!editorial,type:!erratum,type:!dataset,type:!retraction,type:!other"
-    )
-    return ",".join(base_parts)
+    clean_groups: List[List[str]] = []
+    for grp in (search_groups or []):
+        if isinstance(grp, list):
+            terms = [str(t).strip() for t in grp if str(t).strip()]
+            if terms:
+                clean_groups.append(terms)
+
+    if clean_groups:
+        for idx, grp in enumerate(clean_groups, 1):
+            if len(grp) > 25:
+                print(
+                    f"⚠️ search_groups[{idx}] has {len(grp)} terms (>25); "
+                    "consider trimming synonyms to keep OpenAlex URLs compact."
+                )
+            expr = "|".join(q for q in (_quote_openalex_term(t) for t in grp) if q)
+            if expr:
+                base_parts.append(f"title_and_abstract.search:{expr}")
+    else:
+        clean_phrases = [str(p).strip() for p in (search_phrases or []) if str(p).strip()]
+        if clean_phrases:
+            phrase_expr = "|".join(q for q in (_quote_openalex_term(p) for p in clean_phrases) if q)
+            if phrase_expr:
+                base_parts.append(f"title_and_abstract.search:{phrase_expr}")
+
+    base_parts.append(OPENALEX_NON_JUNK_TYPE_FILTER)
+    result = ",".join(base_parts)
+    if len(result) > 3500:
+        print(
+            f"⚠️ Constructed OpenAlex filter is {len(result)} chars (>3500); "
+            "very long filters may hit upstream URL limits."
+        )
+    return result
 
 
 def build_system_prompt(
@@ -540,6 +645,22 @@ def build_runtime_config(
 
     search_phrases = [str(p).strip() for p in (domain_cfg.get("search_phrases") or []) if str(p).strip()]
     search_phrases_norm = [normalize_text(p) for p in search_phrases if normalize_text(p)]
+    search_groups: List[List[str]] = []
+    for grp in (domain_cfg.get("search_groups") or []):
+        if isinstance(grp, list):
+            clean_g = [str(t).strip() for t in grp if str(t).strip()]
+            if clean_g:
+                search_groups.append(clean_g)
+
+    raw_min_grp = domain_cfg.get("search_match_min_groups")
+    if isinstance(raw_min_grp, int) and raw_min_grp > 0:
+        search_match_min_groups = min(raw_min_grp, len(search_groups)) if search_groups else 1
+    else:
+        search_match_min_groups = len(search_groups) if search_groups else 1
+
+    exact_override_phrases = [
+        str(p).strip() for p in (domain_cfg.get("exact_override_phrases") or []) if str(p).strip()
+    ]
     multi_phrases = [str(p).strip() for p in (domain_cfg.get("multilingual_search_phrases") or []) if str(p).strip()]
     multi_phrases_norm = [normalize_text(p) for p in multi_phrases if normalize_text(p)]
     topic_name = str(domain_cfg.get("topic_name") or "Target Topic").strip()
@@ -547,19 +668,78 @@ def build_runtime_config(
     perspectives = [str(p).strip() for p in (domain_cfg.get("perspectives") or []) if str(p).strip()]
     seed_queries = [str(q).strip() for q in (domain_cfg.get("seed_queries") or ([topic_name] if topic_name else [])) if str(q).strip()]
 
+    # First-class seed_dois (accepts strings or {doi, ...} dicts; falls back to notes.seed_dois if absent)
+    raw_seeds = domain_cfg.get("seed_dois")
+    if raw_seeds is None and isinstance(domain_cfg.get("notes"), dict):
+        raw_seeds = domain_cfg["notes"].get("seed_dois")
+    seed_dois: List[str] = []
+    for entry in (raw_seeds or []):
+        raw_d = entry.get("doi") if isinstance(entry, dict) else entry
+        clean_d = str(raw_d or "").replace("https://doi.org/", "").replace("http://doi.org/", "").strip().lower()
+        if clean_d and clean_d not in seed_dois:
+            seed_dois.append(clean_d)
+
+    raw_sb = domain_cfg.get("snowball") if isinstance(domain_cfg.get("snowball"), dict) else {}
+    raw_dirs = raw_sb.get("directions") or ["cites"]
+    sb_dirs = [str(d).strip().lower() for d in raw_dirs if str(d).strip().lower() in ("cites", "cited_by")]
+    if not sb_dirs:
+        sb_dirs = ["cites"]
+    default_sb_mode = "relaxed" if search_groups else "strict"
+    sb_mode = str(raw_sb.get("filter_mode") or default_sb_mode).strip().lower()
+    if sb_mode not in ("strict", "relaxed", "none"):
+        sb_mode = default_sb_mode
+    sb_config = {
+        "directions": sb_dirs,
+        "filter_mode": sb_mode,
+        "relaxed_min_groups": max(1, int(raw_sb.get("relaxed_min_groups") or 1)),
+        "extra_terms": [str(t).strip() for t in (raw_sb.get("extra_terms") or []) if str(t).strip()],
+        "max_per_seed": max(1, int(raw_sb.get("max_per_seed") or 25)),
+    }
+
+    # Venue aliases & preserved names (discipline-neutral core; configured per domain)
+    venue_aliases: Dict[str, str] = {}
+    for k, v in (domain_cfg.get("canonical_venue_aliases") or {}).items():
+        ks = str(k or "").strip().lower()
+        vs = str(v or "").strip()
+        if ks and vs:
+            venue_aliases[ks] = vs
+    preserved_venues: Set[str] = {
+        str(v).strip().lower() for v in (domain_cfg.get("preserved_venue_names") or []) if str(v).strip()
+    }
+    for ks, vs in venue_aliases.items():
+        if vs.lower() in preserved_venues:
+            preserved_venues.add(ks)
+
+    if "blocked_student_keywords" in domain_cfg and isinstance(domain_cfg["blocked_student_keywords"], list):
+        blocked_student_kw = [str(k).lower().strip() for k in domain_cfg["blocked_student_keywords"] if str(k).strip()]
+    else:
+        blocked_student_kw = list(DEFAULT_BLOCKED_STUDENT_KEYWORDS)
+
+    raw_min_abs = domain_cfg.get("min_abstract_length")
+    min_abstract_length = int(raw_min_abs) if isinstance(raw_min_abs, int) and raw_min_abs >= 0 else 120
+
+    allow_secondary_dims = {
+        str(d).strip() for d in (domain_cfg.get("allow_secondary_fallback_dimensions") or []) if str(d).strip()
+    }
+
     return {
         "topic_name": topic_name,
         "topic_domain": str(domain_cfg.get("topic_domain") or f"{topic_name} studies").strip(),
         "bot_name": str(domain_cfg.get("bot_name") or "Academic_Literature_Bot/1.0").strip(),
         "search_phrases": search_phrases,
         "search_phrases_norm": search_phrases_norm,
+        "search_groups": search_groups,
+        "search_match_min_groups": search_match_min_groups,
+        "exact_override_phrases": exact_override_phrases,
         "multilingual_search_phrases": multi_phrases,
         "multilingual_search_phrases_norm": multi_phrases_norm,
         "prefix_strip_regex": str(domain_cfg.get("prefix_strip_regex") or "").strip(),
         "seed_queries": seed_queries,
+        "seed_dois": seed_dois,
+        "snowball": sb_config,
         "entities": entities,
         "perspectives": perspectives,
-        "openalex_base_filter": build_openalex_base_filter(search_phrases),
+        "openalex_base_filter": build_openalex_base_filter(search_phrases, search_groups=search_groups),
         "name_to_key_map": name_to_key_map,
         "defaults": defaults,
         "generic_other_keys": generic_other_keys,
@@ -567,7 +747,12 @@ def build_runtime_config(
         "blocked_authors": {str(a).lower().strip() for a in (domain_cfg.get("blocked_authors") or []) if str(a).strip()},
         "blocked_venues": [str(v).lower().strip() for v in (domain_cfg.get("blocked_venues") or []) if str(v).strip()],
         "blocked_title_keywords": [str(k).lower().strip() for k in (domain_cfg.get("blocked_title_keywords") or []) if str(k).strip()],
+        "blocked_student_keywords": blocked_student_kw,
         "blocked_asset_regexes": [str(r) for r in (domain_cfg.get("blocked_asset_regexes") or []) if str(r).strip()],
+        "min_abstract_length": min_abstract_length,
+        "canonical_venue_aliases": venue_aliases,
+        "preserved_venue_names": preserved_venues,
+        "allow_secondary_fallback_dimensions": allow_secondary_dims,
         "system_prompt": build_system_prompt(domain_cfg, taxonomy, generic_other_keys),
     }
 
@@ -581,26 +766,141 @@ TOPIC_DOMAIN: str = _RUNTIME["topic_domain"]
 BOT_NAME: str = _RUNTIME["bot_name"]
 SEARCH_PHRASES: List[str] = _RUNTIME["search_phrases"]
 SEARCH_PHRASES_NORM: List[str] = _RUNTIME["search_phrases_norm"]
+SEARCH_GROUPS: List[List[str]] = _RUNTIME["search_groups"]
+SEARCH_MATCH_MIN_GROUPS: int = _RUNTIME["search_match_min_groups"]
+EXACT_OVERRIDE_PHRASES: List[str] = _RUNTIME["exact_override_phrases"]
 MULTILINGUAL_SEARCH_PHRASES: List[str] = _RUNTIME["multilingual_search_phrases"]
 MULTILINGUAL_SEARCH_PHRASES_NORM: List[str] = _RUNTIME["multilingual_search_phrases_norm"]
 PREFIX_STRIP_REGEX: str = _RUNTIME["prefix_strip_regex"]
 SEED_QUERIES: List[str] = _RUNTIME["seed_queries"]
+SEED_DOIS: List[str] = _RUNTIME["seed_dois"]
+SNOWBALL_CONFIG: Dict[str, Any] = _RUNTIME["snowball"]
 ENTITIES: List[str] = _RUNTIME["entities"]
 PERSPECTIVES: List[str] = _RUNTIME["perspectives"]
 DEFAULTS: Dict[str, str] = _RUNTIME["defaults"]
 GENERIC_OTHER_KEYS: Dict[str, str] = _RUNTIME["generic_other_keys"]
 NAME_TO_KEY_MAP: Dict[str, str] = _RUNTIME["name_to_key_map"]
 DIMENSION_TAG_MAPS: List[Tuple[str, Dict[str, str]]] = _RUNTIME["dimension_tag_maps"]
-GAME_KEY_TO_TAG: Dict[str, str] = dict(next((mp for d, mp in DIMENSION_TAG_MAPS if d == "Games"), {}))
-LANG_KEY_TO_TAG: Dict[str, str] = dict(next((mp for d, mp in DIMENSION_TAG_MAPS if d == "Languages"), {}))
 BLOCKED_AUTHORS: Set[str] = _RUNTIME["blocked_authors"]
 BLOCKED_VENUES: List[str] = _RUNTIME["blocked_venues"]
 BLOCKED_TITLE_KEYWORDS: List[str] = _RUNTIME["blocked_title_keywords"]
+BLOCKED_STUDENT_KEYWORDS: List[str] = _RUNTIME["blocked_student_keywords"]
 BLOCKED_ASSET_REGEXES: List[str] = _RUNTIME["blocked_asset_regexes"]
+MIN_ABSTRACT_LENGTH: int = _RUNTIME["min_abstract_length"]
+CANONICAL_VENUE_ALIASES.update(_RUNTIME["canonical_venue_aliases"])
+PRESERVED_VENUE_NAMES.update(_RUNTIME["preserved_venue_names"])
+ALLOW_SECONDARY_FALLBACK_DIMENSIONS: Set[str] = _RUNTIME["allow_secondary_fallback_dimensions"]
 
-# Initialize API clients & isolated HTTP sessions
+_COMPILED_SEARCH_GROUPS: List[List[Tuple[str, Optional[re.Pattern]]]] = [
+    [r for r in (_compile_match_rule(t) for t in grp) if r is not None]
+    for grp in SEARCH_GROUPS
+]
+_COMPILED_SEARCH_PHRASES: List[Tuple[str, Optional[re.Pattern]]] = [
+    r for r in (_compile_match_rule(p) for p in SEARCH_PHRASES) if r is not None
+]
+_COMPILED_EXACT_OVERRIDES: List[Tuple[str, Optional[re.Pattern]]] = [
+    r for r in (_compile_match_rule(p) for p in EXACT_OVERRIDE_PHRASES) if r is not None
+]
+_COMPILED_MULTILINGUAL_PHRASES: List[Tuple[str, Optional[re.Pattern]]] = [
+    r for r in (_compile_match_rule(p) for p in MULTILINGUAL_SEARCH_PHRASES) if r is not None
+]
+
+
+def matches_domain_topic(
+    text: str,
+    min_groups: Optional[int] = None,
+    include_multilingual: bool = False,
+    extra_terms: Optional[List[str]] = None,
+) -> Tuple[bool, List[str]]:
+    """
+    Evaluate whether `text` matches the configured domain query rules using rich
+    Unicode/hyphen/boundary normalization (`normalize_for_match`):
+      - If `search_groups` is configured, requires >= `min_groups` distinct groups
+        to match (default: `SEARCH_MATCH_MIN_GROUPS`), OR a match in
+        `exact_override_phrases` / `multilingual_search_phrases` (if enabled) / `extra_terms`.
+      - Otherwise evaluates legacy flat OR across `search_phrases`.
+    Returns `(matched, matched_term_labels)`.
+    """
+    norm_text = normalize_for_match(text)
+    if not norm_text:
+        return False, []
+
+    if not _COMPILED_SEARCH_GROUPS and not _COMPILED_SEARCH_PHRASES and not _COMPILED_EXACT_OVERRIDES:
+        return True, []
+
+    matched_terms: List[str] = []
+
+    if _COMPILED_EXACT_OVERRIDES:
+        for rule in _COMPILED_EXACT_OVERRIDES:
+            if _matches_compiled_rule(norm_text, rule):
+                matched_terms.append(rule[0])
+
+    if include_multilingual and _COMPILED_MULTILINGUAL_PHRASES:
+        for rule in _COMPILED_MULTILINGUAL_PHRASES:
+            if _matches_compiled_rule(norm_text, rule):
+                matched_terms.append(rule[0])
+
+    if extra_terms:
+        for term in extra_terms:
+            rule = _compile_match_rule(term)
+            if rule and _matches_compiled_rule(norm_text, rule):
+                matched_terms.append(rule[0])
+
+    if matched_terms:
+        # Also record group hits for richer diagnostics when groups are configured
+        if _COMPILED_SEARCH_GROUPS:
+            for grp in _COMPILED_SEARCH_GROUPS:
+                for rule in grp:
+                    if _matches_compiled_rule(norm_text, rule) and rule[0] not in matched_terms:
+                        matched_terms.append(rule[0])
+                        break
+        return True, matched_terms
+
+    if _COMPILED_SEARCH_GROUPS:
+        req = min_groups if (min_groups is not None and min_groups > 0) else SEARCH_MATCH_MIN_GROUPS
+        req = min(req, len(_COMPILED_SEARCH_GROUPS))
+        groups_hit = 0
+        for grp in _COMPILED_SEARCH_GROUPS:
+            grp_hit = False
+            for rule in grp:
+                if _matches_compiled_rule(norm_text, rule):
+                    matched_terms.append(rule[0])
+                    grp_hit = True
+                    break
+            if grp_hit:
+                groups_hit += 1
+        return (groups_hit >= req), matched_terms
+
+    # Legacy flat OR across search_phrases
+    for rule in _COMPILED_SEARCH_PHRASES:
+        if _matches_compiled_rule(norm_text, rule):
+            matched_terms.append(rule[0])
+    return bool(matched_terms), matched_terms
+
+
+class _LazyZoteroProxy:
+    """Lazy wrapper around pyzotero.Zotero so dry-runs and imports never construct an API client prematurely."""
+
+    def __init__(self) -> None:
+        self._client: Any = None
+
+    def get(self) -> Any:
+        if self._client is None:
+            self._client = zotero.Zotero(ZOTERO_USER_ID or "0", ZOTERO_LIBRARY_TYPE, ZOTERO_API_KEY or "")
+        return self._client
+
+    def __getattr__(self, name: str) -> Any:
+        return getattr(self.get(), name)
+
+
+# Initialize lazy API clients & isolated HTTP sessions
 _anthropic_client = None
-zot = zotero.Zotero(ZOTERO_USER_ID or "0", ZOTERO_LIBRARY_TYPE, ZOTERO_API_KEY or "")
+zot = _LazyZoteroProxy()
+
+
+def get_zotero_client() -> Any:
+    """Return the lazily instantiated pyzotero.Zotero client."""
+    return zot.get()
 
 # Dedicated LLM HTTP session (credential isolation for OpenAI-compatible APIs)
 llm_session = requests.Session()
@@ -718,7 +1018,7 @@ def is_strictly_academic(work_data: dict, abstract: str) -> bool:
     abstract_lower = abstract.lower().strip() if isinstance(abstract, str) else ""
 
     work_type = (work_data.get("type") or "").lower()
-    if work_type in ["dataset", "other", "editorial", "erratum", "paratext", "retraction"]:
+    if work_type in ["dataset", "other", "editorial", "erratum", "paratext", "retraction", "software"]:
         return False
 
     primary_loc = work_data.get("primary_location") or {}
@@ -778,29 +1078,17 @@ def is_strictly_academic(work_data: dict, abstract: str) -> bool:
     if "gesamt pdf" in title_lower or "gesamt-pdf" in title_lower:
         return False
 
-    asset_patterns = [
-        r"\bobjaverse\b",
-        r"\bsketchfab\b",
-        r"\bmesh asset\b",
-        r"\b3d asset\b",
-        r"\bgame asset\b",
-        r"\bblender\s+(?:file|model|asset)\b",
-        r"\b(?:free\s+)?3d\s+models?\s+(?:download|asset|free|pack)\b",
-    ] + BLOCKED_ASSET_REGEXES
-    if (
-        any(re.search(p, title_lower) or re.search(p, abstract_lower) for p in asset_patterns)
-        or title_lower.endswith(" - 3d model")
+    if BLOCKED_ASSET_REGEXES and any(
+        re.search(p, title_lower) or re.search(p, abstract_lower) for p in BLOCKED_ASSET_REGEXES
     ):
         return False
 
-    student_keywords = ["9th grade", "level 4", "student project", "homework", "coursework", "high school"]
-    if any(k in title_lower for k in student_keywords):
+    if BLOCKED_STUDENT_KEYWORDS and any(k in title_lower for k in BLOCKED_STUDENT_KEYWORDS):
         return False
 
     universal_seo_keywords = [
         "best mobile apps", "top 10", "top 5", "mobile apps for", "download for",
-        "free download", "apk download", "cheats and hints", "walkthrough guide",
-        "system requirements", "how to download", "best games like",
+        "free download", "apk download",
         "startups that'll change", "case study you'll never forget",
         "you'll never forget",
     ] + BLOCKED_TITLE_KEYWORDS
@@ -811,7 +1099,7 @@ def is_strictly_academic(work_data: dict, abstract: str) -> bool:
         return False
 
     clean_abstract = re.sub(r"\s+", " ", abstract_lower)
-    if len(clean_abstract) < 120:
+    if MIN_ABSTRACT_LENGTH > 0 and len(clean_abstract) < MIN_ABSTRACT_LENGTH:
         return False
 
     return True
@@ -959,6 +1247,23 @@ def enforce_four_categories(
 # ==========================================
 # 8. Zotero Fingerprint & Cache Sync
 # ==========================================
+def load_local_cache_offline(filepath: Optional[str] = None) -> Tuple[Set[str], Set[str]]:
+    """
+    Pure read-only offline load of zotero_cache.json without touching Zotero Cloud or disk.
+    Used by all `--dry-run` modes to guarantee zero external network or file side effects.
+    """
+    target = filepath or CACHE_FILE
+    if os.path.exists(target):
+        try:
+            with open(target, "r", encoding="utf-8") as f:
+                data = json.load(f)
+            if isinstance(data, dict):
+                return set(data.get("titles", [])), set(data.get("dois", []))
+        except Exception:
+            pass
+    return set(), set()
+
+
 def get_existing_zotero_cache(collection_key: str) -> Tuple[Set[str], Set[str]]:
     cache_data = {"last_version": 0, "titles": [], "dois": []}
 
@@ -1164,8 +1469,17 @@ def _parse_openalex_work(
     work: Any,
     existing_titles: Set[str],
     existing_dois: Set[str],
+    topic_filter_mode: str = "strict",
+    relaxed_min_groups: int = 1,
+    extra_terms: Optional[List[str]] = None,
 ) -> Optional[Tuple[Dict[str, Any], str, str]]:
-    """Null-safely parse a single OpenAlex work, run academic filter and dedup without mutating input sets."""
+    """
+    Null-safely parse a single OpenAlex work, run academic filter, dedup, and topic matching
+    without mutating input sets.
+      - topic_filter_mode="strict": enforces full search_groups / search_phrases
+      - topic_filter_mode="relaxed": requires >= relaxed_min_groups OR extra_terms
+      - topic_filter_mode="none": skips phrase gate (relying on academic filter + LLM gatekeeper)
+    """
     if not isinstance(work, dict):
         return None
 
@@ -1190,13 +1504,25 @@ def _parse_openalex_work(
         .lower()
     )
     norm_title = normalize_text(title)
-    text_full = normalize_text(title + " " + abstract)
+    text_full = f"{title} {abstract}"
 
     if norm_title in existing_titles or (doi and doi in existing_dois):
         return None
 
-    if SEARCH_PHRASES_NORM and not any(kw in text_full for kw in SEARCH_PHRASES_NORM):
-        return None
+    matched_terms: List[str] = []
+    if topic_filter_mode == "strict":
+        ok, matched_terms = matches_domain_topic(text_full)
+        if not ok:
+            return None
+    elif topic_filter_mode == "relaxed":
+        ok, matched_terms = matches_domain_topic(
+            text_full,
+            min_groups=max(1, relaxed_min_groups),
+            include_multilingual=True,
+            extra_terms=extra_terms,
+        )
+        if not ok:
+            return None
 
     authors = []
     inst_author_hints = ("\u5927\u5b78", "\u5927\u5b66", "university", "repository", "institute", "college")
@@ -1248,6 +1574,7 @@ def _parse_openalex_work(
         "externalIds": {"DOI": doi},
         "url": work.get("doi") or work.get("id") or "",
         "citationCount": work.get("cited_by_count") or 0,
+        "matchedTerms": matched_terms,
     }
     return paper_data, norm_title, doi
 
@@ -1401,22 +1728,78 @@ def search_openalex_single_query(
     return valid_papers
 
 
+def _build_relaxed_snowball_filter(
+    direction_clause: str,
+    extra_terms: Optional[List[str]] = None,
+) -> str:
+    """Build an OpenAlex filter for relaxed snowballing (extra_terms first, then round-robin across groups/phrases)."""
+    pool: List[str] = []
+    seen_low: Set[str] = set()
+
+    def _add(term: str) -> None:
+        clean = str(term or "").strip()
+        low = clean.lower()
+        if clean and low not in seen_low:
+            seen_low.add(low)
+            pool.append(clean)
+
+    for t in (extra_terms or []):
+        _add(t)
+    if SEARCH_GROUPS:
+        max_len = max((len(g) for g in SEARCH_GROUPS), default=0)
+        for idx in range(max_len):
+            for grp in SEARCH_GROUPS:
+                if idx < len(grp):
+                    _add(grp[idx])
+    else:
+        for p in SEARCH_PHRASES:
+            _add(p)
+
+    parts = [direction_clause, "has_abstract:true"]
+    if pool:
+        capped = pool[:30]
+        expr = "|".join(q for q in (_quote_openalex_term(t) for t in capped) if q)
+        if expr:
+            parts.append(f"title_and_abstract.search:{expr}")
+    parts.append(OPENALEX_NON_JUNK_TYPE_FILTER)
+    return ",".join(parts)
+
+
 def search_openalex_by_snowballing(
     seed_doi: str,
     limit: int = 10,
     existing_titles: Set[str] = None,
     existing_dois: Set[str] = None,
+    directions: Optional[List[str]] = None,
+    filter_mode: Optional[str] = None,
+    relaxed_min_groups: Optional[int] = None,
+    extra_terms: Optional[List[str]] = None,
 ) -> List[dict]:
+    """
+    Expand a seed DOI via OpenAlex citation links:
+      - directions: ["cites"] (forward), ["cited_by"] (backward references), or both
+      - filter_mode: "strict" (full Stage-1 filter), "relaxed" (any group/extra_terms), or "none" (citation graph only)
+    """
     global _OPENALEX_QUOTA_EXCEEDED
     if existing_titles is None:
         existing_titles = set()
     if existing_dois is None:
         existing_dois = set()
-    if not seed_doi:
+    clean_seed = str(seed_doi or "").replace("https://doi.org/", "").replace("http://doi.org/", "").strip().lower()
+    if not clean_seed:
         return []
 
-    print(f"🔗 [Citation Snowball] Tracing citing papers from seed DOI [{seed_doi}]...")
-    lookup_url = f"https://api.openalex.org/works/https://doi.org/{seed_doi}"
+    eff_dirs = [d for d in (directions or SNOWBALL_CONFIG.get("directions") or ["cites"]) if d in ("cites", "cited_by")]
+    if not eff_dirs:
+        eff_dirs = ["cites"]
+    eff_mode = (filter_mode or SNOWBALL_CONFIG.get("filter_mode") or "strict").strip().lower()
+    if eff_mode not in ("strict", "relaxed", "none"):
+        eff_mode = "strict"
+    eff_min_grp = relaxed_min_groups if relaxed_min_groups is not None else int(SNOWBALL_CONFIG.get("relaxed_min_groups") or 1)
+    eff_extra = extra_terms if extra_terms is not None else list(SNOWBALL_CONFIG.get("extra_terms") or [])
+
+    print(f"🔗 [Citation Snowball] Seed DOI [{clean_seed}] (directions={eff_dirs}, mode={eff_mode})...")
+    lookup_url = f"https://api.openalex.org/works/https://doi.org/{clean_seed}"
 
     work_id = None
     for attempt in range(2):
@@ -1449,59 +1832,90 @@ def search_openalex_by_snowballing(
 
     if not work_id:
         return []
+    short_wid = str(work_id).rstrip("/").split("/")[-1]
 
     url = "https://api.openalex.org/works"
     per_page = min(max(limit * 2, 50), 200)
-    params = {
-        "filter": f"cites:{work_id},{OPENALEX_BASE_FILTER}",
-        "per_page": per_page,
-    }
     valid_papers: List[dict] = []
 
-    for attempt in range(2):
-        try:
-            res = openalex_session.get(url, params=params, timeout=20)
-            if res.status_code == 429:
-                retry_after_raw = str(res.headers.get("Retry-After", "")).strip()
-                retry_after_sec = int(retry_after_raw) if retry_after_raw.isdigit() else None
-                rem_usd = _parse_float_header(res.headers, "X-RateLimit-Remaining-USD")
-                body_lower = (res.text or "").lower()
-                if (
-                    attempt == 0
-                    and "insufficient budget" not in body_lower
-                    and (rem_usd is None or rem_usd >= 0.01)
-                    and (retry_after_sec is None or retry_after_sec <= 60)
-                ):
-                    wait_sec = (retry_after_sec + 1) if retry_after_sec is not None else 4
-                    print(f"⏳ [OpenAlex 429] Snowball citing list throttled; retrying in {wait_sec}s...")
-                    time.sleep(wait_sec)
-                    continue
-                print("⏳ [OpenAlex 429] Snowball citing list hit rate/budget limit; tripping circuit breaker.")
-                _OPENALEX_QUOTA_EXCEEDED = True
-                return valid_papers
+    for direction in eff_dirs:
+        if len(valid_papers) >= limit or _OPENALEX_QUOTA_EXCEEDED:
+            break
+        dir_clause = f"{direction}:{short_wid}"
+        if eff_mode == "strict":
+            flt = f"{dir_clause},{OPENALEX_BASE_FILTER}"
+        elif eff_mode == "relaxed":
+            flt = _build_relaxed_snowball_filter(dir_clause, extra_terms=eff_extra)
+        else:
+            flt = f"{dir_clause},has_abstract:true,{OPENALEX_NON_JUNK_TYPE_FILTER}"
 
-            if res.status_code == 200:
-                results = (res.json() or {}).get("results") or []
-                for work in results:
-                    try:
-                        parsed = _parse_openalex_work(work, existing_titles, existing_dois)
-                    except Exception as parse_err:
-                        err_id = work.get("id", "unknown") if isinstance(work, dict) else "non-dict"
-                        print(f"⚠️ Skipping malformed snowball entry ({err_id}): {parse_err}")
+        params = {
+            "filter": flt,
+            "sort": "cited_by_count:desc",
+            "per_page": per_page,
+        }
+
+        for attempt in range(2):
+            try:
+                time.sleep(0.5)
+                res = openalex_session.get(url, params=params, timeout=20)
+                if res.status_code == 429:
+                    retry_after_raw = str(res.headers.get("Retry-After", "")).strip()
+                    retry_after_sec = int(retry_after_raw) if retry_after_raw.isdigit() else None
+                    rem_usd = _parse_float_header(res.headers, "X-RateLimit-Remaining-USD")
+                    body_lower = (res.text or "").lower()
+                    if (
+                        attempt == 0
+                        and "insufficient budget" not in body_lower
+                        and (rem_usd is None or rem_usd >= 0.01)
+                        and (retry_after_sec is None or retry_after_sec <= 60)
+                    ):
+                        wait_sec = (retry_after_sec + 1) if retry_after_sec is not None else 4
+                        print(f"⏳ [OpenAlex 429] Snowball {direction} throttled; retrying in {wait_sec}s...")
+                        time.sleep(wait_sec)
                         continue
-                    if not parsed:
-                        continue
-                    paper_data, norm_title, doi = parsed
-                    valid_papers.append(paper_data)
-                    existing_titles.add(norm_title)
-                    if doi:
-                        existing_dois.add(doi)
-                    if len(valid_papers) >= limit:
-                        break
-            break
-        except Exception as e:
-            print(f"⚠️ Citation snowball lookup error: {e}")
-            break
+                    print(f"⏳ [OpenAlex 429] Snowball {direction} hit rate/budget limit; tripping circuit breaker.")
+                    _OPENALEX_QUOTA_EXCEEDED = True
+                    return valid_papers
+
+                if res.status_code == 200:
+                    payload = res.json() or {}
+                    results = payload.get("results") or []
+                    dir_added = 0
+                    for work in results:
+                        try:
+                            parsed = _parse_openalex_work(
+                                work,
+                                existing_titles,
+                                existing_dois,
+                                topic_filter_mode=eff_mode,
+                                relaxed_min_groups=eff_min_grp,
+                                extra_terms=eff_extra,
+                            )
+                        except Exception as parse_err:
+                            err_id = work.get("id", "unknown") if isinstance(work, dict) else "non-dict"
+                            print(f"⚠️ Skipping malformed snowball entry ({err_id}): {parse_err}")
+                            continue
+                        if not parsed:
+                            continue
+                        paper_data, norm_title, doi = parsed
+                        paper_data["snowballDirection"] = direction
+                        paper_data["snowballSeed"] = clean_seed
+                        valid_papers.append(paper_data)
+                        existing_titles.add(norm_title)
+                        if doi:
+                            existing_dois.add(doi)
+                        dir_added += 1
+                        if len(valid_papers) >= limit:
+                            break
+                    print(
+                        f"   ↳ [{direction}:{short_wid}] total_hits={(payload.get('meta') or {}).get('count', len(results))} "
+                        f"| accepted={dir_added}"
+                    )
+                break
+            except Exception as e:
+                print(f"⚠️ Citation snowball lookup error ({direction}): {e}")
+                break
 
     return valid_papers
 
@@ -1510,6 +1924,8 @@ def search_openalex_stateful_matrix(
     limit: int = 50,
     existing_titles: Set[str] = None,
     existing_dois: Set[str] = None,
+    persist_state: bool = True,
+    max_queries: Optional[int] = None,
 ) -> List[dict]:
     global _OPENALEX_QUOTA_EXCEEDED
     _OPENALEX_QUOTA_EXCEEDED = False
@@ -1517,13 +1933,14 @@ def search_openalex_stateful_matrix(
     queries = generate_dynamic_queries()
     state = load_search_state()
     start_index = state.get("current_index", 0)
-    dry_queries = state.get("dry_queries", {})
+    dry_queries = dict(state.get("dry_queries", {}))
 
     total_queries = len(queries)
+    query_cap = min(total_queries, max_queries) if (max_queries is not None and max_queries > 0) else total_queries
     all_collected_papers = []
     completed_queries = 0
 
-    while len(all_collected_papers) < limit and completed_queries < total_queries:
+    while len(all_collected_papers) < limit and completed_queries < query_cap:
         query_idx = (start_index + completed_queries) % total_queries
         q = queries[query_idx]
 
@@ -1563,8 +1980,9 @@ def search_openalex_stateful_matrix(
         all_collected_papers.extend(found)
         completed_queries += 1
 
-    next_index = (start_index + completed_queries) % total_queries
-    save_search_state(next_index, dry_queries)
+    if persist_state and total_queries > 0:
+        next_index = (start_index + completed_queries) % total_queries
+        save_search_state(next_index, dry_queries)
 
     return all_collected_papers
 
@@ -1690,9 +2108,8 @@ def classify_with_llm(
                 result.get("collection_keys", []),
             )
             result["collection_keys"] = enforce_four_categories(guarded_keys)
-            norm_rel = normalize_relevance(result.get("relevance") or result.get("ac_relevance") or "")
+            norm_rel = normalize_relevance(result.get("relevance") or "")
             result["relevance"] = norm_rel
-            result["ac_relevance"] = norm_rel
             result["doc_type"] = normalize_doc_type(
                 result.get("doc_type", ""),
                 work_type=work_type,
@@ -1707,7 +2124,6 @@ def classify_with_llm(
             else:
                 return {
                     "relevance": "case_study",
-                    "ac_relevance": "case_study",
                     "doc_type": normalize_doc_type("", work_type=work_type, source_type=source_type),
                     "collection_keys": list(DEFAULTS.values()),
                     "tags": [],
@@ -1752,7 +2168,7 @@ def prepare_zotero_item(paper_data: dict, ai_result: dict, source_tag: Optional[
         work_type=work_type,
         source_type=source_type,
     )
-    item_relevance = normalize_relevance(ai_result.get("relevance") or ai_result.get("ac_relevance") or "case_study")
+    item_relevance = normalize_relevance(ai_result.get("relevance") or "case_study")
 
     # Sanitize venue and recover missing/aggregator names via Crossref
     clean_publication = sanitize_publication_title(
@@ -1909,46 +2325,236 @@ def batch_push_to_zotero(items_list: list, chunk_size: int = 50) -> List[int]:
 
 
 # ==========================================
-# 11. Main Entrypoint
+# 11. Preview Export & CLI Main Entrypoint
 # ==========================================
-def main():
-    validate_runtime_credentials(require_llm=True, require_zotero=True)
+def export_preview_file(
+    filepath: str,
+    papers: List[dict],
+    meta: Optional[Dict[str, Any]] = None,
+) -> None:
+    """
+    Atomically export dry-run candidate papers to `.json` or `.csv` (UTF-8 with BOM for Excel).
+    Preserves full untrimmed titles, citations, venues, DOIs, matched terms, and abstract snippets.
+    """
+    out_dir = os.path.dirname(os.path.abspath(filepath))
+    os.makedirs(out_dir, exist_ok=True)
+    if str(filepath).lower().endswith(".csv"):
+        fieldnames = [
+            "rank",
+            "year",
+            "citations",
+            "work_type",
+            "title",
+            "authors",
+            "venue",
+            "doi",
+            "url",
+            "matched_terms",
+            "snowball_direction",
+            "snowball_seed",
+            "abstract_snippet",
+        ]
+        with tempfile.NamedTemporaryFile(
+            "w", dir=out_dir, delete=False, encoding="utf-8-sig", newline=""
+        ) as tf:
+            writer = csv.DictWriter(tf, fieldnames=fieldnames)
+            writer.writeheader()
+            for idx, p in enumerate(papers, 1):
+                authors_str = "; ".join(
+                    a.get("name", "") for a in (p.get("authors") or []) if isinstance(a, dict) and a.get("name")
+                )
+                writer.writerow(
+                    {
+                        "rank": idx,
+                        "year": p.get("year") or "",
+                        "citations": p.get("citationCount", 0),
+                        "work_type": p.get("workType") or "",
+                        "title": p.get("title") or "",
+                        "authors": authors_str,
+                        "venue": p.get("venue") or p.get("publisher") or "",
+                        "doi": (p.get("externalIds") or {}).get("DOI", ""),
+                        "url": p.get("url") or "",
+                        "matched_terms": "; ".join(p.get("matchedTerms") or []),
+                        "snowball_direction": p.get("snowballDirection") or "",
+                        "snowball_seed": p.get("snowballSeed") or "",
+                        "abstract_snippet": (p.get("abstract") or "")[:350],
+                    }
+                )
+            temp_name = tf.name
+        os.replace(temp_name, filepath)
+    else:
+        payload = {
+            "generated_at": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            "topic_name": TOPIC_NAME,
+            "count": len(papers),
+            "meta": meta or {},
+            "candidates": [
+                {
+                    "rank": idx,
+                    "title": p.get("title") or "",
+                    "year": p.get("year") or "",
+                    "citations": p.get("citationCount", 0),
+                    "workType": p.get("workType") or "",
+                    "authors": [a.get("name", "") for a in (p.get("authors") or []) if isinstance(a, dict) and a.get("name")],
+                    "venue": p.get("venue") or "",
+                    "publisher": p.get("publisher") or "",
+                    "doi": (p.get("externalIds") or {}).get("DOI", ""),
+                    "url": p.get("url") or "",
+                    "matchedTerms": p.get("matchedTerms") or [],
+                    "snowballDirection": p.get("snowballDirection") or "",
+                    "snowballSeed": p.get("snowballSeed") or "",
+                    "abstract_snippet": (p.get("abstract") or "")[:350],
+                }
+                for idx, p in enumerate(papers, 1)
+            ],
+        }
+        atomic_json_write(filepath, payload)
+
+
+def parse_args(argv: Optional[List[str]] = None) -> argparse.Namespace:
+    parser = argparse.ArgumentParser(
+        description="Config-driven OpenAlex entity-perspective matrix & citation snowballing pipeline"
+    )
+    parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Read-only preview: zero Zotero/LLM calls and zero writes to search_state.json or local caches",
+    )
+    parser.add_argument(
+        "--limit",
+        type=int,
+        default=50,
+        help="Maximum number of candidate papers to collect in this run (default: 50)",
+    )
+    parser.add_argument(
+        "--max-queries",
+        type=int,
+        default=None,
+        help="Optional cap on matrix queries executed in this run (useful for quick dry-run audits)",
+    )
+    parser.add_argument(
+        "--snowball-only",
+        action="store_true",
+        help="Skip matrix search and expand configured seed_dois (or --seed-doi) via citation snowballing",
+    )
+    parser.add_argument(
+        "--seed-doi",
+        action="append",
+        default=[],
+        help="Explicit seed DOI(s) to expand (comma-separated or repeatable; overrides domain_config seed_dois)",
+    )
+    parser.add_argument(
+        "--snowball-mode",
+        choices=["strict", "relaxed", "none"],
+        default=None,
+        help="Override snowball topic filter mode (strict, relaxed, or none)",
+    )
+    parser.add_argument(
+        "--snowball-directions",
+        choices=["cites", "cited_by", "both"],
+        default=None,
+        help="Override snowball citation direction (cites=forward, cited_by=backward, both=bidirectional)",
+    )
+    parser.add_argument(
+        "--export-preview",
+        default=None,
+        help="Optional .json or .csv output path to export collected candidates for human inspection",
+    )
+    return parser.parse_args(argv)
+
+
+def main(argv: Optional[List[str]] = None):
+    args = parse_args(argv)
+    if args.limit is not None and args.limit <= 0:
+        raise SystemExit("❌ --limit must be a positive integer.")
+
+    validate_runtime_credentials(require_llm=not args.dry_run, require_zotero=not args.dry_run)
     if OPENALEX_API_KEY:
         print("🔑 OpenAlex API Key loaded ($1.00/day dedicated quota mode)")
     else:
         print("⚠️ OPENALEX_API_KEY not configured; using shared anonymous IP quota mode")
-    print(f"🤖 LLM Provider: {LLM_PROVIDER} | Model: {LLM_MODEL}")
-    existing_titles, existing_dois = get_existing_zotero_cache(ROOT_COLLECTION_KEY)
+    if not args.dry_run:
+        print(f"🤖 LLM Provider: {LLM_PROVIDER} | Model: {LLM_MODEL}")
+
+    if args.dry_run:
+        existing_titles, existing_dois = load_local_cache_offline()
+    else:
+        existing_titles, existing_dois = get_existing_zotero_cache(ROOT_COLLECTION_KEY)
     rejected_titles, rejected_dois = load_rejected_cache()
     seen_titles = existing_titles | rejected_titles
     seen_dois = existing_dois | rejected_dois
     if rejected_titles or rejected_dois:
         print(f"🛡️ Loaded rejection cache {REJECTED_CACHE_FILE} ({len(rejected_titles)} rejected/excluded titles will be skipped).")
 
-    TARGET_LIMIT = 50
+    TARGET_LIMIT = args.limit
+    papers: List[dict] = []
 
-    papers = search_openalex_stateful_matrix(
-        limit=TARGET_LIMIT,
-        existing_titles=seen_titles,
-        existing_dois=seen_dois,
-    )
+    if not args.snowball_only:
+        papers = search_openalex_stateful_matrix(
+            limit=TARGET_LIMIT,
+            existing_titles=seen_titles,
+            existing_dois=seen_dois,
+            persist_state=not args.dry_run,
+            max_queries=args.max_queries,
+        )
 
-    if len(papers) < TARGET_LIMIT and not _OPENALEX_QUOTA_EXCEEDED:
-        needed = TARGET_LIMIT - len(papers)
-        print(f"\n💡 [Fallback Snowball] Matrix scan collected {len(papers)} item(s); running citation snowballing for remaining {needed}...")
-        seed_dois = list(existing_dois)[:5]
-        for s_doi in seed_dois:
-            if len(papers) >= TARGET_LIMIT or _OPENALEX_QUOTA_EXCEEDED:
-                break
-            snowball_found = search_openalex_by_snowballing(
-                seed_doi=s_doi,
-                limit=TARGET_LIMIT - len(papers),
-                existing_titles=seen_titles,
-                existing_dois=seen_dois,
+    cli_seeds: List[str] = []
+    for raw_item in (args.seed_doi or []):
+        for part in str(raw_item).split(","):
+            s = part.replace("https://doi.org/", "").replace("http://doi.org/", "").strip().lower()
+            if s and s not in cli_seeds:
+                cli_seeds.append(s)
+
+    eff_dirs: Optional[List[str]] = None
+    if args.snowball_directions == "both":
+        eff_dirs = ["cites", "cited_by"]
+    elif args.snowball_directions in ("cites", "cited_by"):
+        eff_dirs = [args.snowball_directions]
+
+    if (args.snowball_only or len(papers) < TARGET_LIMIT) and not _OPENALEX_QUOTA_EXCEEDED:
+        seed_pool = cli_seeds or list(SEED_DOIS) or list(existing_dois)[:5]
+        if seed_pool:
+            needed = TARGET_LIMIT - len(papers)
+            print(
+                f"\n💡 [Citation Snowball] Expanding {len(seed_pool)} seed DOI(s) "
+                f"(target remaining: {needed})..."
             )
-            papers.extend(snowball_found)
+            max_per_seed = int(SNOWBALL_CONFIG.get("max_per_seed") or 25)
+            for s_doi in seed_pool:
+                if len(papers) >= TARGET_LIMIT or _OPENALEX_QUOTA_EXCEEDED:
+                    break
+                step_lim = min(max_per_seed, TARGET_LIMIT - len(papers))
+                snowball_found = search_openalex_by_snowballing(
+                    seed_doi=s_doi,
+                    limit=step_lim,
+                    existing_titles=seen_titles,
+                    existing_dois=seen_dois,
+                    directions=eff_dirs,
+                    filter_mode=args.snowball_mode,
+                )
+                papers.extend(snowball_found)
+        elif args.snowball_only:
+            print("⚠️ No seed_dois configured in domain_config.json or --seed-doi.")
     elif len(papers) < TARGET_LIMIT and _OPENALEX_QUOTA_EXCEEDED:
         print(f"\n🛑 [Circuit Breaker] OpenAlex daily quota exhausted; skipping snowballing and proceeding with {len(papers)} collected paper(s).")
+
+    if args.export_preview:
+        export_preview_file(
+            args.export_preview,
+            papers,
+            meta={"mode": "snowball_only" if args.snowball_only else "matrix_plus_snowball", "dry_run": args.dry_run},
+        )
+        print(f"💾 Exported {len(papers)} candidate preview record(s) to: {args.export_preview}")
+
+    if args.dry_run:
+        print(f"\n🧪 [DRY-RUN COMPLETE] Collected {len(papers)} candidate(s) with ZERO Zotero/LLM/state writes.")
+        for idx, p in enumerate(papers[:20], 1):
+            sb_tag = f" [{p.get('snowballDirection')}]" if p.get("snowballDirection") else ""
+            print(
+                f"  [{idx:2d}] [{p.get('year') or '?'}] cite={p.get('citationCount', 0):4d}{sb_tag} | "
+                f"{p.get('title') or ''}"
+            )
+        return
 
     if not papers:
         print(f"⚠️ No new unharvested {TOPIC_NAME} papers found in OpenAlex.")
@@ -1983,11 +2589,11 @@ def main():
             source_type=source_type,
         )
 
-        ac_rel = ai_result.get("relevance") or ai_result.get("ac_relevance", "case_study")
+        rel = ai_result.get("relevance", "case_study")
         doc_type = ai_result.get("doc_type", "research-article")
-        print(f"🎯 Relevance: {ac_rel} | DocType: {doc_type}")
+        print(f"🎯 Relevance: {rel} | DocType: {doc_type}")
 
-        if ac_rel == "passing_mention":
+        if rel == "passing_mention":
             print(f"🚫 [Gatekeeper] Classified as passing_mention; skipping Zotero and recording in {REJECTED_CACHE_FILE}")
             rejected_records.append({
                 "timestamp": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
@@ -2000,7 +2606,7 @@ def main():
             time.sleep(0.3)
             continue
 
-        if ac_rel == "core":
+        if rel == "core":
             core_count += 1
         else:
             case_count += 1

@@ -190,9 +190,45 @@
     "livre des énigmes",
     "last descendants",
     "assassin's creed graphics",
-    "el arte de assassin"
+    "el arte de assassin",
+    "cheats and hints",
+    "walkthrough guide",
+    "system requirements",
+    "best games like"
   ],
+  "blocked_student_keywords": [
+    "9th grade",
+    "level 4",
+    "student project",
+    "homework",
+    "coursework",
+    "high school"
+  ],
+  "min_abstract_length": 120,
   "blocked_asset_regexes": [
+    "\\bobjaverse\\b",
+    "\\bsketchfab\\b",
+    "\\bmesh asset\\b",
+    "\\b3d asset\\b",
+    "\\bgame asset\\b",
+    "\\bblender\\s+(?:file|model|asset)\\b",
+    "\\b(?:free\\s+)?3d\\s+models?\\s+(?:download|asset|free|pack)\\b",
+    "\\s-\\s3d\\smodel$",
     "\\bhelmet gladiator\\b"
+  ],
+  "canonical_venue_aliases": {
+    "loading": "Loading...: The Journal of the Canadian Game Studies Association",
+    "loading...": "Loading...: The Journal of the Canadian Game Studies Association",
+    "loading..": "Loading...: The Journal of the Canadian Game Studies Association",
+    "loading ..": "Loading...: The Journal of the Canadian Game Studies Association",
+    "loading...: the journal of the canadian game studies association": "Loading...: The Journal of the Canadian Game Studies Association",
+    "games cult.": "Games and Culture",
+    "trans. digit. games res. assoc.": "Transactions of the Digital Games Research Association"
+  },
+  "preserved_venue_names": [
+    "Loading...: The Journal of the Canadian Game Studies Association"
+  ],
+  "allow_secondary_fallback_dimensions": [
+    "Games"
   ]
 }

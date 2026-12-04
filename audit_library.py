@@ -591,11 +591,11 @@ def audit_item_metadata(data: Dict[str, Any]) -> Tuple[List[str], List[str]]:
         elif clow in _DIRTY_CREATOR_EXACT or any(ph in clow for ph in _DATACITE_PLACEHOLDER_HINTS):
             hard.append(f"PLACEHOLDER_CREATOR:{cname}")
 
-    # Venue checks (respecting Rule 1 exception for "Loading...")
+    # Venue checks (respecting domain-configured preserved venues)
     v_low = venue.lower()
     if itype != "book" and not venue:
         warn.append(f"EMPTY_VENUE:{venue_field}")
-    elif venue and v_low not in core._LOADING_VARIANTS:
+    elif venue and not core.is_preserved_venue(venue):
         if v_low in _SUSPECT_REPO_EXACT or any(v_low.startswith(p) for p in _SUSPECT_REPO_PREFIXES):
             warn.append(f"SUSPECT_REPO_VENUE:{venue[:60]}")
         elif any(ph in v_low for ph in _DATACITE_PLACEHOLDER_HINTS):
@@ -648,11 +648,11 @@ def audit_item_taxonomy(
         if not dim_subs.get(dim):
             hard.append(f"MISSING_DIMENSION:{dim}")
 
-    # Generic fallback redundancy vs intentional secondary mounts (e.g., spin-off games)
+    # Generic fallback redundancy vs domain-allowed secondary fallback mounts
     for dim, subs in dim_subs.items():
         other_names = generic_other_names.get(dim) or set()
         if (subs & other_names) and len(subs) > 1:
-            if dim == "Games":
+            if dim in core.ALLOW_SECONDARY_FALLBACK_DIMENSIONS:
                 warn.append(f"SECONDARY_FALLBACK_MOUNT:{dim}")
             else:
                 hard.append(f"REDUNDANT_GENERIC_OTHER:{dim}")

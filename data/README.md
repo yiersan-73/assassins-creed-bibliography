@@ -9,12 +9,16 @@ This directory contains the open, sanitized snapshot exported from the **[Zotero
 | `bibliography.csv` | UTF-8 CSV | Direct spreadsheet analysis, pandas/R scripts, and Hugging Face / Zenodo distribution |
 | `bibliography.json` | Pretty JSON | Full structured catalog with `meta`, `taxonomy_tree`, `stats`, and `items` |
 
-## Copyright & Privacy Safeguards
+## Copyright, Licensing & Privacy Safeguards
 
-- **Bibliographic Metadata (CC0 1.0)**: Titles, authors, editors, publication years, venues, publishers, volume/issue/pages, and DOI/URL identifiers are factual metadata aggregated from OpenAlex, OpenAIRE, HAL, DataCite, DiGRA, DOAJ, CiNii, CNKI exports, and Crossref.
-- **Curated Taxonomy & AI Triage Summaries (CC BY 4.0)**: Four-dimensional collection assignments (`Games`, `Subjects`, `Topics`, `Languages`), controlled tags, and original English `ai_summary` annotations.
-- **Zero Publisher Abstracts or Full Texts**: Original `abstractNote` text and PDF attachments are strictly stripped from all downloadable files to respect publisher copyright. Always verify claims against the original full text before citing.
+- **Source Code & Templates (MIT License)**: All pipeline scripts, templates, and web catalog source code are released under the [MIT License](../LICENSE).
+- **Objective Bibliographic Metadata (CC0 1.0)**: Titles, authors, editors, publication years, venues, publishers, volume/issue/pages, and DOI/URL identifiers are factual metadata aggregated from OpenAlex, OpenAIRE, HAL, DataCite, DiGRA, DOAJ, CiNii, CNKI exports, and Crossref, dedicated under **CC0 1.0**.
+- **Human-Designed 4D Taxonomy Structure & Curation Labels (CC BY 4.0)**: The four-dimensional taxonomy architecture (`Games`, `Subjects`, `Topics`, `Languages`), controlled tag schema, and human-curated taxonomy organization are shared under **CC BY 4.0**.
+- **LLM-Generated One-Sentence Triage Summaries (`ai_summary`, CC0 1.0 / As-Is)**: Automated one-sentence English triage notes are provided **as-is under CC0 1.0** with **no copyright claim**; always verify against the original full text before citing.
+- **Zero Publisher Abstracts or Full Texts**: Original `abstractNote` text and PDF attachments are strictly stripped from all downloadable files to respect publisher copyright.
 - **Zero Personal Credentials**: Internal Zotero user IDs and `createdByUser` fields are never exported.
+
+> *Disclaimer: Independent open-source academic bibliography project; not affiliated with, endorsed by, or sponsored by Ubisoft.*
 
 ## Field Schema (`bibliography.csv`)
 

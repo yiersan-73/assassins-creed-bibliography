@@ -118,6 +118,10 @@ def _primary_phrases() -> List[str]:
     phrases = [p for p in (core.SEARCH_PHRASES or []) if p]
     if phrases:
         return phrases
+    if getattr(core, "EXACT_OVERRIDE_PHRASES", None):
+        return list(core.EXACT_OVERRIDE_PHRASES)
+    if getattr(core, "SEED_QUERIES", None):
+        return list(core.SEED_QUERIES)
     return [core.TOPIC_NAME] if core.TOPIC_NAME else []
 
 
@@ -195,12 +199,9 @@ def normalize_author_name(name: Any) -> str:
 
 
 def contains_topic_phrase(text: str) -> bool:
-    """Check whether text matches any configured primary or multilingual topic phrase."""
-    phrases = _all_topic_phrases_norm()
-    if not phrases:
-        return True
-    low = core.normalize_text(strip_html_and_xml(text))
-    return any(p in low for p in phrases)
+    """Check whether text matches configured search_groups, search_phrases, or multilingual phrases."""
+    ok, _ = core.matches_domain_topic(strip_html_and_xml(text), include_multilingual=True)
+    return ok
 
 
 def enrich_abstract_via_crossref(doi: str) -> str:
@@ -277,7 +278,7 @@ def is_valid_multisource_candidate(
 
     if not title:
         return False
-    if work_type in ("newspaper", "magazine", "news"):
+    if work_type in ("newspaper", "magazine", "news", "software"):
         return False
 
     title_low = title.lower()
@@ -1140,7 +1141,7 @@ def fetch_openalex_multilingual(
     if not multi_phrases:
         return results, stats
     phrase_expr = "|".join(f'"{p}"' for p in multi_phrases)
-    filt = f"title_and_abstract.search:{phrase_expr},type:!paratext,type:!editorial,type:!erratum,type:!dataset,type:!retraction,type:!other"
+    filt = f"title_and_abstract.search:{phrase_expr},{core.OPENALEX_NON_JUNK_TYPE_FILTER}"
 
     for page in range(1, 5):
         r = core.openalex_session.get(
@@ -1190,7 +1191,7 @@ def fetch_openalex_noabs_scholarly(
     phrase_expr = "|".join(f'"{p}"' for p in _primary_phrases()[:2])
     filt = (
         f"has_abstract:false,title.search:{phrase_expr},"
-        "type:!paratext,type:!editorial,type:!erratum,type:!dataset,type:!retraction,type:!other"
+        f"{core.OPENALEX_NON_JUNK_TYPE_FILTER}"
     )
 
     for page in range(1, max_pages + 1):
@@ -1314,11 +1315,11 @@ def classify_and_ingest_in_chunks(candidates: List[dict], chunk_size: int = 50) 
                 work_type=work_type,
                 source_type=source_type,
             )
-            ac_rel = ai_result.get("relevance") or ai_result.get("ac_relevance") or "case_study"
+            relevance = ai_result.get("relevance") or "case_study"
             doc_type = ai_result.get("doc_type", "research-article")
-            print(f"🎯 Relevance: {ac_rel} | DocType: {doc_type}")
+            print(f"🎯 Relevance: {relevance} | DocType: {doc_type}")
 
-            if ac_rel == "passing_mention":
+            if relevance == "passing_mention":
                 print(f"🚫 [Passing-Mention Blocked] Skipping Zotero and recording in {core.REJECTED_CACHE_FILE}")
                 rejected_records.append(
                     {
@@ -1334,7 +1335,7 @@ def classify_and_ingest_in_chunks(candidates: List[dict], chunk_size: int = 50) 
                 time.sleep(0.3)
                 continue
 
-            if ac_rel == "core":
+            if relevance == "core":
                 totals["core"] += 1
             else:
                 totals["case_study"] += 1
@@ -1420,8 +1421,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     if unknown:
         raise SystemExit(f"❌ Unknown source(s): {unknown}. Available: {list(ALL_SOURCES)}")
 
-    if args.dry_run and (core._is_placeholder(core.ZOTERO_API_KEY) or core._is_placeholder(core.ZOTERO_USER_ID)):
-        existing_titles, existing_dois = set(), set()
+    if args.dry_run:
+        existing_titles, existing_dois = core.load_local_cache_offline()
     else:
         existing_titles, existing_dois = core.get_existing_zotero_cache(core.ROOT_COLLECTION_KEY)
     rejected_titles, rejected_dois = core.load_rejected_cache()
