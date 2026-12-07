@@ -7,54 +7,137 @@
   <meta name="description" content="Open, Zotero-backed scholarly bibliography on Assassin's Creed (Game Studies & Digital Humanities) with 4D faceted search and instant APA / GB/T 7714 / BibTeX export.">
   <style>
     :root {
-      --bg: #f6f7f9;
-      --surface: #ffffff;
-      --surface-alt: #f0f2f6;
-      --border: #dfe3ea;
-      --text: #1b2430;
-      --muted: #5a6577;
-      --accent: #b82430;
-      --accent-soft: rgba(184, 36, 48, 0.1);
-      --blue: #2563eb;
-      --blue-soft: rgba(37, 99, 235, 0.1);
-      --teal: #0d9488;
-      --teal-soft: rgba(13, 148, 136, 0.1);
-      --shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
-      --radius: 10px;
+      /* Animus White Room (Light Mode) */
+      --bg: #eef2f6;
+      --surface: rgba(255, 255, 255, 0.9);
+      --surface-solid: #ffffff;
+      --surface-alt: rgba(245, 248, 251, 0.92);
+      --surface-hover: rgba(235, 241, 247, 0.96);
+      --border: #d5dde6;
+      --border-strong: #b6c3d1;
+      --hairline: rgba(15, 23, 42, 0.08);
+      --text: #0f1722;
+      --text-secondary: #334155;
+      --muted: #5c6b7d;
+      --accent: #a61c28;
+      --accent-soft: rgba(166, 28, 40, 0.085);
+      --accent-border: rgba(166, 28, 40, 0.34);
+      --cyan: #0e7490;
+      --cyan-soft: rgba(14, 116, 144, 0.08);
+      --cyan-border: rgba(14, 116, 144, 0.36);
+      --shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-hover: 0 6px 20px rgba(15, 23, 42, 0.07);
+      --radius: 2px;
+      --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Helvetica, Arial, sans-serif;
+      --font-mono: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, "Liberation Mono", Menlo, ui-monospace, monospace;
     }
 
     html[data-theme="dark"] {
-      --bg: #0e1116;
-      --surface: #161b22;
-      --surface-alt: #1f2630;
-      --border: #2c3543;
-      --text: #e6edf3;
-      --muted: #9aa6b8;
+      /* Animus Obsidian Terminal (Dark Mode) */
+      --bg: #07090c;
+      --surface: rgba(14, 18, 24, 0.87);
+      --surface-solid: #0e1218;
+      --surface-alt: rgba(19, 25, 34, 0.9);
+      --surface-hover: rgba(25, 33, 45, 0.95);
+      --border: rgba(255, 255, 255, 0.095);
+      --border-strong: rgba(255, 255, 255, 0.2);
+      --hairline: rgba(255, 255, 255, 0.065);
+      --text: #ecf1f7;
+      --text-secondary: #c1ccd9;
+      --muted: #7f8fa3;
       --accent: #e04f5f;
-      --accent-soft: rgba(224, 79, 95, 0.16);
-      --blue: #60a5fa;
-      --blue-soft: rgba(96, 165, 250, 0.15);
-      --teal: #2dd4bf;
-      --teal-soft: rgba(45, 212, 191, 0.15);
-      --shadow: 0 2px 12px rgba(0, 0, 0, 0.35);
+      --accent-soft: rgba(224, 79, 95, 0.13);
+      --accent-border: rgba(224, 79, 95, 0.42);
+      --cyan: #38bdf8;
+      --cyan-soft: rgba(56, 189, 248, 0.1);
+      --cyan-border: rgba(56, 189, 248, 0.38);
+      --shadow: 0 1px 0 rgba(255, 255, 255, 0.02);
+      --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.48);
     }
 
     * { box-sizing: border-box; }
+
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", Helvetica, Arial, sans-serif;
-      background: var(--bg);
+      font-family: var(--font-sans);
+      background-color: var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.56;
+      -webkit-font-smoothing: antialiased;
+      position: relative;
+      min-height: 100vh;
     }
 
-    a { color: var(--blue); text-decoration: none; }
+    /* Full-Viewport Animus Random Dot-Matrix & Polygon Canvas */
+    #animus-bg-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+      display: block;
+    }
+
+    a { color: var(--cyan); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    .container {
-      max-width: 1320px;
+    /* Top Architectural Status Ribbon */
+    .animus-ribbon {
+      position: relative;
+      z-index: 2;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .animus-ribbon-inner {
+      max-width: 1360px;
       margin: 0 auto;
-      padding: 20px 18px 48px;
+      padding: 6px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .ribbon-left {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      background: var(--cyan);
+      transform: rotate(45deg);
+      display: inline-block;
+      box-shadow: 0 0 0 3px var(--cyan-soft);
+    }
+    .ribbon-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .kbd-hint {
+      border: 1px solid var(--border);
+      padding: 0 5px;
+      background: var(--surface-alt);
+      color: var(--text-secondary);
+      border-radius: var(--radius);
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 22px 20px 56px;
     }
 
     /* Header */
@@ -62,92 +145,210 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: flex-start;
-      gap: 14px;
-      margin-bottom: 18px;
+      align-items: flex-end;
+      gap: 16px;
+      padding-bottom: 16px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      position: relative;
+    }
+    .topbar::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -1px;
+      width: 72px;
+      height: 2px;
+      background: var(--accent);
+    }
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .brand-title-row {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+    .crest-mark {
+      width: 24px;
+      height: 24px;
+      flex-shrink: 0;
+      color: var(--accent);
     }
     .brand h1 {
-      margin: 0 0 6px;
-      font-size: 1.65rem;
-      letter-spacing: -0.02em;
+      margin: 0;
+      font-size: 1.58rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
     }
     .brand p {
       margin: 0;
       color: var(--muted);
-      font-size: 0.95rem;
+      font-size: 0.9rem;
       max-width: 720px;
     }
     .top-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 6px;
       align-items: center;
     }
 
+    /* Tactile Wireframe Buttons */
     .btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
-      padding: 7px 12px;
-      border-radius: 8px;
+      padding: 6px 11px;
+      border-radius: var(--radius);
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 0.85rem;
+      font-family: var(--font-sans);
+      font-size: 0.8rem;
       font-weight: 500;
       cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
+      transition: border-color 0.14s ease, background 0.14s ease, color 0.14s ease;
+      line-height: 1.3;
     }
-    .btn:hover { border-color: var(--blue); text-decoration: none; }
+    .btn:hover {
+      border-color: var(--cyan);
+      background: var(--surface-hover);
+      color: var(--text);
+      text-decoration: none;
+    }
+    .btn:disabled {
+      opacity: 0.42;
+      cursor: not-allowed;
+    }
     .btn-primary {
       background: var(--accent);
       border-color: var(--accent);
       color: #ffffff;
+      clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%);
+      padding-right: 14px;
     }
-    .btn-primary:hover { opacity: 0.92; border-color: var(--accent); }
+    .btn-primary:hover {
+      opacity: 0.92;
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
     .btn-feedback {
-      background: var(--teal-soft);
-      border-color: var(--teal);
-      color: var(--teal);
+      background: var(--cyan-soft);
+      border-color: var(--cyan-border);
+      color: var(--cyan);
     }
-    .btn-feedback:hover { background: var(--teal); color: #ffffff; border-color: var(--teal); }
+    .btn-feedback:hover {
+      background: var(--cyan);
+      border-color: var(--cyan);
+      color: #ffffff;
+    }
+    html[data-theme="dark"] .btn-feedback:hover {
+      color: #080a0d;
+    }
+    .btn-mono {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      letter-spacing: 0.02em;
+    }
     .btn-report {
+      margin-left: auto;
       color: var(--muted);
-      border-style: dashed;
+      border-color: transparent;
+      background: transparent;
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
     }
-    .btn-report:hover { color: var(--accent); border-color: var(--accent); }
-    .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+    .btn-report:hover {
+      color: var(--accent);
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+    }
+    .btn-sm {
+      padding: 4px 9px;
+      font-size: 0.75rem;
+    }
 
-    /* Stats Bar */
+    /* Telemetry Strip (Replaces 5 bulky KPI cards) */
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 10px;
-      margin-bottom: 18px;
-    }
-    .stat-card {
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       background: var(--surface);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 12px 14px;
+      margin-bottom: 18px;
+      position: relative;
       box-shadow: var(--shadow);
+      clip-path: polygon(0 0, calc(100% - 12px) 0, 100% 12px, 100% 100%, 0 100%);
+    }
+    @media (max-width: 820px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .stat-card {
+      padding: 10px 14px 11px;
+      border-right: 1px solid var(--hairline);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .stat-card:last-child { border-right: none; }
+    @media (max-width: 820px) {
+      .stat-card { border-bottom: 1px solid var(--hairline); }
+    }
+    .stat-idx {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .stat-idx-dot {
+      width: 4px;
+      height: 4px;
+      background: var(--border-strong);
+      transform: rotate(45deg);
+    }
+    .stat-card:first-child .stat-idx-dot { background: var(--accent); }
+    .stat-card:last-child .stat-idx-dot { background: var(--cyan); }
+    .stat-main {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      flex-wrap: wrap;
     }
     .stat-val {
-      font-size: 1.35rem;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 1.24rem;
       font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text);
       line-height: 1.2;
     }
     .stat-lbl {
-      font-size: 0.78rem;
+      font-size: 0.74rem;
       color: var(--muted);
-      margin-top: 2px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    /* Main Layout */
+    /* Main Architectural Grid */
     .layout {
       display: grid;
-      grid-template-columns: 310px 1fr;
-      gap: 18px;
+      grid-template-columns: 296px minmax(0, 1fr);
+      gap: 20px;
       align-items: start;
     }
     @media (max-width: 960px) {
@@ -157,14 +358,18 @@
     /* Sidebar */
     .sidebar {
       background: var(--surface);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
       border: 1px solid var(--border);
       border-radius: var(--radius);
-      padding: 14px;
+      padding: 14px 14px 12px;
       box-shadow: var(--shadow);
       position: sticky;
       top: 14px;
       max-height: calc(100vh - 28px);
       overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
     }
     @media (max-width: 960px) {
       .sidebar { position: static; max-height: none; }
@@ -173,106 +378,225 @@
       display: flex;
       justify-content: space-between;
       align-items: center;
+      padding-bottom: 10px;
       margin-bottom: 10px;
+      border-bottom: 1px solid var(--border);
     }
-    .sidebar-header h2 { margin: 0; font-size: 1rem; }
+    .sidebar-header h2 {
+      margin: 0;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .sidebar-header h2::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      background: var(--accent);
+      display: inline-block;
+    }
 
     .filter-block {
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--hairline);
       padding: 10px 0;
     }
     .filter-block:first-of-type { border-top: none; padding-top: 0; }
     .filter-title {
-      font-size: 0.82rem;
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
       font-weight: 600;
       color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.04em;
-      margin-bottom: 8px;
+      letter-spacing: 0.07em;
+      margin-bottom: 7px;
     }
 
-    .chip-group { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 5px; }
     .chip {
-      padding: 4px 9px;
-      border-radius: 999px;
+      padding: 3px 8px;
+      border-radius: var(--radius);
       border: 1px solid var(--border);
       background: var(--surface-alt);
-      color: var(--text);
-      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-size: 0.75rem;
       cursor: pointer;
+      transition: border-color 0.12s, background 0.12s, color 0.12s;
+    }
+    .chip:hover {
+      border-color: var(--cyan);
+      color: var(--text);
     }
     .chip.active {
       background: var(--accent-soft);
-      border-color: var(--accent);
+      border-color: var(--accent-border);
+      border-left: 2px solid var(--accent);
       color: var(--accent);
       font-weight: 600;
     }
 
+    /* Accordion Facets with Left Light-Pillar Selection */
     details.dim-group {
-      border-top: 1px solid var(--border);
+      border-top: 1px solid var(--hairline);
       padding: 8px 0;
     }
     details.dim-group summary {
       cursor: pointer;
-      font-size: 0.88rem;
+      font-family: var(--font-mono);
+      font-size: 0.77rem;
       font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--text);
       display: flex;
       justify-content: space-between;
       align-items: center;
       list-style: none;
+      padding: 2px 0;
+      user-select: none;
     }
     details.dim-group summary::-webkit-details-marker { display: none; }
+    details.dim-group summary .dim-arrow {
+      color: var(--muted);
+      font-size: 0.75rem;
+      transition: transform 0.15s ease;
+    }
+    details.dim-group[open] summary .dim-arrow {
+      transform: rotate(180deg);
+      color: var(--cyan);
+    }
+    .dim-sel-badge {
+      color: var(--cyan);
+      margin-left: 4px;
+    }
     .dim-options {
-      margin-top: 8px;
+      margin-top: 6px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 2px;
       max-height: 230px;
       overflow-y: auto;
-      padding-right: 4px;
+      padding-right: 3px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--border-strong) transparent;
     }
     .facet-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      font-size: 0.83rem;
-      padding: 3px 6px;
-      border-radius: 6px;
+      font-size: 0.81rem;
+      padding: 4px 6px 4px 8px;
+      border-radius: 0;
+      border-left: 2px solid transparent;
+      cursor: pointer;
+      color: var(--text-secondary);
+      transition: background 0.12s, border-color 0.12s, color 0.12s;
+    }
+    .facet-row:hover {
+      background: var(--surface-hover);
+      color: var(--text);
+    }
+    .facet-row.is-checked {
+      border-left-color: var(--cyan);
+      background: var(--cyan-soft);
+      color: var(--text);
+      font-weight: 500;
+    }
+    .facet-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .facet-left input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 13px;
+      height: 13px;
+      border: 1px solid var(--border-strong);
+      border-radius: 1px;
+      background: var(--surface);
+      display: grid;
+      place-content: center;
+      margin: 0;
+      flex-shrink: 0;
       cursor: pointer;
     }
-    .facet-row:hover { background: var(--surface-alt); }
-    .facet-left { display: flex; align-items: center; gap: 7px; min-width: 0; }
+    .facet-left input[type="checkbox"]:checked {
+      border-color: var(--cyan);
+      background: var(--cyan);
+    }
+    .facet-left input[type="checkbox"]:checked::after {
+      content: "";
+      width: 5px;
+      height: 5px;
+      background: #ffffff;
+    }
+    html[data-theme="dark"] .facet-left input[type="checkbox"]:checked::after {
+      background: #080a0d;
+    }
     .facet-left span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .facet-count {
-      font-size: 0.75rem;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.71rem;
       color: var(--muted);
-      background: var(--surface-alt);
-      padding: 1px 6px;
-      border-radius: 999px;
       flex-shrink: 0;
     }
+    .facet-row.is-checked .facet-count {
+      color: var(--cyan);
+      font-weight: 600;
+    }
 
-    /* Results Area */
+    /* Command Search Bar */
     .search-bar {
+      position: relative;
       display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .search-prefix {
+      position: absolute;
+      left: 12px;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--cyan);
+      pointer-events: none;
+      user-select: none;
     }
     .search-input {
-      flex: 1;
-      min-width: 220px;
-      padding: 10px 14px;
+      width: 100%;
+      padding: 10px 38px 10px 34px;
       border-radius: var(--radius);
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 0.95rem;
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
       box-shadow: var(--shadow);
+      transition: border-color 0.15s, box-shadow 0.15s;
     }
-    .search-input:focus { outline: 2px solid var(--blue-soft); border-color: var(--blue); }
+    .search-input::placeholder { color: var(--muted); }
+    .search-input:focus {
+      outline: none;
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px var(--cyan-soft);
+    }
+    .search-kbd {
+      position: absolute;
+      right: 11px;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      padding: 1px 6px;
+      border-radius: var(--radius);
+      pointer-events: none;
+    }
 
+    /* Results Control Bar */
     .toolbar {
       display: flex;
       flex-wrap: wrap;
@@ -280,173 +604,337 @@
       align-items: center;
       gap: 10px;
       margin-bottom: 12px;
-      padding: 10px 14px;
+      padding: 8px 12px;
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: var(--radius);
     }
-    .toolbar-left { font-size: 0.88rem; color: var(--muted); }
+    .toolbar-left {
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
     .toolbar-left strong { color: var(--text); }
-    .toolbar-right { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .toolbar-right {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
     select {
-      padding: 6px 10px;
-      border-radius: 8px;
+      padding: 4px 10px;
+      border-radius: var(--radius);
       border: 1px solid var(--border);
       background: var(--surface-alt);
       color: var(--text);
-      font-size: 0.83rem;
+      font-family: var(--font-sans);
+      font-size: 0.78rem;
+      cursor: pointer;
     }
+    select:focus { outline: none; border-color: var(--cyan); }
 
+    /* Active Filter Pills */
     .active-filters {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
       margin-bottom: 12px;
     }
+    .active-filters:empty { margin-bottom: 0; }
     .active-pill {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--blue-soft);
-      color: var(--blue);
-      font-size: 0.78rem;
+      padding: 3px 8px;
+      border-radius: var(--radius);
+      background: var(--cyan-soft);
+      border: 1px solid var(--cyan-border);
+      color: var(--cyan);
+      font-family: var(--font-mono);
+      font-size: 0.73rem;
       font-weight: 500;
       cursor: pointer;
-      border: none;
+    }
+    .active-pill:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
     }
 
-    /* Item Cards */
-    .cards { display: flex; flex-direction: column; gap: 12px; }
+    /* Architectural Record Cards (Eliminating Box-in-Box Fatigue) */
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
     .card {
       background: var(--surface);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
       border: 1px solid var(--border);
+      border-left: 2px solid var(--border-strong);
       border-radius: var(--radius);
-      padding: 15px 16px;
+      padding: 15px 18px 12px;
       box-shadow: var(--shadow);
+      position: relative;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
     }
+    .card.card-core { border-left-color: var(--accent); }
+    .card.card-case { border-left-color: var(--cyan); }
+    .card::before {
+      /* Subtle Animus corner chamfer tick */
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 10px;
+      height: 10px;
+      background: linear-gradient(225deg, var(--bg) 50%, var(--border) 50%, var(--border) 58%, transparent 58%);
+      pointer-events: none;
+    }
+    .card:hover {
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-hover);
+    }
+    .card.card-core:hover { border-left-color: var(--accent); }
+    .card.card-case:hover { border-left-color: var(--cyan); }
+
     .card-top {
       display: flex;
       flex-wrap: wrap;
-      gap: 6px;
+      gap: 8px;
       align-items: center;
-      margin-bottom: 6px;
+      margin-bottom: 8px;
+      font-family: var(--font-mono);
+      font-variant-numeric: tabular-nums;
+      font-size: 0.71rem;
+      letter-spacing: 0.03em;
     }
     .badge {
-      font-size: 0.74rem;
-      padding: 2px 8px;
-      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 1px 6px;
+      border-radius: var(--radius);
       background: var(--surface-alt);
       color: var(--muted);
       border: 1px solid var(--border);
     }
-    .badge-core { background: var(--accent-soft); color: var(--accent); border-color: transparent; font-weight: 600; }
-    .badge-case { background: var(--teal-soft); color: var(--teal); border-color: transparent; font-weight: 600; }
-    .badge-year { font-weight: 600; color: var(--text); }
+    .badge-year {
+      color: var(--text);
+      font-weight: 700;
+      border-color: var(--border-strong);
+    }
+    .badge-core {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--accent-border);
+      font-weight: 600;
+    }
+    .badge-case {
+      background: var(--cyan-soft);
+      color: var(--cyan);
+      border-color: var(--cyan-border);
+      font-weight: 600;
+    }
+    .badge-cite {
+      background: transparent;
+      border-color: var(--hairline);
+      color: var(--text-secondary);
+    }
+    .badge-key {
+      margin-left: auto;
+      background: transparent;
+      border: none;
+      color: var(--muted);
+      opacity: 0.72;
+      padding: 0;
+      font-size: 0.68rem;
+    }
 
     .card-title {
       margin: 0 0 6px;
-      font-size: 1.04rem;
-      font-weight: 600;
+      font-size: 1.07rem;
+      font-weight: 650;
       line-height: 1.38;
+      letter-spacing: -0.012em;
+      color: var(--text);
     }
+    .card-title a {
+      color: var(--text);
+      text-decoration: none;
+      transition: color 0.14s ease;
+    }
+    .card-title a:hover {
+      color: var(--cyan);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-thickness: 1px;
+    }
+
     .card-meta {
-      font-size: 0.85rem;
+      font-size: 0.84rem;
       color: var(--muted);
-      margin-bottom: 8px;
+      margin-bottom: 10px;
+      line-height: 1.48;
     }
+
+    /* De-boxed Architectural Quote Callout for AI Triage */
     .card-summary {
-      font-size: 0.87rem;
-      background: var(--surface-alt);
-      border-left: 3px solid var(--blue);
-      padding: 8px 11px;
-      border-radius: 0 6px 6px 0;
-      margin: 8px 0 10px;
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+      border-left: 2px solid var(--cyan);
+      background: linear-gradient(90deg, var(--cyan-soft), transparent 65%);
+      padding: 7px 12px;
+      margin: 8px 0 11px;
+      line-height: 1.54;
+    }
+    .card-summary-label {
+      font-family: var(--font-mono);
+      font-size: 0.69rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--cyan);
+      margin-right: 6px;
     }
     .card-summary small {
       display: block;
       color: var(--muted);
-      font-size: 0.74rem;
-      margin-top: 3px;
+      font-size: 0.73rem;
+      margin-top: 4px;
+      opacity: 0.85;
     }
 
+    /* Quiet Taxonomy Tags */
     .card-tags {
       display: flex;
       flex-wrap: wrap;
-      gap: 5px;
-      margin-bottom: 10px;
+      gap: 4px 6px;
+      margin-bottom: 11px;
     }
     .tag-btn {
-      border: 1px solid var(--border);
+      border: 1px solid var(--hairline);
       background: transparent;
       color: var(--muted);
-      padding: 2px 8px;
-      border-radius: 6px;
-      font-size: 0.75rem;
+      padding: 1px 7px;
+      border-radius: var(--radius);
+      font-family: var(--font-mono);
+      font-size: 0.71rem;
       cursor: pointer;
+      transition: border-color 0.12s, color 0.12s, background 0.12s;
     }
-    .tag-btn:hover { border-color: var(--blue); color: var(--blue); }
+    .tag-btn::before {
+      content: "#";
+      opacity: 0.45;
+      margin-right: 2px;
+    }
+    .tag-btn:hover {
+      border-color: var(--cyan-border);
+      background: var(--cyan-soft);
+      color: var(--cyan);
+    }
 
+    /* Card Action Strip */
     .card-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
       align-items: center;
+      padding-top: 9px;
+      border-top: 1px dashed var(--hairline);
+    }
+    .card-actions .btn-sm {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text-secondary);
+    }
+    .card-actions .btn-sm:hover {
+      border-color: var(--cyan);
+      background: var(--cyan-soft);
+      color: var(--cyan);
+    }
+    .card-actions .btn-report {
+      border-color: transparent;
+      color: var(--muted);
+    }
+    .card-actions .btn-report:hover {
+      border-color: var(--accent-border);
+      background: var(--accent-soft);
+      color: var(--accent);
     }
 
+    /* Pagination */
     .pagination {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 10px;
-      margin-top: 18px;
+      gap: 12px;
+      margin-top: 20px;
       flex-wrap: wrap;
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
     }
 
     .empty-state {
       text-align: center;
-      padding: 40px 20px;
+      padding: 44px 20px;
       background: var(--surface);
-      border: 1px dashed var(--border);
+      border: 1px dashed var(--border-strong);
       border-radius: var(--radius);
       color: var(--muted);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
     }
 
     footer {
-      margin-top: 34px;
+      margin-top: 38px;
       padding-top: 16px;
       border-top: 1px solid var(--border);
-      font-size: 0.82rem;
+      font-size: 0.78rem;
       color: var(--muted);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 10px;
     }
+    #footer-sync {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+    }
 
     .toast {
       position: fixed;
       bottom: 20px;
       right: 20px;
-      background: #1b2430;
-      color: #ffffff;
+      background: var(--text);
+      color: var(--bg);
+      border-left: 3px solid var(--cyan);
       padding: 9px 14px;
-      border-radius: 8px;
-      font-size: 0.85rem;
+      border-radius: var(--radius);
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s;
+      transform: translateY(6px);
+      transition: opacity 0.18s ease, transform 0.18s ease;
       z-index: 999;
     }
-    .toast.show { opacity: 1; }
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
     /* Feedback / Report Modal */
     .modal-backdrop[hidden] { display: none; }
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.56);
+      background: rgba(8, 10, 13, 0.64);
+      backdrop-filter: blur(2px);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -458,10 +946,11 @@
       max-width: 560px;
       max-height: 90vh;
       overflow-y: auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.28);
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      border-top: 2px solid var(--cyan);
+      border-radius: var(--radius);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.42);
       padding: 18px 20px;
     }
     .modal-header {
@@ -470,56 +959,69 @@
       align-items: flex-start;
       gap: 12px;
       margin-bottom: 10px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--hairline);
     }
-    .modal-header h2 { margin: 0; font-size: 1.12rem; }
+    .modal-header h2 {
+      margin: 0;
+      font-size: 1.05rem;
+      letter-spacing: -0.01em;
+    }
     .modal-close {
       border: 1px solid var(--border);
       background: var(--surface-alt);
       color: var(--text);
-      border-radius: 6px;
-      padding: 3px 9px;
+      border-radius: var(--radius);
+      padding: 2px 8px;
       cursor: pointer;
-      font-size: 0.95rem;
+      font-family: var(--font-mono);
+      font-size: 0.92rem;
       line-height: 1.3;
     }
     .modal-close:hover { border-color: var(--accent); color: var(--accent); }
     .modal-body p.modal-desc {
       margin: 0 0 12px;
-      font-size: 0.88rem;
+      font-size: 0.85rem;
       color: var(--muted);
     }
     .modal-paper-box {
       background: var(--surface-alt);
       border: 1px solid var(--border);
-      border-left: 3px solid var(--accent);
-      border-radius: 8px;
+      border-left: 2px solid var(--accent);
+      border-radius: var(--radius);
       padding: 10px 12px;
       margin-bottom: 14px;
-      font-size: 0.83rem;
+      font-size: 0.82rem;
     }
     .modal-paper-box .paper-title { font-weight: 600; margin-bottom: 4px; color: var(--text); }
-    .modal-paper-box .paper-meta { color: var(--muted); margin-bottom: 8px; word-break: break-word; }
+    .modal-paper-box .paper-meta {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+      word-break: break-word;
+    }
     .modal-actions {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 8px;
     }
     .modal-option {
       display: flex;
       flex-direction: column;
       gap: 3px;
-      padding: 11px 13px;
-      border-radius: 9px;
+      padding: 10px 12px;
+      border-radius: var(--radius);
       border: 1px solid var(--border);
       background: var(--surface-alt);
       color: var(--text);
       text-decoration: none;
-      transition: border-color 0.15s, transform 0.1s;
+      transition: border-color 0.14s, background 0.14s;
     }
     .modal-option:hover {
-      border-color: var(--blue);
+      border-color: var(--cyan);
+      background: var(--surface-hover);
       text-decoration: none;
-      transform: translateY(-1px);
     }
     .modal-option-head {
       display: flex;
@@ -527,49 +1029,413 @@
       align-items: center;
       gap: 8px;
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
     }
     .modal-option-desc {
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       color: var(--muted);
     }
     .option-badge {
-      font-size: 0.72rem;
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
       font-weight: 600;
-      padding: 1px 7px;
-      border-radius: 999px;
-      background: var(--teal-soft);
-      color: var(--teal);
+      padding: 1px 6px;
+      border-radius: var(--radius);
+      background: var(--cyan-soft);
+      border: 1px solid var(--cyan-border);
+      color: var(--cyan);
       white-space: nowrap;
     }
-    .option-badge-blue { background: var(--blue-soft); color: var(--blue); }
+    .option-badge-blue {
+      background: var(--accent-soft);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+
+    /* Ribbon Interactive Controls */
+    .ribbon-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 2px 8px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      background: var(--surface-alt);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.14s, color 0.14s, background 0.14s;
+    }
+    .ribbon-btn:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+      background: var(--cyan-soft);
+    }
+    .ribbon-btn.is-active {
+      border-color: var(--accent-border);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    /* Map Explore Mode: smoothly reveal unobstructed Animus World Map */
+    .container {
+      transition: opacity 0.34s ease, transform 0.34s ease;
+    }
+    body.map-explore-mode .container {
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(10px);
+    }
+
+    /* Interactive World Map Pins Overlay */
+    #map-pins-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    body.map-explore-mode #map-pins-layer {
+      z-index: 6;
+    }
+    .map-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      pointer-events: auto;
+      background: transparent;
+      border: none;
+      padding: 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      outline: none;
+      opacity: 0.72;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    body.map-explore-mode .map-pin {
+      opacity: 1;
+    }
+    .map-pin:hover,
+    .map-pin:focus-visible,
+    .map-pin.is-selected {
+      opacity: 1;
+      z-index: 10;
+    }
+    .map-pin-diamond {
+      width: 9px;
+      height: 9px;
+      border: 1.4px solid var(--cyan);
+      background: var(--surface-solid);
+      transform: rotate(45deg);
+      position: relative;
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+    }
+    .map-pin-diamond::after {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      background: var(--cyan);
+      transition: background 0.18s ease;
+    }
+    .map-pin:hover .map-pin-diamond,
+    .map-pin.is-selected .map-pin-diamond {
+      transform: rotate(45deg) scale(1.32);
+      border-color: var(--accent);
+    }
+    .map-pin:hover .map-pin-diamond::after,
+    .map-pin.is-selected .map-pin-diamond::after {
+      background: var(--accent);
+    }
+    .map-pin.is-eagle .map-pin-diamond {
+      border-color: #d49b1a;
+      transform: rotate(45deg) scale(1.25);
+    }
+    .map-pin.is-eagle .map-pin-diamond::after {
+      background: #d49b1a;
+    }
+    .map-pin-label {
+      position: absolute;
+      white-space: nowrap;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--text);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: var(--radius);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.16s ease, border-color 0.16s ease;
+    }
+    body.map-explore-mode .map-pin-label {
+      opacity: 0.88;
+    }
+    .map-pin:hover .map-pin-label,
+    .map-pin:focus-visible .map-pin-label,
+    .map-pin.is-selected .map-pin-label {
+      opacity: 1;
+      border-color: var(--accent-border);
+    }
+    .map-pin[data-label-pos="top"] .map-pin-label { bottom: 22px; left: 50%; transform: translateX(-50%); }
+    .map-pin[data-label-pos="bottom"] .map-pin-label { top: 22px; left: 50%; transform: translateX(-50%); }
+    .map-pin[data-label-pos="left"] .map-pin-label { right: 24px; top: 50%; transform: translateY(-50%); }
+    .map-pin[data-label-pos="right"] .map-pin-label { left: 24px; top: 50%; transform: translateY(-50%); }
+
+    /* Floating Map Explore Bottom HUD */
+    .map-hud-bar {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%);
+      z-index: 15;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 14px;
+      background: var(--surface);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid var(--border-strong);
+      border-left: 2px solid var(--cyan);
+      border-radius: var(--radius);
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      box-shadow: var(--shadow-hover);
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: calc(100vw - 32px);
+    }
+    .map-hud-bar[hidden] { display: none; }
+
+    /* Realistic Historical Landmark Sketch Popover */
+    .landmark-popover[hidden] { display: none; }
+    .landmark-popover {
+      position: fixed;
+      right: 24px;
+      bottom: 74px;
+      width: min(440px, calc(100vw - 32px));
+      z-index: 25;
+      background: var(--surface-solid);
+      border: 1px solid var(--border-strong);
+      border-top: 2px solid var(--accent);
+      border-radius: var(--radius);
+      box-shadow: 0 20px 52px rgba(0, 0, 0, 0.34);
+      overflow: hidden;
+      clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+      animation: folioSlideIn 0.22s ease-out;
+    }
+    @keyframes folioSlideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .landmark-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 14px;
+      border-bottom: 1px solid var(--hairline);
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      background: var(--surface-alt);
+    }
+    .landmark-head-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+    .landmark-game-tag {
+      padding: 1px 6px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      color: var(--accent);
+      font-weight: 700;
+      border-radius: var(--radius);
+      flex-shrink: 0;
+    }
+    .landmark-head-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .landmark-img-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #ece8df;
+      overflow: hidden;
+      border-bottom: 1px solid var(--border);
+    }
+    html[data-theme="dark"] .landmark-img-wrap {
+      background: #0d1117;
+    }
+    .landmark-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      /* Harmonized realistic graphite/copperplate monochrome engraving tone */
+      filter: grayscale(100%) contrast(1.1) brightness(1.02);
+      transition: filter 0.25s ease;
+    }
+    html[data-theme="dark"] .landmark-img {
+      filter: grayscale(100%) contrast(1.14) brightness(0.92);
+    }
+    .landmark-img.is-blueprint {
+      filter: grayscale(100%) invert(0.9) contrast(1.15) brightness(0.96);
+    }
+    .landmark-img.is-original {
+      filter: sepia(12%) contrast(1.04);
+    }
+    .landmark-img-badge {
+      position: absolute;
+      right: 8px;
+      bottom: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.64rem;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      background: rgba(8, 10, 13, 0.74);
+      color: #e6edf3;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: var(--radius);
+      cursor: pointer;
+    }
+    .landmark-img-badge:hover {
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+    .landmark-body {
+      padding: 12px 14px 14px;
+    }
+    .landmark-title {
+      margin: 0 0 4px;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .landmark-desc {
+      margin: 0 0 8px;
+      font-size: 0.81rem;
+      color: var(--text-secondary);
+      line-height: 1.48;
+    }
+    .landmark-credit {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: var(--muted);
+      margin-bottom: 11px;
+    }
+    .landmark-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .landmark-nav {
+      display: inline-flex;
+      gap: 4px;
+    }
+
   </style>
 </head>
 <body>
+  <canvas id="animus-bg-canvas" aria-hidden="true"></canvas>
+  <div class="animus-ribbon">
+    <div class="animus-ribbon-inner">
+      <div class="ribbon-left">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span id="ui-ribbon-label">ANIMUS WORLD ARCHIVE // 4D SCHOLARLY INDEX</span>
+      </div>
+      <div class="ribbon-right">
+        <span id="ui-ribbon-hint">Press <span class="kbd-hint">/</span> search</span>
+        <button type="button" class="ribbon-btn" id="btn-eagle-vision">[E] Eagle Vision</button>
+        <button type="button" class="ribbon-btn" id="btn-map-mode">[M] World Map</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="map-pins-layer" aria-label="Historical Setting Landmarks"></div>
+
+  <div class="map-hud-bar" id="map-hud-bar" hidden>
+    <span id="ui-map-hud-text">ANIMUS WORLD MAP // Click any historical pin for archival sketch</span>
+    <button type="button" class="btn btn-sm btn-mono" id="btn-hud-eagle">[E] Eagle Vision</button>
+    <button type="button" class="btn btn-sm btn-primary" id="btn-hud-exit">← Back to Catalog</button>
+  </div>
+
+  <aside class="landmark-popover" id="landmark-popover" role="dialog" aria-label="Historical Landmark Plate" hidden>
+    <div class="landmark-head">
+      <div class="landmark-head-left">
+        <span class="landmark-game-tag" id="lm-game">AC</span>
+        <span id="lm-coords">0.00°N · 0.00°E</span>
+      </div>
+      <div class="landmark-head-actions">
+        <button type="button" class="modal-close" id="lm-close" aria-label="Close">×</button>
+      </div>
+    </div>
+    <div class="landmark-img-wrap">
+      <img class="landmark-img" id="lm-img" src="" alt="">
+      <button type="button" class="landmark-img-badge" id="lm-tone-toggle">SKETCH</button>
+    </div>
+    <div class="landmark-body">
+      <h3 class="landmark-title" id="lm-title"></h3>
+      <p class="landmark-desc" id="lm-desc"></p>
+      <div class="landmark-credit" id="lm-credit"></div>
+      <div class="landmark-footer">
+        <div class="landmark-nav">
+          <button type="button" class="btn btn-sm btn-mono" id="lm-prev">←</button>
+          <button type="button" class="btn btn-sm btn-mono" id="lm-next">→</button>
+        </div>
+        <button type="button" class="btn btn-sm btn-primary" id="lm-filter-btn">Filter Works →</button>
+      </div>
+    </div>
+  </aside>
+
   <div class="container">
     <header class="topbar">
       <div class="brand">
-        <h1 id="ui-title">Assassin's Creed Open Academic Bibliography</h1>
+        <div class="brand-title-row">
+          <svg class="crest-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <polygon points="12,2.2 21.8,12 12,21.8 2.2,12"/>
+            <polygon points="12,6.4 17.6,12 12,17.6 6.4,12" stroke-width="1.15" opacity="0.72"/>
+            <line x1="12" y1="2.2" x2="12" y2="6.4" stroke-width="1"/>
+            <line x1="12" y1="17.6" x2="12" y2="21.8" stroke-width="1"/>
+            <circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/>
+          </svg>
+          <h1 id="ui-title">Assassin's Creed Open Academic Bibliography</h1>
+        </div>
         <p id="ui-subtitle">Search across curated Game Studies &amp; Digital Humanities works with 4D facets and 1-click citations.</p>
       </div>
       <div class="top-actions">
         <a id="link-zotero" class="btn btn-primary" href="https://www.zotero.org/groups/6777746/assassins_creed_research/library" target="_blank" rel="noopener">Zotero Library</a>
         <button class="btn btn-feedback" id="btn-feedback" type="button">Feedback / Suggest Paper</button>
-        <a class="btn" href="https://raw.githubusercontent.com/yiersan-73/assassins-creed-bibliography/main/data/bibliography.csv" target="_blank" rel="noopener" id="ui-dl-csv">Full CSV</a>
-        <a class="btn" href="https://github.com/yiersan-73/assassins-creed-bibliography" target="_blank" rel="noopener">GitHub</a>
-        <a class="btn" href="https://doi.org/10.5281/zenodo.24557853" target="_blank" rel="noopener">DOI</a>
-        <button class="btn" id="btn-lang" type="button">中文</button>
-        <button class="btn" id="btn-theme" type="button">Dark</button>
+        <a class="btn btn-mono" href="https://raw.githubusercontent.com/yiersan-73/assassins-creed-bibliography/main/data/bibliography.csv" target="_blank" rel="noopener" id="ui-dl-csv">Full CSV</a>
+        <a class="btn btn-mono" href="https://github.com/yiersan-73/assassins-creed-bibliography" target="_blank" rel="noopener">GitHub</a>
+        <a class="btn btn-mono" href="https://doi.org/10.5281/zenodo.24557853" target="_blank" rel="noopener">DOI</a>
+        <button class="btn btn-mono" id="btn-lang" type="button">中文</button>
+        <button class="btn btn-mono" id="btn-theme" type="button">Dark</button>
       </div>
     </header>
 
-    <section class="stats-grid" id="stats-grid"></section>
+    <section class="stats-grid" id="stats-grid" aria-label="Catalog Telemetry"></section>
 
     <div class="layout">
       <aside class="sidebar">
         <div class="sidebar-header">
           <h2 id="ui-filters-title">Filters</h2>
-          <button class="btn btn-sm" id="btn-reset" type="button">Reset</button>
+          <button class="btn btn-sm btn-mono" id="btn-reset" type="button">Reset</button>
         </div>
 
         <div class="filter-block">
@@ -592,7 +1458,9 @@
 
       <main>
         <div class="search-bar">
+          <span class="search-prefix" aria-hidden="true">//</span>
           <input class="search-input" id="search-input" type="search" placeholder="Search title, author, journal/venue, DOI, tags, or AI summary...">
+          <span class="search-kbd" aria-hidden="true">/</span>
         </div>
 
         <div class="toolbar">
@@ -604,8 +1472,8 @@
               <option value="cite_desc">Citations (High to Low)</option>
               <option value="title_asc">Title (A-Z)</option>
             </select>
-            <button class="btn btn-sm" id="btn-export-bib" type="button">Export .bib</button>
-            <button class="btn btn-sm" id="btn-export-csv" type="button">Export .csv</button>
+            <button class="btn btn-sm btn-mono" id="btn-export-bib" type="button">Export .bib</button>
+            <button class="btn btn-sm btn-mono" id="btn-export-csv" type="button">Export .csv</button>
           </div>
         </div>
 
@@ -669,7 +1537,7 @@
         exportCsv: "Export .csv",
         statWorks: "Curated Works",
         statCols: "4D Subcollections",
-        statLangs: "Scholarly Languages",
+        statLangs: "Languages",
         statRecent: "2024–2026 Works",
         statVer: "Zotero Snapshot",
         all: "All",
@@ -678,22 +1546,22 @@
         y24: "2024–2026",
         y20: "2020–2023",
         y19: "≤ 2019",
-        showing: (a, b, c) => `Showing <strong>${a}–${b}</strong> of <strong>${c}</strong> works`,
-        zero: "No matching scholarly works. Try clearing a filter or broadening your query.",
-        aiPrefix: "AI Triage Summary:",
-        aiNote: "For rapid screening only — verify claims against the original source before citing.",
+        showing: (a, b, c) => `SHOWING <strong>${a}–${b}</strong> / <strong>${c}</strong> WORKS`,
+        zero: "NO MATCHING RECORDS // Try clearing a filter or broadening your query.",
+        aiPrefix: "AI TRIAGE //",
+        aiNote: "Automated screening note (CC0 / as-is) — verify against original full text before citing.",
         copyApa: "APA 7th",
         copyGb: "GB/T 7714",
         copyBib: "BibTeX",
-        openSrc: "Open Source / DOI",
+        openSrc: "Open Source ↗",
         reportBtn: "Report",
         copied: "Copied to clipboard!",
         exported: "Filtered export downloaded!",
-        citations: "Citations",
-        prev: "Prev",
-        next: "Next",
-        pageOf: (p, t) => `Page ${p} / ${t}`,
-        compliance: "Metadata under CC0 1.0; curated 4D taxonomy & AI summaries under CC BY 4.0. Publisher abstracts & PDFs are excluded.",
+        citations: "CITE",
+        prev: "← Prev",
+        next: "Next →",
+        pageOf: (p, t) => `PAGE ${p} / ${t}`,
+        compliance: "Code: MIT · Metadata: CC0 1.0 · 4D Taxonomy: CC BY 4.0 · AI summaries: CC0 / as-is. Independent project; not affiliated with Ubisoft.",
         missingLink: "Missing a paper or spotted an error? Send Feedback",
         modalGeneralTitle: "Feedback & Paper Suggestions",
         modalGeneralDesc: "Tell us what papers you are searching for, suggest missing literature, or report UX issues — zero coding required.",
@@ -734,35 +1602,35 @@
         yearTitle: "发表年份窗口",
         doctypeTitle: "文献类型",
         searchPh: "检索标题、作者、期刊/出版社、DOI、标签或英文 AI 速读摘要...",
-        exportBib: "导出当前 .bib",
-        exportCsv: "导出当前 .csv",
-        statWorks: "精选文献总数",
-        statCols: "四维叶子类目",
-        statLangs: "覆盖学术语种",
-        statRecent: "2024–2026 前沿文献",
-        statVer: "Zotero 快照版本",
+        exportBib: "导出 .bib",
+        exportCsv: "导出 .csv",
+        statWorks: "精选文献",
+        statCols: "四维类目",
+        statLangs: "学术语种",
+        statRecent: "2024–2026 前沿",
+        statVer: "Zotero 版本",
         all: "全部",
         core: "核心专论 (Core)",
         case_study: "案例研究 (Case Study)",
         y24: "2024–2026",
         y20: "2020–2023",
         y19: "2019 及以前",
-        showing: (a, b, c) => `当前显示第 <strong>${a}–${b}</strong> 篇，共匹配 <strong>${c}</strong> 篇`,
-        zero: "未找到符合当前组合条件的文献，请尝试放宽筛选或重置。",
-        aiPrefix: "AI 速读摘要：",
-        aiNote: "仅供快速初筛，正式论文引用前请务必核对原文全文。",
-        copyApa: "复制 APA 7th",
-        copyGb: "复制 GB/T 7714",
-        copyBib: "复制 BibTeX",
-        openSrc: "原文 / DOI",
+        showing: (a, b, c) => `当前显示 <strong>${a}–${b}</strong> / 共匹配 <strong>${c}</strong> 篇`,
+        zero: "NO MATCHING RECORDS // 未找到符合当前条件的文献，请尝试放宽筛选或重置。",
+        aiPrefix: "AI 速读 //",
+        aiNote: "仅供快速初筛（CC0 / 按现状提供），正式论文引用前请务必核对原文全文。",
+        copyApa: "APA 7th",
+        copyGb: "GB/T 7714",
+        copyBib: "BibTeX",
+        openSrc: "原文 / DOI ↗",
         reportBtn: "纠错",
         copied: "已复制到剪贴板",
         exported: "已导出当前筛选结果",
         citations: "被引",
-        prev: "上一页",
-        next: "下一页",
+        prev: "← 上一页",
+        next: "下一页 →",
         pageOf: (p, t) => `第 ${p} / ${t} 页`,
-        compliance: "题录元数据采用 CC0 1.0，四维分类与 AI 摘要采用 CC BY 4.0；已剥离出版商原始摘要与 PDF。",
+        compliance: "代码 MIT · 题录元数据 CC0 1.0 · 4D 分类体系 CC BY 4.0 · AI 摘要 CC0/as-is。独立开源学术项目，与育碧（Ubisoft）无关。",
         missingLink: "发现遗漏文献或题录有误？点此反馈",
         modalGeneralTitle: "使用反馈与遗漏文献推荐",
         modalGeneralDesc: "无需 GitHub 账号！欢迎告诉我们你想找哪个方向的文献、推荐遗漏论文，或指出网页哪里不好用。",
@@ -921,8 +1789,8 @@
           .join(" · ");
         boxEl.innerHTML = `
           <div class="paper-title">${escapeHtml(item.title)}</div>
-          <div class="paper-meta">Key: <code>${escapeHtml(item.key)}</code> · Year: ${escapeHtml(item.year || "n.d.")}${item.doi ? ` · DOI: ${escapeHtml(item.doi)}` : ""}${dimsText ? `<br>${escapeHtml(dimsText)}` : ""}</div>
-          <button type="button" class="btn btn-sm" id="btn-copy-paper-info">${escapeHtml(t.copyPaperInfo)}</button>
+          <div class="paper-meta">KEY:${escapeHtml(item.key)} · YEAR:${escapeHtml(item.year || "n.d.")}${item.doi ? ` · DOI:${escapeHtml(item.doi)}` : ""}${dimsText ? `<br>${escapeHtml(dimsText)}` : ""}</div>
+          <button type="button" class="btn btn-sm btn-mono" id="btn-copy-paper-info">${escapeHtml(t.copyPaperInfo)}</button>
         `;
         boxEl.hidden = false;
 
@@ -998,7 +1866,9 @@
 
     function applyTheme() {
       document.documentElement.setAttribute("data-theme", state.theme);
-      document.getElementById("btn-theme").textContent = state.theme === "dark" ? (state.lang === "zh" ? "浅色" : "Light") : (state.lang === "zh" ? "深色" : "Dark");
+      document.getElementById("btn-theme").textContent = state.theme === "dark"
+        ? (state.lang === "zh" ? "白室浅色" : "White Room")
+        : (state.lang === "zh" ? "暗室终端" : "Obsidian");
       localStorage.setItem("ac_bib_theme", state.theme);
     }
 
@@ -1118,6 +1988,12 @@
     function renderStaticText() {
       const t = I18N[state.lang];
       document.documentElement.lang = state.lang === "zh" ? "zh-CN" : "en";
+      document.getElementById("ui-ribbon-label").textContent = state.lang === "zh"
+        ? "ANIMUS 档案终端 // 四维游戏研究文献索引"
+        : "ANIMUS ARCHIVE // 4D SCHOLARLY INDEX";
+      document.getElementById("ui-ribbon-hint").innerHTML = state.lang === "zh"
+        ? '按 <span class="kbd-hint">/</span> 检索'
+        : 'Press <span class="kbd-hint">/</span> search';
       document.getElementById("ui-title").textContent = t.title;
       document.getElementById("ui-subtitle").textContent = t.subtitle;
       document.getElementById("link-zotero").textContent = t.zoteroBtn;
@@ -1139,6 +2015,7 @@
       opts[2].textContent = t.sortCiteDesc;
       opts[3].textContent = t.sortTitleAsc;
       applyTheme();
+      if (typeof window.__syncAnimusUiLang === "function") window.__syncAnimusUiLang();
     }
 
     function renderStats() {
@@ -1148,16 +2025,19 @@
       const st = state.catalog.stats;
       const langCount = (state.catalog.taxonomy_tree.Languages || []).length;
       const cards = [
-        { v: m.total_works, l: t.statWorks },
-        { v: m.leaf_collections, l: t.statCols },
-        { v: langCount, l: t.statLangs },
-        { v: st.recent_2024_plus, l: t.statRecent },
-        { v: m.zotero_library_version ? `v${m.zotero_library_version}` : "-", l: t.statVer }
+        { idx: "01 // CORPUS", v: m.total_works, l: t.statWorks },
+        { idx: "02 // TAXONOMY", v: m.leaf_collections, l: t.statCols },
+        { idx: "03 // LOCALES", v: langCount, l: t.statLangs },
+        { idx: "04 // RECENT", v: st.recent_2024_plus, l: t.statRecent },
+        { idx: "05 // SYNC", v: m.zotero_library_version ? `v${m.zotero_library_version}` : "-", l: t.statVer }
       ];
       document.getElementById("stats-grid").innerHTML = cards.map((c) => `
         <div class="stat-card">
-          <div class="stat-val">${escapeHtml(c.v)}</div>
-          <div class="stat-lbl">${escapeHtml(c.l)}</div>
+          <div class="stat-idx"><span>${c.idx}</span><span class="stat-idx-dot" aria-hidden="true"></span></div>
+          <div class="stat-main">
+            <div class="stat-val">${escapeHtml(c.v)}</div>
+            <div class="stat-lbl">${escapeHtml(c.l)}</div>
+          </div>
         </div>
       `).join("");
 
@@ -1167,7 +2047,7 @@
       document.getElementById("footer-compliance").innerHTML =
         `${escapeHtml(t.compliance)} · <a href="https://github.com/${escapeHtml(CATALOG_CONFIG.githubRepo)}/issues" id="footer-feedback-link">${escapeHtml(t.missingLink)}</a>`;
       document.getElementById("footer-sync").innerHTML =
-        `Snapshot: ${escapeHtml((m.generated_at || "").slice(0, 10))} (Zotero v${escapeHtml(m.zotero_library_version || "?")}) · <a href="https://doi.org/10.5281/zenodo.24557853" target="_blank" rel="noopener">DOI: 10.5281/zenodo.24557853</a>`;
+        `SNAPSHOT:${escapeHtml((m.generated_at || "").slice(0, 10))} // ZOTERO v${escapeHtml(m.zotero_library_version || "?")} // <a href="https://doi.org/10.5281/zenodo.24557853" target="_blank" rel="noopener">DOI:10.5281/zenodo.24557853</a>`;
     }
 
     function renderFacetControls() {
@@ -1201,23 +2081,23 @@
         const selCount = (state.dims[dim] && state.dims[dim].size) || 0;
         const isOpen = openMap[dim] !== undefined ? openMap[dim] : (idx === 0 || selCount > 0);
         const rows = sortedSubs.map((sub) => {
-          const checked = state.dims[dim] && state.dims[dim].has(sub) ? "checked" : "";
+          const isChecked = !!(state.dims[dim] && state.dims[dim].has(sub));
           const c = counts[sub] || 0;
           return `
-            <label class="facet-row">
+            <label class="facet-row ${isChecked ? "is-checked" : ""}">
               <span class="facet-left">
-                <input type="checkbox" data-dim="${escapeHtml(dim)}" data-sub="${escapeHtml(sub)}" ${checked}>
+                <input type="checkbox" data-dim="${escapeHtml(dim)}" data-sub="${escapeHtml(sub)}" ${isChecked ? "checked" : ""}>
                 <span title="${escapeHtml(sub)}">${escapeHtml(sub)}</span>
               </span>
-              <span class="facet-count">${c}</span>
+              <span class="facet-count">[${c}]</span>
             </label>
           `;
         }).join("");
         return `
           <details class="dim-group" data-dim="${escapeHtml(dim)}" ${isOpen ? "open" : ""}>
             <summary>
-              <span>${escapeHtml(dim)} ${selCount ? `(${selCount})` : ""}</span>
-              <span>▾</span>
+              <span>${escapeHtml(dim)}${selCount ? `<span class="dim-sel-badge">[${selCount}]</span>` : ""}</span>
+              <span class="dim-arrow">▾</span>
             </summary>
             <div class="dim-options">${rows}</div>
           </details>
@@ -1229,12 +2109,12 @@
     function renderActivePills() {
       const pills = [];
       if (state.query) pills.push(`<button class="active-pill" data-clear="query">"${escapeHtml(state.query)}" ×</button>`);
-      if (state.relevance) pills.push(`<button class="active-pill" data-clear="relevance">rel:${escapeHtml(state.relevance)} ×</button>`);
-      if (state.yearWindow) pills.push(`<button class="active-pill" data-clear="yearWindow">${escapeHtml(state.yearWindow)} ×</button>`);
-      if (state.docType) pills.push(`<button class="active-pill" data-clear="docType">type:${escapeHtml(state.docType)} ×</button>`);
+      if (state.relevance) pills.push(`<button class="active-pill" data-clear="relevance">REL:${escapeHtml(state.relevance)} ×</button>`);
+      if (state.yearWindow) pills.push(`<button class="active-pill" data-clear="yearWindow">YEAR:${escapeHtml(state.yearWindow)} ×</button>`);
+      if (state.docType) pills.push(`<button class="active-pill" data-clear="docType">TYPE:${escapeHtml(state.docType)} ×</button>`);
       for (const [dim, set] of Object.entries(state.dims)) {
         for (const sub of set) {
-          pills.push(`<button class="active-pill" data-clear-dim="${escapeHtml(dim)}" data-clear-sub="${escapeHtml(sub)}">${escapeHtml(dim)}: ${escapeHtml(sub)} ×</button>`);
+          pills.push(`<button class="active-pill" data-clear-dim="${escapeHtml(dim)}" data-clear-sub="${escapeHtml(sub)}">${escapeHtml(dim)}:${escapeHtml(sub)} ×</button>`);
         }
       }
       document.getElementById("active-filters").innerHTML = pills.join("");
@@ -1257,14 +2137,16 @@
       const slice = state.filtered.slice(startIdx, endIdx);
       container.innerHTML = slice.map((it, localIdx) => {
         const globalIdx = startIdx + localIdx;
+        const cardMod = it.relevance === "core" ? "card-core" : (it.relevance ? "card-case" : "");
         const relBadge = it.relevance === "core"
-          ? `<span class="badge badge-core">rel:core</span>`
-          : (it.relevance ? `<span class="badge badge-case">rel:case-study</span>` : "");
-        const yearBadge = `<span class="badge badge-year">${it.year || "n.d."}</span>`;
-        const typeBadge = `<span class="badge">${escapeHtml(ITEM_TYPE_MAP[it.item_type] || it.doc_type)}</span>`;
+          ? `<span class="badge badge-core">● CORE</span>`
+          : (it.relevance ? `<span class="badge badge-case">◇ CASE-STUDY</span>` : "");
+        const yearBadge = `<span class="badge badge-year">[${it.year || "n.d."}]</span>`;
+        const typeBadge = `<span class="badge">${escapeHtml((ITEM_TYPE_MAP[it.item_type] || it.doc_type || "").toUpperCase())}</span>`;
         const citeBadge = it.citations !== null && it.citations !== undefined
-          ? `<span class="badge">${escapeHtml(t.citations)}: ${it.citations}</span>`
+          ? `<span class="badge badge-cite">[${escapeHtml(t.citations)}:${it.citations}]</span>`
           : "";
+        const keyBadge = it.key ? `<span class="badge-key">ID:${escapeHtml(it.key)}</span>` : "";
 
         const bibBits = [
           it.author_display,
@@ -1280,7 +2162,7 @@
         }
 
         const summaryHtml = it.ai_summary
-          ? `<div class="card-summary"><strong>${escapeHtml(t.aiPrefix)}</strong> ${escapeHtml(it.ai_summary)}<small>${escapeHtml(t.aiNote)}</small></div>`
+          ? `<div class="card-summary"><span class="card-summary-label">${escapeHtml(t.aiPrefix)}</span>${escapeHtml(it.ai_summary)}<small>${escapeHtml(t.aiNote)}</small></div>`
           : "";
 
         const href = it.url || (it.doi ? `https://doi.org/${it.doi}` : "");
@@ -1289,8 +2171,8 @@
           : escapeHtml(it.title);
 
         return `
-          <article class="card">
-            <div class="card-top">${yearBadge}${typeBadge}${relBadge}${citeBadge}</div>
+          <article class="card ${cardMod}">
+            <div class="card-top">${yearBadge}${typeBadge}${relBadge}${citeBadge}${keyBadge}</div>
             <h3 class="card-title">${titleHtml}</h3>
             <div class="card-meta">${escapeHtml(bibBits)}</div>
             ${summaryHtml}
@@ -1311,9 +2193,9 @@
         document.getElementById("pagination").innerHTML = "";
       } else {
         document.getElementById("pagination").innerHTML = `
-          <button type="button" class="btn btn-sm" id="pg-prev" ${state.page <= 1 ? "disabled" : ""}>${escapeHtml(t.prev)}</button>
-          <span style="font-size:0.86rem;color:var(--muted)">${escapeHtml(t.pageOf(state.page, totalPages))}</span>
-          <button type="button" class="btn btn-sm" id="pg-next" ${state.page >= totalPages ? "disabled" : ""}>${escapeHtml(t.next)}</button>
+          <button type="button" class="btn btn-sm btn-mono" id="pg-prev" ${state.page <= 1 ? "disabled" : ""}>${escapeHtml(t.prev)}</button>
+          <span style="color:var(--muted)">${escapeHtml(t.pageOf(state.page, totalPages))}</span>
+          <button type="button" class="btn btn-sm btn-mono" id="pg-next" ${state.page >= totalPages ? "disabled" : ""}>${escapeHtml(t.next)}</button>
         `;
       }
     }
@@ -1419,6 +2301,26 @@
       document.addEventListener("keydown", (e) => {
         if (e.key === "Escape" && !document.getElementById("feedback-modal").hidden) {
           closeFeedbackModal();
+          return;
+        }
+        if (
+          e.key === "/" &&
+          document.getElementById("feedback-modal").hidden &&
+          !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "")
+        ) {
+          e.preventDefault();
+          document.getElementById("search-input").focus();
+          return;
+        }
+        if (
+          (e.key === "e" || e.key === "E") &&
+          !e.ctrlKey && !e.metaKey && !e.altKey &&
+          document.getElementById("feedback-modal").hidden &&
+          !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "")
+        ) {
+          if (typeof window.__triggerAnimusEagleScan === "function") {
+            window.__triggerAnimusEagleScan();
+          }
         }
       });
       document.getElementById("btn-reset").addEventListener("click", () => {
@@ -1523,7 +2425,793 @@
       document.getElementById("btn-export-csv").addEventListener("click", exportFilteredCsv);
     }
 
+    const WORLD_LAND_POLYGONS = [[[-67.8,-53.9],[-66.5,-54.5],[-65.0,-54.7],[-69.2,-55.5],[-74.7,-52.8],[-73.8,-53.0],[-72.4,-53.7],[-71.1,-54.1],[-70.6,-53.6],[-70.3,-52.9],[-69.3,-52.5],[-67.8,-53.9]],[[-58.5,-51.1],[-57.8,-51.5],[-58.0,-51.9],[-61.2,-51.9],[-60,-51.2],[-59.1,-51.5],[-58.5,-51.1]],[[70.3,-49.7],[68.7,-49.8],[68.7,-49.2],[68.9,-48.8],[68.9,-48.6],[70.3,-49.7]],[[145.4,-40.8],[148.3,-40.9],[148.4,-42.1],[148.0,-42.4],[147.9,-43.2],[146.0,-43.5],[145.4,-40.8]],[[173.0,-40.9],[173.2,-41.3],[174.0,-40.9],[174.2,-41.3],[173.1,-43.9],[169.3,-46.6],[168.4,-46.6],[167.8,-46.3],[166.7,-46.2],[173.0,-40.9]],[[174.6,-36.2],[178.5,-37.7],[175.2,-41.7],[173.8,-39.5],[174.7,-37.4],[172.6,-34.5],[174.6,-36.2]],[[179.4,-16.8],[180,-16.1],[180,-16.6],[179.4,-16.8]],[[167.8,-16.5],[167.5,-16.6],[167.2,-16.2],[167.2,-15.9],[167.8,-16.5]],[[50.1,-13.6],[50.2,-14.8],[50.5,-15.2],[50.4,-15.7],[47.1,-24.9],[44.0,-25.0],[43.3,-22.1],[44.4,-16.2],[47.7,-14.6],[49.2,-12.0],[49.5,-12.5],[49.8,-12.9],[50.1,-13.6]],[[143.6,-13.8],[145.4,-15.0],[146.4,-19.0],[153.1,-26.1],[152.9,-31.6],[150.0,-37.4],[146.3,-39.0],[145.5,-38.6],[144.9,-38.4],[145.0,-37.9],[144.5,-38.1],[143.6,-38.8],[140.6,-38.0],[138.2,-34.4],[137.7,-35.1],[136.8,-35.3],[137.8,-32.9],[137.0,-33.8],[136.4,-34.1],[136.0,-34.9],[131.3,-31.5],[118.0,-35.1],[115.0,-34.2],[115.7,-31.6],[113.3,-26.1],[114.2,-26.3],[114.1,-21.8],[120.9,-19.7],[125.7,-14.2],[129.6,-15.0],[132.4,-11.1],[136.5,-11.9],[135.5,-15.0],[140.2,-17.7],[142.5,-10.7],[143.6,-13.8]],[[120.7,-10.2],[120.3,-10.3],[119.0,-9.6],[120.7,-10.2]],[[160.9,-9.9],[159.7,-9.2],[160.4,-9.4],[160.7,-9.6],[160.9,-9.9]],[[161.7,-9.6],[161.5,-9.8],[160.8,-8.9],[160.6,-8.3],[160.9,-8.3],[161.3,-9.1],[161.7,-9.6]],[[124.4,-10.1],[123.6,-10.4],[123.5,-10.2],[127.3,-8.4],[124.4,-10.1]],[[117.9,-8.1],[118.3,-8.4],[118.9,-8.3],[119.1,-8.7],[118.0,-8.9],[117.3,-9.0],[116.7,-9.0],[117.1,-8.5],[117.6,-8.4],[117.9,-8.1]],[[122.9,-8.1],[122.8,-8.6],[121.3,-8.9],[119.9,-8.8],[122.9,-8.1]],[[157.5,-7.3],[156.5,-6.6],[157.1,-7.0],[157.5,-7.3]],[[108.6,-6.8],[115.7,-8.4],[105.4,-6.9],[106.1,-5.9],[108.6,-6.8]],[[152.0,-5.5],[148.3,-5.7],[151.5,-4.2],[152.0,-5.5]],[[127.2,-3.5],[126.9,-3.8],[126.2,-3.6],[126.0,-3.2],[127.0,-3.1],[127.2,-3.5]],[[130.5,-3.1],[127.9,-3.4],[128.1,-2.8],[129.4,-2.8],[130.5,-3.1]],[[134.1,-1.2],[134.4,-2.8],[135.5,-3.4],[136.3,-2.3],[137.4,-1.7],[138.3,-1.7],[144.6,-3.9],[150.7,-10.6],[144.7,-7.6],[142.6,-9.3],[137.6,-8.4],[138.0,-7.6],[138.7,-7.3],[138.4,-6.2],[137.9,-5.4],[133.0,-4.1],[132.8,-3.7],[132.8,-3.3],[132.0,-2.8],[133.1,-2.5],[133.8,-2.5],[133.7,-2.2],[130.5,-0.9],[134.1,-1.2]],[[125.2,1.4],[120.2,0.2],[120.0,-0.5],[120.9,-1.4],[121.5,-1.0],[123.3,-0.6],[121.5,-1.9],[123.2,-5.3],[121.0,-2.6],[120.3,-2.9],[120.4,-4.1],[120.4,-5.5],[119.8,-5.7],[119.4,-5.4],[118.8,-2.8],[120.0,0.6],[125.2,1.4]],[[128.7,1.1],[128.1,-0.9],[127.9,2.2],[128.0,1.6],[128.6,1.5],[128.7,1.1]],[[105.8,-5.9],[104.7,-5.9],[103.9,-5.0],[102.6,-4.2],[95.3,5.5],[95.9,5.4],[97.5,5.2],[103.8,0.1],[106.1,-3.1],[105.9,-4.3],[105.8,-5.9]],[[117.9,1.8],[119.0,0.9],[117.8,0.8],[116.1,-4.0],[110.2,-2.9],[110.1,-1.6],[109.6,-1.3],[109.1,-0.5],[109.0,0.4],[109.1,1.3],[109.7,2.0],[113.0,3.1],[116.7,6.9],[119.2,5.4],[117.3,3.2],[118.0,2.3],[117.9,1.8]],[[126.4,8.4],[125.4,5.6],[123.6,7.8],[121.9,7.2],[125.4,9.8],[126.2,9.3],[126.3,8.8],[126.4,8.4]],[[81.2,6.2],[80.3,6.0],[79.9,6.8],[79.7,8.2],[80.1,9.8],[80.8,9.3],[81.3,8.6],[81.8,7.5],[81.6,6.5],[81.2,6.2]],[[-60.9,10.1],[-61.8,10],[-62.0,10.1],[-60.9,10.1]],[[124.0,10.3],[123.6,10.0],[123.3,9.3],[123.0,9.0],[122.4,9.7],[124.1,11.2],[124.0,10.3]],[[118.5,9.3],[117.2,8.4],[119.5,11.4],[119.7,10.6],[119.0,10.0],[118.5,9.3]],[[121.9,11.9],[122.5,11.6],[123.1,11.6],[123.1,11.2],[122.6,10.7],[122.0,10.4],[122.0,10.9],[122.0,11.4],[121.9,11.9]],[[125.5,12.2],[124.8,10.1],[124.3,12.6],[125.2,12.5],[125.5,12.2]],[[121.5,13.1],[121.3,12.2],[120.8,12.7],[120.3,13.5],[121.2,13.4],[121.5,13.1]],[[121.3,18.5],[122.5,17.1],[121.7,14.3],[122.3,14.2],[122.7,14.3],[124.0,13.8],[123.9,13.2],[124.2,13.0],[124.1,12.5],[120.1,15.0],[121.3,18.5]],[[-76.9,17.9],[-77.2,17.7],[-77.8,17.9],[-78.3,18.2],[-76.9,17.9]],[[-72.6,19.9],[-68.3,18.6],[-71.4,17.6],[-74.5,18.3],[-72.3,18.7],[-72.8,19.1],[-72.8,19.5],[-73.4,19.6],[-73.2,19.9],[-72.6,19.9]],[[110.3,18.7],[109.5,18.2],[108.7,18.5],[108.6,19.4],[109.1,19.8],[110.2,20.1],[110.8,20.1],[111.0,19.7],[110.6,19.3],[110.3,18.7]],[[-79.7,22.8],[-74.2,20.3],[-77.8,19.9],[-77.1,20.4],[-78.7,21.6],[-81.8,22.6],[-85.0,21.9],[-79.7,22.8]],[[-77.5,23.8],[-78.2,25.2],[-77.9,25.2],[-77.5,24.3],[-77.5,23.8]],[[121.2,22.8],[120.7,22.0],[120.2,22.8],[120.1,23.6],[120.7,24.5],[121.5,25.3],[122.0,25.0],[121.8,24.4],[121.2,22.8]],[[-77.8,26.6],[-78.9,26.4],[-79.0,26.8],[-78.5,26.9],[-77.8,26.8],[-77.8,26.6]],[[15.5,38.2],[15.2,37.4],[15.3,37.1],[15.1,36.6],[14.3,37.0],[13.8,37.1],[12.4,37.6],[15.5,38.2]],[[9.2,41.2],[8.8,38.9],[8.4,39.2],[8.4,40.4],[8.2,41.0],[8.7,40.9],[9.2,41.2]],[[141.0,37.1],[140.6,36.3],[140.8,35.8],[140.3,35.1],[139.0,34.7],[137.2,34.6],[135.8,33.5],[135.1,33.8],[135.1,34.6],[133.3,34.4],[132.2,33.9],[131.0,33.9],[132.0,33.1],[131.3,31.5],[130.7,31.0],[130.2,31.4],[130.4,32.3],[129.8,32.6],[129.4,33.3],[132.6,35.4],[134.6,35.7],[135.7,35.5],[141.4,41.4],[141.0,37.1]],[[9.6,42.2],[9.2,41.4],[8.8,41.6],[8.5,42.3],[8.7,42.6],[9.4,43.0],[9.6,42.2]],[[143.9,44.2],[144.6,44.0],[145.3,44.4],[145.5,43.3],[140.0,41.6],[142.0,45.6],[143.1,44.5],[143.9,44.2]],[[-63.7,46.6],[-62.9,46.4],[-62.0,46.4],[-63.7,46.6]],[[-61.8,49.1],[-62.3,49.1],[-63.6,49.4],[-64.5,49.9],[-61.8,49.1]],[[-56.1,50.7],[-56.8,49.8],[-53.5,49.2],[-53.1,46.7],[-54.2,47.8],[-59.3,47.6],[-55.4,51.6],[-55.6,51.3],[-56.1,50.7]],[[143.6,50.7],[144.7,49.0],[143.2,49.3],[142.6,47.9],[143.5,46.8],[143.5,46.1],[142.7,46.7],[142.1,46.0],[142.2,54.2],[143.6,50.7]],[[-6.8,52.3],[-8.6,51.7],[-10.0,51.8],[-9.2,52.9],[-9.7,53.9],[-8.3,54.7],[-7.6,55.1],[-6.7,55.2],[-5.7,54.6],[-6.2,53.9],[-6.0,53.2],[-6.8,52.3]],[[12.7,55.6],[12.1,54.8],[11.0,55.4],[10.9,55.8],[12.4,56.1],[12.7,55.6]],[[-153.0,57.1],[-154.0,56.7],[-154.5,57.0],[-154.7,57.5],[-152.1,57.6],[-153.0,57.1]],[[-3.0,58.6],[-4.1,57.6],[-3.1,57.7],[-2.0,57.7],[-2.2,56.9],[-3.1,56.0],[1.7,52.7],[1.6,52.1],[1.1,51.8],[1.4,51.3],[-5.2,50.0],[-5.8,50.2],[-4.3,51.2],[-3.4,51.4],[-5.0,51.6],[-5.3,52.0],[-4.2,52.3],[-4.8,52.8],[-4.6,53.5],[-3.1,53.4],[-2.9,54.0],[-6.1,56.8],[-5.8,57.8],[-5.0,58.6],[-4.2,58.6],[-3.0,58.6]],[[-165.6,59.9],[-166.2,59.8],[-166.8,59.9],[-167.5,60.2],[-166.5,60.4],[-165.7,60.3],[-165.6,59.9]],[[-79.3,62.2],[-79.7,61.6],[-80.1,61.7],[-80.4,62.0],[-79.3,62.2]],[[-81.9,62.7],[-83.1,62.2],[-83.8,62.2],[-84.0,62.5],[-83.3,62.9],[-81.9,62.9],[-81.9,62.7]],[[-85.2,65.7],[-80.1,63.7],[-87.2,63.5],[-85.2,65.7]],[[-14.5,66.5],[-14.7,65.8],[-13.6,65.1],[-14.9,64.4],[-17.8,63.7],[-18.7,63.5],[-20.0,63.6],[-22.8,64.0],[-21.8,64.4],[-24.0,64.9],[-22.2,65.1],[-22.2,65.4],[-24.3,65.6],[-14.5,66.5]],[[-75.9,67.1],[-77.0,67.1],[-77.2,67.6],[-76.8,68.1],[-75.9,68.3],[-75.1,68.0],[-75.1,67.6],[-75.2,67.4],[-75.9,67.1]],[[-175.0,66.6],[-169.9,66.0],[-173.0,64.3],[-178.7,66.1],[-179.9,65.9],[-179.4,65.4],[-180,65.0],[-180,69.0],[-177.6,68.2],[-174.9,67.2],[-175.0,66.6]],[[-95.6,69.1],[-99.8,69.4],[-98.9,69.7],[-98.2,70.1],[-95.6,69.1]],[[180,70.8],[178.9,70.8],[178.7,71.1],[180,71.5],[180,70.8]],[[-178.7,70.9],[-180,70.8],[-180,71.5],[-179.9,71.6],[-179.0,71.6],[-177.6,71.3],[-177.7,71.1],[-178.7,70.9]],[[-90.5,69.5],[-87.4,67.2],[-86.3,67.9],[-85.6,68.8],[-85.5,69.9],[-84.1,69.8],[-82.6,69.7],[-81.3,67.6],[-85.8,66.6],[-93.2,62.0],[-94.2,60.9],[-94.6,60.1],[-94.7,58.9],[-93.2,58.8],[-92.8,57.8],[-92.3,57.1],[-82.3,55.1],[-79.9,51.2],[-79.1,51.5],[-78.6,52.6],[-79.1,54.1],[-79.8,54.7],[-78.2,55.1],[-77.1,55.8],[-76.5,56.5],[-76.6,57.2],[-77.3,58.1],[-78.5,58.8],[-77.3,59.9],[-77.8,60.8],[-78.1,62.3],[-73.8,62.4],[-69.6,61.1],[-69.6,60.2],[-69.3,59.0],[-68.4,58.8],[-67.6,58.2],[-66.2,58.8],[-65.2,59.9],[-64.6,60.3],[-61.8,56.3],[-57.3,54.6],[-55.7,52.1],[-60.0,50.2],[-66.4,50.2],[-71.1,46.8],[-65.1,49.2],[-64.5,46.2],[-63.2,45.7],[-61.5,45.9],[-60.5,47.0],[-60.4,46.3],[-59.8,45.9],[-65.4,43.5],[-66.1,43.6],[-66.2,44.5],[-64.4,45.3],[-66.0,45.3],[-67.1,45.1],[-70.7,43.0],[-70.0,41.6],[-75.5,39.5],[-75.9,37.2],[-76.3,39.2],[-75.7,35.6],[-81.3,31.4],[-80.4,25.2],[-84.1,30.1],[-93.8,29.7],[-94.7,29.5],[-95.6,28.7],[-96.6,28.3],[-97.9,22.4],[-96.3,19.3],[-95.9,18.8],[-94.8,18.6],[-94.4,18.1],[-93.5,18.4],[-92.8,18.5],[-92.0,18.7],[-90.3,21.0],[-87.1,21.5],[-88.9,15.9],[-83.4,15.3],[-83.8,11.1],[-81.4,8.8],[-79.6,9.6],[-76.8,8.6],[-71.8,12.4],[-71.7,9.1],[-69.9,12.2],[-68.2,10.6],[-61.9,10.7],[-62.7,10.4],[-62.4,9.9],[-57.1,6.0],[-51.3,4.2],[-50.4,-0.1],[-44.9,-1.6],[-44.4,-2.1],[-44.6,-2.7],[-43.4,-2.4],[-41.5,-2.9],[-40.0,-2.9],[-35.6,-5.1],[-35.2,-5.5],[-34.9,-6.7],[-34.7,-7.3],[-38.7,-13.1],[-40.9,-21.9],[-47.6,-24.9],[-48.9,-28.7],[-53.8,-34.4],[-58.4,-33.9],[-56.8,-36.9],[-57.7,-38.2],[-59.2,-38.7],[-61.2,-38.9],[-62.3,-38.8],[-62.7,-41.0],[-63.8,-41.2],[-64.7,-40.8],[-65.1,-41.1],[-63.5,-42.6],[-67.3,-45.6],[-66.0,-48.1],[-69.1,-50.7],[-68.8,-51.8],[-68.2,-52.3],[-71.0,-53.8],[-74.9,-52.3],[-75.6,-48.7],[-75.2,-47.7],[-74.1,-46.9],[-75.6,-46.6],[-72.7,-42.4],[-73.4,-42.1],[-73.7,-43.4],[-74.3,-43.2],[-73.6,-37.2],[-71.4,-32.4],[-70.2,-19.8],[-70.4,-18.3],[-71.4,-17.8],[-71.5,-17.4],[-73.4,-16.4],[-75.2,-15.3],[-76.0,-14.6],[-81.2,-6.1],[-79.8,-2.7],[-80.9,-1.1],[-77.1,3.8],[-78.2,8.3],[-79.6,8.9],[-80.9,7.2],[-85.7,9.9],[-87.5,13.3],[-103.5,18.3],[-103.9,18.7],[-105.0,19.3],[-105.5,19.9],[-106.0,22.8],[-114.8,31.8],[-109.4,23.2],[-112.2,24.7],[-115.1,27.7],[-114.2,28.6],[-117.3,33.0],[-120.6,34.6],[-124.4,40.3],[-124.7,48.2],[-124.6,48.4],[-123.1,48.0],[-122.6,47.1],[-122.3,47.4],[-122.5,48.2],[-122.8,49.0],[-127.4,50.8],[-134.1,58.1],[-147.1,60.9],[-151.7,59.2],[-150.6,61.3],[-158.4,56.0],[-164.8,54.4],[-157.0,58.9],[-162.0,58.7],[-166.1,61.5],[-165.7,62.1],[-164.9,62.6],[-164.6,63.1],[-160.8,63.8],[-161.0,64.2],[-161.5,64.4],[-160.8,64.8],[-168.1,65.7],[-161.7,66.1],[-166.8,68.4],[-156.6,71.4],[-136.5,68.9],[-128.1,70.5],[-108.9,67.4],[-106.2,68.8],[-101.5,67.6],[-97.7,68.6],[-96.1,68.2],[-96.1,67.3],[-95.5,68.1],[-94.7,68.1],[-94.2,69.1],[-95.3,69.7],[-96.5,70.1],[-96.4,71.2],[-95.2,71.9],[-90.5,69.5]],[[-114.2,73.1],[-109.9,73.0],[-109.0,72.6],[-108.2,71.7],[-107.7,72.1],[-108.4,73.1],[-107.5,73.2],[-106.5,73.1],[-101.1,69.6],[-113.3,68.5],[-117.3,70.0],[-112.4,70.4],[-119.4,71.6],[-114.2,73.1]],[[-104.5,73.4],[-105.4,72.8],[-106.9,73.5],[-106.6,73.6],[-105.3,73.6],[-104.5,73.4]],[[-86.6,73.2],[-85.8,72.5],[-84.9,73.3],[-82.3,73.8],[-80.6,72.7],[-80.7,72.1],[-78.8,72.4],[-77.8,72.7],[-72.2,71.6],[-67.0,69.2],[-68.8,68.7],[-61.9,66.9],[-62.2,66.2],[-63.9,65.0],[-65.1,65.4],[-66.7,66.4],[-68.0,66.3],[-64.7,63.4],[-65.0,62.7],[-66.3,62.9],[-68.8,63.7],[-67.4,62.9],[-66.3,62.3],[-66.2,61.9],[-74.8,64.7],[-74.8,64.4],[-77.7,64.2],[-78.6,64.6],[-77.9,65.3],[-76.0,65.3],[-74.0,65.5],[-72.9,67.7],[-79.0,70.2],[-89.9,71.2],[-90.2,72.2],[-89.4,73.1],[-88.4,73.5],[-85.8,73.8],[-86.6,73.2]],[[-100.4,73.8],[-99.2,73.6],[-97.4,73.8],[-97.1,73.5],[-98.1,73.0],[-96.5,72.6],[-96.7,71.7],[-102.5,72.5],[-102.5,72.8],[-100.4,72.7],[-101.5,73.4],[-100.4,73.8]],[[143.6,73.2],[142.1,73.2],[140.0,73.3],[139.9,73.4],[143.6,73.2]],[[-93.2,72.8],[-94.3,72.0],[-95.4,72.1],[-96.0,72.9],[-96.0,73.4],[-90.5,73.9],[-92.0,73.0],[-93.2,72.8]],[[-120.5,71.4],[-123.1,70.9],[-123.6,71.3],[-125.9,71.9],[-125.6,72.2],[-124.8,73.0],[-123.9,73.7],[-124.9,74.3],[-115.5,73.5],[-120.5,71.4]],[[150.7,75.1],[149.6,74.7],[148.0,74.8],[146.1,75.2],[146.4,75.5],[148.2,75.3],[150.7,75.1]],[[-93.6,75.0],[-94.2,74.6],[-95.6,74.7],[-96.8,74.9],[-93.6,75.0]],[[-98.5,76.7],[-97.7,76.3],[-97.7,75.7],[-98.2,75],[-102.5,75.6],[-98.5,76.7]],[[-108.2,76.2],[-105.7,75.5],[-106.3,75.0],[-109.7,74.8],[-112.2,74.4],[-113.7,74.4],[-113.9,74.7],[-111.8,75.2],[-116.3,75.0],[-117.7,75.2],[-116.3,76.2],[-115.4,76.5],[-108.2,76.2]],[[57.5,70.7],[51.5,72.0],[55.6,75.1],[68.9,76.5],[58.5,74.3],[57.0,73.3],[55.4,72.4],[55.6,71.5],[57.5,70.7]],[[-94.7,77.1],[-79.8,74.9],[-89.8,74.5],[-97.1,76.8],[-96.7,77.2],[-94.7,77.1]],[[-116.2,77.6],[-116.3,76.9],[-117.1,76.5],[-122.9,76.1],[-116.2,77.6]],[[107.0,77.0],[114.1,75.8],[109.4,74.2],[127.0,73.6],[131.3,70.8],[132.3,71.8],[139.9,71.5],[139.1,72.4],[140.5,72.8],[169.6,68.7],[170.8,69.0],[170.0,69.7],[170.5,70.1],[173.6,69.8],[175.7,69.9],[178.6,69.4],[180,69.0],[180,65.0],[180.0,65.0],[178.7,64.5],[177.4,64.6],[179.2,62.3],[170.3,59.9],[163.5,59.9],[163.2,59.2],[162.0,58.2],[162.1,57.8],[163.2,57.6],[162.1,54.9],[156.8,51.0],[155.9,56.8],[164.5,62.6],[163.3,62.5],[162.7,61.6],[160.1,60.5],[159.3,61.8],[156.7,61.4],[154.2,59.8],[155.0,59.1],[142.2,59.0],[139.0,57.1],[135.1,54.7],[139.9,54.2],[141.3,53.1],[141.4,52.2],[138.2,46.3],[127.5,39.8],[129.5,36.8],[129.5,35.6],[129.1,35.1],[128.2,34.9],[127.4,34.5],[126.5,34.4],[126.9,36.9],[124.7,38.1],[125.3,39.6],[121.1,38.9],[121.6,40.9],[118.0,39.2],[118.9,37.4],[122.4,37.5],[119.2,34.9],[121.9,31.7],[121.7,28.2],[115.9,22.8],[110.4,20.3],[108.5,21.7],[108.1,21.6],[106.7,20.7],[105.9,19.8],[109.3,13.4],[109.2,11.7],[105.2,8.6],[104.8,9.2],[105.1,9.9],[100.1,13.4],[99.2,9.2],[103.0,5.5],[104.2,1.3],[103.5,1.2],[102.6,2.0],[101.4,2.8],[98.3,7.8],[98.8,11.4],[97.2,16.9],[94.2,16.0],[94.5,17.3],[94.3,18.2],[91.4,22.8],[87.0,21.5],[80.3,15.9],[79.9,10.4],[77.5,8.0],[73.5,16.0],[72.6,21.4],[71.2,20.8],[70.5,20.9],[66.4,25.4],[57.4,25.7],[57.0,27.0],[56.5,27.1],[55.7,27.0],[54.7,26.5],[53.5,26.8],[52.5,27.6],[51.5,27.9],[50.9,28.8],[50.1,30.1],[48.0,30.0],[51.8,24.0],[52.6,24.2],[53.4,24.2],[54.0,24.1],[56.4,26.4],[56.8,24.2],[59.8,22.3],[55.3,17.2],[43.5,12.6],[42.6,16.8],[34.6,28.1],[34.9,29.5],[33.9,27.6],[33.6,28.0],[33.1,28.4],[32.4,29.9],[37.5,18.6],[43.3,12.4],[43.3,12.0],[42.7,11.7],[44.6,10.4],[51.1,12.0],[51.1,11.7],[51.0,11.2],[51.0,10.6],[47.7,4.2],[39.2,-4.7],[40.8,-14.7],[34.8,-19.8],[35.6,-23.7],[32.6,-25.7],[32.2,-28.8],[25.8,-33.9],[18.4,-34.1],[11.8,-18.1],[13.7,-10.7],[11.9,-5.0],[8.8,-1.1],[9.4,3.7],[8.5,4.8],[5.9,4.3],[5.4,4.9],[5.0,5.6],[4.3,6.3],[-2.0,4.7],[-9.0,4.8],[-16.6,12.2],[-17.6,14.7],[-16.1,18.1],[-17.0,21.9],[-5.9,35.8],[-2.2,35.2],[9.5,37.4],[11.1,36.9],[10.3,33.8],[19.1,30.3],[21.5,32.8],[33.8,31.0],[36.2,36.7],[27.6,36.7],[26.2,39.5],[33.5,42.0],[35.2,42.0],[36.9,41.3],[38.3,40.9],[41.7,42.0],[36.7,45.2],[39.1,47.3],[35.0,46.3],[36.3,45.1],[35.2,44.9],[33.9,44.4],[33.3,44.6],[33.5,45.0],[32.5,45.3],[32.6,45.5],[33.6,45.9],[33.3,46.1],[31.7,46.3],[31.7,46.7],[30.7,46.6],[27.7,42.6],[28.8,41.1],[22.6,40.3],[24.0,37.7],[22.5,36.4],[19.5,41.7],[13.1,45.7],[12.6,44.1],[18.5,40.2],[18.3,39.8],[17.7,40.3],[16.9,40.4],[16.1,38.0],[15.4,40.0],[8.9,44.4],[3.1,43.1],[-2.1,36.7],[-8.9,36.9],[-9.4,43.0],[-1.4,44.0],[-1.2,46.0],[-4.6,48.7],[-3.3,48.9],[-1.6,48.6],[-1.9,49.8],[8.1,53.5],[8.5,57.1],[9.4,57.2],[9.8,57.4],[10.6,57.7],[9.7,55.5],[10.9,54.0],[19.7,54.4],[19.9,54.9],[21.3,55.2],[21.1,56.0],[21.1,56.8],[21.6,57.4],[22.5,57.8],[23.3,57.0],[24.1,57.0],[23.3,59.2],[29.1,60.0],[21.3,60.7],[21.5,61.7],[21.1,62.6],[21.5,63.2],[22.4,63.8],[24.7,64.9],[25.4,65.1],[25.3,65.5],[23.9,66.0],[22.2,65.7],[17.8,62.7],[17.1,61.3],[17.8,60.6],[18.8,60.1],[15.9,56.1],[14.7,56.2],[14.1,55.4],[12.9,55.4],[10.4,59.5],[8.4,58.3],[7.0,58.1],[5.7,58.6],[5.3,59.7],[5.0,62.0],[14.8,67.8],[24.5,71.0],[26.4,71.0],[28.2,71.2],[41.1,67.5],[41.1,66.8],[40.0,66.3],[38.4,66.0],[33.9,66.8],[33.2,66.6],[37.0,63.8],[37.1,64.3],[36.5,64.8],[37.2,65.1],[39.6,64.5],[40.4,64.8],[39.8,65.5],[42.1,66.5],[43.0,66.4],[43.9,66.1],[43.5,68.6],[46.3,68.3],[46.3,66.7],[53.7,68.9],[59.9,68.3],[61.1,68.9],[60.0,69.5],[60.6,69.9],[63.5,69.5],[64.9,69.2],[68.5,68.1],[66.7,71.0],[68.5,71.9],[69.2,72.8],[69.9,73.0],[72.6,72.8],[72.8,72.2],[71.8,71.4],[73.7,68.4],[73.2,67.7],[71.3,66.3],[72.4,66.2],[75.1,67.8],[73.1,71.4],[74.9,72.1],[74.7,72.8],[76.4,71.2],[75.9,71.9],[77.6,72.3],[79.7,72.3],[81.5,71.8],[80.6,72.6],[80.5,73.6],[82.3,73.9],[84.7,73.8],[86.8,73.9],[86.0,74.5],[87.2,75.1],[104.4,77.7],[106.1,77.4],[104.7,77.1],[107.0,77.0]],[[-93.8,77.5],[-94.3,77.5],[-96.2,77.6],[-96.4,77.8],[-94.4,77.8],[-93.7,77.6],[-93.8,77.5]],[[-110.2,77.7],[-112.1,77.4],[-113.5,77.7],[-110.2,77.7]],[[24.7,77.9],[22.5,77.4],[20.7,77.7],[24.7,77.9]],[[-109.7,78.6],[-110.9,78.4],[-112.5,78.4],[-109.7,78.6]],[[-100.1,78.3],[-105.2,78.4],[-104.2,78.7],[-105.4,78.9],[-105.5,79.3],[-103.5,79.2],[-100.8,78.8],[-100.1,78.3]],[[105.1,78.3],[99.4,77.9],[101.3,79.2],[102.1,79.3],[102.8,79.3],[105.4,78.7],[105.1,78.3]],[[18.3,79.7],[21.5,79.0],[15.9,76.8],[10.4,79.7],[18.3,79.7]],[[25.4,80.4],[27.4,80.1],[17.4,80.3],[25.4,80.4]],[[99.9,78.9],[91.2,80.3],[93.8,81.0],[95.9,81.3],[97.9,80.7],[100.2,79.8],[99.9,78.9]],[[-87.0,79.7],[-85.8,79.3],[-87.2,79.0],[-89.0,78.3],[-90.8,78.2],[-96.7,80.2],[-92.4,81.3],[-87.0,79.7]],[[-68.5,83.1],[-65.8,83.0],[-63.7,82.9],[-61.9,82.6],[-76.9,79.3],[-75.5,79.2],[-76.2,79.0],[-75.4,78.5],[-80.6,76.2],[-89.5,76.5],[-89.6,77.0],[-87.8,77.2],[-88.3,77.9],[-87.7,78.0],[-85.0,77.5],[-86.3,78.2],[-88.0,78.4],[-87.2,78.8],[-85.4,79.0],[-85.1,79.3],[-86.5,79.7],[-86.9,80.3],[-84.2,80.2],[-83.4,80.1],[-81.8,80.5],[-91.6,81.9],[-68.5,83.1]],[[-27.1,83.5],[-20.8,82.7],[-22.7,82.3],[-26.5,82.3],[-31.9,82.2],[-12.2,81.3],[-16.3,80.6],[-16.9,80.3],[-20.0,80.2],[-17.7,80.1],[-18.9,79.4],[-19.7,78.8],[-19.7,77.6],[-18.5,77.0],[-20.0,76.9],[-21.7,76.6],[-19.8,76.1],[-19.6,75.2],[-20.7,75.2],[-19.4,74.3],[-23.6,73.3],[-22.3,72.6],[-22.3,72.2],[-24.3,72.6],[-24.8,72.3],[-23.4,72.1],[-22.1,71.5],[-21.8,70.7],[-23.5,70.5],[-24.3,70.9],[-25.5,71.4],[-25.2,70.8],[-26.4,70.2],[-23.7,70.2],[-22.3,70.1],[-39.8,65.5],[-42.8,62.7],[-42.4,61.9],[-42.9,61.1],[-43.4,60.1],[-44.8,60.0],[-46.3,60.9],[-48.3,60.9],[-49.2,61.4],[-49.9,62.4],[-51.6,63.6],[-54.0,67.2],[-50.9,69.9],[-54.7,69.6],[-54.8,70.3],[-54.4,70.8],[-53.4,70.8],[-51.4,70.6],[-55.8,71.7],[-54.7,72.6],[-58.6,75.5],[-68.5,76.1],[-69.7,76.4],[-71.4,77.0],[-68.8,77.3],[-66.8,77.4],[-71.0,77.6],[-73.3,78.0],[-73.2,78.4],[-69.4,78.9],[-65.7,79.4],[-65.3,79.8],[-68.0,80.1],[-62.7,81.8],[-44.5,81.7],[-46.9,82.2],[-46.8,82.6],[-27.1,83.5]]];
+
+    function initAnimusBackground() {
+      const canvas = document.getElementById("animus-bg-canvas");
+      if (!canvas) return;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return;
+
+      const pinsLayer = document.getElementById("map-pins-layer");
+      const popover = document.getElementById("landmark-popover");
+      const hudBar = document.getElementById("map-hud-bar");
+      const btnMapMode = document.getElementById("btn-map-mode");
+      const btnEagle = document.getElementById("btn-eagle-vision");
+      const btnHudEagle = document.getElementById("btn-hud-eagle");
+      const btnHudExit = document.getElementById("btn-hud-exit");
+
+      const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // 11 Real-World Historical Settings mapped 1-to-1 to the 11 mainline Games in catalog.json
+      const LANDMARKS = [
+        {
+          slug: "ac1_jerusalem",
+          game: "AC1",
+          era: "1191 CE",
+          lat: 31.78, lon: 35.23,
+          labelPos: "right",
+          cityEn: "Jerusalem", cityZh: "耶路撒冷",
+          titleEn: "Jerusalem & Dome of the Rock (1191)",
+          titleZh: "耶路撒冷与圆顶清真寺（1191）",
+          descEn: "Third Crusade Levant skyline looking from the Mount of Olives across the walled Old City and the Dome of the Rock.",
+          descZh: "从橄榄山远眺第三次十字军东征时期的耶路撒冷古城墙与圆顶清真寺群落，对应初代《刺客信条》核心历史空间。",
+          credit: "Plate: David Roberts, 1839 (Cleveland Museum of Art · Public Domain)",
+          img: "./assets/landmarks/ac1_jerusalem.jpg"
+        },
+        {
+          slug: "ezio_florence",
+          game: "Ezio Trilogy",
+          era: "1476–1511",
+          lat: 43.77, lon: 11.26,
+          labelPos: "top",
+          cityEn: "Florence", cityZh: "佛罗伦萨",
+          titleEn: "Florence & Santa Maria del Fiore (1476)",
+          titleZh: "佛罗伦萨与圣母百花大教堂（1476）",
+          descEn: "Renaissance skyline crowned by Brunelleschi's ribbed octagonal dome and Palazzo Vecchio—the heart of the Ezio Trilogy.",
+          descZh: "以布鲁内莱斯基八角穹顶与领主广场钟楼为地标的文艺复兴佛罗伦萨全景，对应《艾吉奥三部曲》经典取景地。",
+          credit: "Plate: Giuseppe Zocchi, 1750 (Copperplate Engraving · Public Domain)",
+          img: "./assets/landmarks/ezio_florence.jpg"
+        },
+        {
+          slug: "ac3_boston",
+          game: "AC3",
+          era: "1775 CE",
+          lat: 42.36, lon: -71.06,
+          labelPos: "right",
+          cityEn: "Boston", cityZh: "波士顿",
+          titleEn: "Colonial Boston Harbor & Steeples (1775)",
+          titleZh: "殖民时期波士顿港与教堂尖顶（1775）",
+          descEn: "18th-century Boston waterfront, timber wharves, church spires, and colonial shipping lanes during the American Revolution.",
+          descZh: "18 世纪独立战争前夕的波士顿海港、木质码头、教堂尖顶与北美边疆意象，对应《刺客信条 3》核心舞台。",
+          credit: "Plate: James Turner, c. 1750 (Library of Congress · Public Domain)",
+          img: "./assets/landmarks/ac3_boston.jpg"
+        },
+        {
+          slug: "blackflag_havana",
+          game: "Black Flag",
+          era: "1715 CE",
+          lat: 23.14, lon: -82.36,
+          labelPos: "bottom",
+          cityEn: "Havana", cityZh: "哈瓦那",
+          titleEn: "Castillo del Morro & Havana Bay (1715)",
+          titleZh: "哈瓦那莫罗城堡与加勒比海湾（1715）",
+          descEn: "Spanish colonial harbor fortress guarding the entrance to Havana Bay during the Golden Age of Piracy in the West Indies.",
+          descZh: "扼守哈瓦那海湾咽喉的西班牙殖民海防石堡与风帆战舰，对应《刺客信条 4：黑旗》加勒比航海世界。",
+          credit: "Plate: Álbum Pintoresco de la Isla de Cuba, 19th c. (Public Domain)",
+          img: "./assets/landmarks/blackflag_havana.jpg"
+        },
+        {
+          slug: "unity_paris",
+          game: "Unity",
+          era: "1789 CE",
+          lat: 48.85, lon: 2.35,
+          labelPos: "left",
+          cityEn: "Paris", cityZh: "巴黎",
+          titleEn: "Cathédrale Notre-Dame de Paris (1789)",
+          titleZh: "巴黎圣母院与塞纳河（1789）",
+          descEn: "Gothic flying buttresses and twin bell towers rising above the Seine—an icon of revolutionary Paris and digital heritage studies.",
+          descZh: "耸立于塞纳河畔的哥特式飞扶壁与双钟楼，法国大革命《大革命》核心地标，亦是数字遗产重建研究的焦点案例。",
+          credit: "Plate: Charles Méryon, 1854 (Etching · Public Domain)",
+          img: "./assets/landmarks/unity_paris.jpg"
+        },
+        {
+          slug: "syndicate_london",
+          game: "Syndicate",
+          era: "1868 CE",
+          lat: 51.50, lon: -0.12,
+          labelPos: "top",
+          cityEn: "London", cityZh: "伦敦",
+          titleEn: "Palace of Westminster & Thames (1868)",
+          titleZh: "维多利亚伦敦西敏宫与泰晤士河（1868）",
+          descEn: "Industrial-era River Thames framed by Westminster Bridge, Gothic Revival Houses of Parliament, and the newly built Big Ben.",
+          descZh: "工业革命巅峰期的泰晤士河蒸汽船、西敏桥与初落成的大本钟，对应《枭雄》维多利亚城市空间研究。",
+          credit: "Plate: British Museum 1880,1113.5913, 1858 (Lithograph · Public Domain)",
+          img: "./assets/landmarks/syndicate_london.jpg"
+        },
+        {
+          slug: "origins_giza",
+          game: "Origins",
+          era: "48 BCE",
+          lat: 29.98, lon: 31.13,
+          labelPos: "left",
+          cityEn: "Giza", cityZh: "吉萨",
+          titleEn: "Great Sphinx & Pyramids of Giza (48 BCE)",
+          titleZh: "吉萨狮身人面像与金字塔（公元前 48 年）",
+          descEn: "Monumental limestone tombs of the Giza plateau explored across Ptolemaic Egypt and the Discovery Tour educational curriculum.",
+          descZh: "托勒密埃及吉萨高原的狮身人面像与大金字塔，对应《起源》与发现之旅（Discovery Tour）古典考古教育研究。",
+          credit: "Plate: David Roberts & Louis Haghe, 1846 (Library of Congress · Public Domain)",
+          img: "./assets/landmarks/origins_giza.jpg"
+        },
+        {
+          slug: "odyssey_athens",
+          game: "Odyssey",
+          era: "431 BCE",
+          lat: 37.97, lon: 23.73,
+          labelPos: "bottom",
+          cityEn: "Athens", cityZh: "雅典",
+          titleEn: "The Parthenon, Acropolis of Athens (431 BCE)",
+          titleZh: "雅典卫城帕特农神庙（公元前 431 年）",
+          descEn: "Classical Doric sanctuary overlooking Attica during the Peloponnesian War—centerpiece of Greek mythology and classical reception studies.",
+          descZh: "伯罗奔尼撒战争时期矗立于阿提卡之巅的多立克神庙，对应《奥德赛》古典接受与古希腊神话研究热点。",
+          credit: "Plate: William Miller after H. W. Williams, 1829 (Steel Engraving · Public Domain)",
+          img: "./assets/landmarks/odyssey_athens.jpg"
+        },
+        {
+          slug: "valhalla_norway",
+          game: "Valhalla",
+          era: "873 CE",
+          lat: 60.47, lon: 6.75,
+          labelPos: "top",
+          cityEn: "Norway", cityZh: "挪威峡湾",
+          titleEn: "Western Norwegian Fjords (873 CE)",
+          titleZh: "挪威西部冰川峡湾与木构居所（873 年）",
+          descEn: "Glacial peaks, rushing mountain waters, and Nordic timber dwellings framing the Viking-Age departure from Norway to England.",
+          descZh: "峻峭冰川山峰、奔流峡谷与北欧木构建筑，对应《英灵殿》维京时代挪威起航与中世纪宗教文化研究。",
+          credit: "Plate: Walter Moras, 19th c. (Hardangerfjord Study · Public Domain)",
+          img: "./assets/landmarks/valhalla_norway.jpg"
+        },
+        {
+          slug: "mirage_baghdad",
+          game: "Mirage",
+          era: "861 CE",
+          lat: 33.34, lon: 44.34,
+          labelPos: "right",
+          cityEn: "Baghdad", cityZh: "巴格达",
+          titleEn: "Abbasid Baghdad on the Tigris (861 CE)",
+          titleZh: "底格里斯河畔的阿拔斯巴格达（861 年）",
+          descEn: "Domes, minarets, arched gateways, and river crossings of Islamic Golden Age Baghdad—center of science, translation, and trade.",
+          descZh: "穹顶、宣礼塔、拱门与底格里斯河浮桥构成的伊斯兰黄金时代巴格达，对应《幻景》历史城市与阿拉伯文化研究。",
+          credit: "Plate: 19th-Century Engraving of Baghdad on the Tigris (Public Domain)",
+          img: "./assets/landmarks/mirage_baghdad.jpg"
+        },
+        {
+          slug: "shadows_kyoto",
+          game: "Shadows",
+          era: "1579 CE",
+          lat: 35.00, lon: 135.78,
+          labelPos: "left",
+          cityEn: "Kyoto", cityZh: "京都",
+          titleEn: "Kyoto Bridge & Pagoda Skyline (1579)",
+          titleZh: "战国京都三条桥与五重塔远景（1579）",
+          descEn: "Traditional Japanese woodblock cityscape across the Kamo River toward Kyoto's pagodas and temple roofs of the Azuchi-Momoyama era.",
+          descZh: "横跨鸭川远眺京都五重塔与寺院飞檐的传统墨线版画，对应《影》安土桃山时代日本历史与跨文化接受研究。",
+          credit: "Plate: Tōkaidō meisho zue, Akisato Ritō & Kitao Masayoshi, 1797 (Public Domain)",
+          img: "./assets/landmarks/shadows_kyoto.jpg"
+        }
+      ];
+
+      let w = 0;
+      let h = 0;
+      let dpr = 1;
+      let mapNodes = [];      // Diamond lattice dots strictly inside real continents
+      let oceanTicks = [];    // Subtle sparse ocean coordinate ticks
+      let screenPolys = [];   // Projected continent coastlines for crisp 0.6px hairline contour
+      let waves = [];         // Diamond-metric Eagle Vision waves propagating through the map lattice
+      let motes = [];
+      let rafId = 0;
+      let prevTs = 0;
+      let mapExplore = false;
+      let activeLandmarkIdx = -1;
+      let imgToneMode = "sketch"; // "sketch" | "blueprint" | "original"
+      let pinButtons = [];
+      const pointer = { x: -9999, y: -9999, active: false };
+
+      // Viewport projection bounds tailored to cover all 11 AC historical sites cleanly
+      const LON_MIN = -112;
+      const LON_MAX = 156;
+      const LAT_MIN = -44;
+      const LAT_MAX = 72;
+
+      function easeOutCubic(t) { return 1 - Math.pow(1 - t, 3); }
+      function easeInOutSine(t) { return -(Math.cos(Math.PI * t) - 1) * 0.5; }
+      function diamondDist(dx, dy) { return Math.abs(dx) + Math.abs(dy) * 1.15; }
+
+      function getMapBox() {
+        const padX = Math.max(24, w * 0.03);
+        const padTop = 58;
+        const padBottom = 38;
+        const availW = Math.max(320, w - padX * 2);
+        const availH = Math.max(240, h - padTop - padBottom);
+        const geoAspect = (LON_MAX - LON_MIN) / ((LAT_MAX - LAT_MIN) * 1.18);
+        let mw = availW;
+        let mh = mw / geoAspect;
+        if (mh > availH) {
+          mh = availH;
+          mw = mh * geoAspect;
+        }
+        return {
+          x: (w - mw) * 0.5,
+          y: padTop + (availH - mh) * 0.48,
+          w: mw,
+          h: mh
+        };
+      }
+
+      function projectLonLat(lon, lat, box) {
+        const b = box || getMapBox();
+        const nx = (lon - LON_MIN) / (LON_MAX - LON_MIN);
+        const ny = (LAT_MAX - lat) / (LAT_MAX - LAT_MIN);
+        return {
+          x: b.x + nx * b.w,
+          y: b.y + ny * b.h
+        };
+      }
+
+      function pointInRing(px, py, ring) {
+        let inside = false;
+        for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+          const xi = ring[i][0], yi = ring[i][1];
+          const xj = ring[j][0], yj = ring[j][1];
+          const intersect = ((yi > py) !== (yj > py)) && (px < ((xj - xi) * (py - yi)) / (yj - yi + 1e-9) + xi);
+          if (intersect) inside = !inside;
+        }
+        return inside;
+      }
+
+      function buildWorldField() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.floor(w * dpr);
+        canvas.height = Math.floor(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+        const box = getMapBox();
+
+        // Pre-project Natural Earth continent polygons with bounding boxes for fast rasterization
+        screenPolys = [];
+        for (let i = 0; i < WORLD_LAND_POLYGONS.length; i++) {
+          const poly = WORLD_LAND_POLYGONS[i];
+          const pts = [];
+          let minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+          for (let j = 0; j < poly.length; j++) {
+            const p = projectLonLat(poly[j][0], poly[j][1], box);
+            pts.push([p.x, p.y]);
+            if (p.x < minX) minX = p.x;
+            if (p.x > maxX) maxX = p.x;
+            if (p.y < minY) minY = p.y;
+            if (p.y > maxY) maxY = p.y;
+          }
+          if (maxX < -40 || minX > w + 40 || maxY < -40 || minY > h + 40) continue;
+          screenPolys.push({ pts, minX, maxX, minY, maxY });
+        }
+
+        // Rasterize continents into crisp Animus isometric diamond dot-matrix
+        const stepX = w < 900 ? 18 : 15;
+        const stepY = Math.round(stepX * 0.866);
+        mapNodes = [];
+        oceanTicks = [];
+
+        const cols = Math.ceil(w / stepX) + 2;
+        const rows = Math.ceil(h / stepY) + 2;
+
+        for (let r = 0; r < rows; r++) {
+          const offsetX = (r % 2) * (stepX * 0.5);
+          for (let c = 0; c < cols; c++) {
+            const x = c * stepX + offsetX;
+            const y = r * stepY;
+            let onLand = false;
+            for (let p = 0; p < screenPolys.length; p++) {
+              const sp = screenPolys[p];
+              if (x < sp.minX || x > sp.maxX || y < sp.minY || y > sp.maxY) continue;
+              if (pointInRing(x, y, sp.pts)) { onLand = true; break; }
+            }
+            if (onLand) {
+              const roll = Math.random();
+              if (roll < 0.08) continue; // Subtle Animus stochastic micro-gaps on continents
+              mapNodes.push({
+                x, y,
+                kind: roll > 0.94 ? "accent" : (roll > 0.72 ? "pulse" : "land"),
+                size: roll > 0.94 ? 2.1 : (1.35 + Math.random() * 0.65),
+                baseAlpha: 0.24 + Math.random() * 0.24,
+                phase: Math.random() * Math.PI * 2,
+                speed: 0.0005 + Math.random() * 0.0012,
+                eagleGlow: 0,
+                cyanGlow: 0
+              });
+            } else if ((r % 3 === 0) && (c % 3 === 0) && Math.random() < 0.45) {
+              oceanTicks.push({
+                x, y,
+                phase: Math.random() * Math.PI * 2,
+                eagleGlow: 0
+              });
+            }
+          }
+        }
+
+        // Subtle upward drifting corridor dust motes
+        motes = [];
+        const moteCount = Math.min(20, Math.max(8, Math.floor(w / 75)));
+        for (let i = 0; i < moteCount; i++) {
+          motes.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            vy: -(0.09 + Math.random() * 0.18),
+            vx: (Math.random() - 0.5) * 0.1,
+            r: 1.1 + Math.random() * 1.1,
+            phase: Math.random() * Math.PI * 2
+          });
+        }
+
+        positionPins(box);
+      }
+
+      function buildPinElements() {
+        if (!pinsLayer) return;
+        pinsLayer.innerHTML = LANDMARKS.map((lm, idx) => `
+          <button type="button" class="map-pin" data-lm-idx="${idx}" data-label-pos="${lm.labelPos}" aria-label="${escapeHtml(lm.cityEn)} — ${escapeHtml(lm.game)}">
+            <span class="map-pin-diamond" aria-hidden="true"></span>
+            <span class="map-pin-label" id="pin-lbl-${idx}">${escapeHtml(lm.cityEn)} · ${escapeHtml(lm.game)}</span>
+          </button>
+        `).join("");
+        pinButtons = Array.from(pinsLayer.querySelectorAll(".map-pin"));
+        updatePinLabels();
+      }
+
+      function updatePinLabels() {
+        const isZh = state.lang === "zh";
+        LANDMARKS.forEach((lm, idx) => {
+          const el = document.getElementById(`pin-lbl-${idx}`);
+          if (el) el.textContent = isZh ? `${lm.cityZh} · ${lm.game}` : `${lm.cityEn} · ${lm.game}`;
+        });
+        if (btnEagle) btnEagle.textContent = isZh ? "[E] 鹰眼视觉" : "[E] Eagle Vision";
+        if (btnHudEagle) btnHudEagle.textContent = isZh ? "[E] 鹰眼视觉" : "[E] Eagle Vision";
+        if (btnMapMode) {
+          btnMapMode.textContent = mapExplore
+            ? (isZh ? "[M] 返回文献库" : "[M] Back to Catalog")
+            : (isZh ? "[M] 地图全景" : "[M] World Map");
+          btnMapMode.classList.toggle("is-active", mapExplore);
+        }
+        const hudTxt = document.getElementById("ui-map-hud-text");
+        if (hudTxt) {
+          hudTxt.textContent = isZh
+            ? "ANIMUS 世界地图 // 点击任意历史取景地坐标查看写实素描"
+            : "ANIMUS WORLD MAP // Click any historical pin for realistic archival sketch";
+        }
+        if (btnHudExit) btnHudExit.textContent = isZh ? "← 返回文献库" : "← Back to Catalog";
+        if (activeLandmarkIdx >= 0 && !popover.hidden) {
+          renderLandmarkPopover(activeLandmarkIdx);
+        }
+      }
+
+      function positionPins(box) {
+        const b = box || getMapBox();
+        LANDMARKS.forEach((lm, idx) => {
+          const btn = pinButtons[idx];
+          if (!btn) return;
+          const pt = projectLonLat(lm.lon, lm.lat, b);
+          lm._sx = pt.x;
+          lm._sy = pt.y;
+          btn.style.left = `${pt.x.toFixed(1)}px`;
+          btn.style.top = `${pt.y.toFixed(1)}px`;
+        });
+      }
+
+      function formatGps(lat, lon) {
+        const ns = lat >= 0 ? "N" : "S";
+        const ew = lon >= 0 ? "E" : "W";
+        return `${Math.abs(lat).toFixed(2)}°${ns} · ${Math.abs(lon).toFixed(2)}°${ew}`;
+      }
+
+      function applyToneClass() {
+        const img = document.getElementById("lm-img");
+        const badge = document.getElementById("lm-tone-toggle");
+        if (!img || !badge) return;
+        img.classList.remove("is-blueprint", "is-original");
+        const isZh = state.lang === "zh";
+        if (imgToneMode === "blueprint") {
+          img.classList.add("is-blueprint");
+          badge.textContent = isZh ? "素描反色蓝图 ↻" : "BLUEPRINT ↻";
+        } else if (imgToneMode === "original") {
+          img.classList.add("is-original");
+          badge.textContent = isZh ? "原版古版画 ↻" : "ORIGINAL PLATE ↻";
+        } else {
+          badge.textContent = isZh ? "炭笔写实素描 ↻" : "GRAPHITE SKETCH ↻";
+        }
+      }
+
+      function renderLandmarkPopover(idx) {
+        const lm = LANDMARKS[idx];
+        if (!lm || !popover) return;
+        const isZh = state.lang === "zh";
+        document.getElementById("lm-game").textContent = lm.game;
+        document.getElementById("lm-coords").textContent = `${formatGps(lm.lat, lm.lon)} · ${lm.era}`;
+        const img = document.getElementById("lm-img");
+        img.src = lm.img;
+        img.alt = isZh ? lm.titleZh : lm.titleEn;
+        applyToneClass();
+        document.getElementById("lm-title").textContent = isZh ? lm.titleZh : lm.titleEn;
+        document.getElementById("lm-desc").textContent = isZh ? lm.descZh : lm.descEn;
+        document.getElementById("lm-credit").textContent = lm.credit;
+
+        const gameCount = (state.catalog && state.catalog.stats && state.catalog.stats.dimensions && state.catalog.stats.dimensions.Games && state.catalog.stats.dimensions.Games[lm.game]) || 0;
+        const filterBtn = document.getElementById("lm-filter-btn");
+        filterBtn.textContent = isZh
+          ? `筛选《${lm.game}》文献 (${gameCount} 篇) →`
+          : `Filter ${lm.game} Works (${gameCount}) →`;
+        filterBtn.dataset.game = lm.game;
+
+        pinButtons.forEach((b, i) => b.classList.toggle("is-selected", i === idx));
+        popover.hidden = false;
+      }
+
+      function openLandmark(idx) {
+        activeLandmarkIdx = (idx + LANDMARKS.length) % LANDMARKS.length;
+        const lm = LANDMARKS[activeLandmarkIdx];
+        renderLandmarkPopover(activeLandmarkIdx);
+        if (lm._sx !== undefined) {
+          spawnEagleWave(lm._sx, lm._sy, 320, 1750, false);
+        }
+      }
+
+      function closeLandmark() {
+        if (popover) popover.hidden = true;
+        activeLandmarkIdx = -1;
+        pinButtons.forEach((b) => b.classList.remove("is-selected"));
+      }
+
+      function setMapExploreMode(enable) {
+        mapExplore = !!enable;
+        document.body.classList.toggle("map-explore-mode", mapExplore);
+        if (hudBar) hudBar.hidden = !mapExplore;
+        updatePinLabels();
+        if (mapExplore) {
+          spawnEagleWave(w * 0.5, h * 0.45, Math.max(w, h) * 1.1, 2100, true);
+        } else {
+          closeLandmark();
+        }
+      }
+
+      function spawnEagleWave(x, y, maxR, duration, isFullScan) {
+        waves.push({
+          x,
+          y,
+          maxR: maxR || 300,
+          start: performance.now(),
+          duration: duration || 1800,
+          isFullScan: !!isFullScan
+        });
+        if (waves.length > 5) waves.shift();
+      }
+
+      function drawDiamond(x, y, r) {
+        ctx.beginPath();
+        ctx.moveTo(x, y - r);
+        ctx.lineTo(x + r, y);
+        ctx.lineTo(x, y + r);
+        ctx.lineTo(x - r, y);
+        ctx.closePath();
+      }
+
+      window.__triggerAnimusEagleScan = function () {
+        const ox = pointer.active ? pointer.x : w * 0.5;
+        const oy = pointer.active ? pointer.y : h * 0.45;
+        const maxD = Math.max(ox, w - ox) + Math.max(oy, h - oy) * 1.15 + 140;
+        spawnEagleWave(ox, oy, maxD, 2500, true);
+        showToast(state.lang === "zh"
+          ? "鹰眼视觉 // 正在以菱形晶格波扫描全球取景坐标..."
+          : "EAGLE VISION // Sweeping global Animus diamond lattice...");
+        if (reducedMotion) render(performance.now());
+      };
+
+      window.__toggleMapExplore = function () {
+        setMapExploreMode(!mapExplore);
+      };
+
+      window.__syncAnimusUiLang = function () {
+        updatePinLabels();
+      };
+
+      function render(ts) {
+        const dt = prevTs ? Math.min(48, Math.max(4, ts - prevTs)) : 16;
+        prevTs = ts;
+        const eagleDecay = Math.exp(-dt / 600);
+        const cyanDecay = Math.exp(-dt / 280);
+
+        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+        const landRgb = isDark ? "168, 192, 216" : "36, 58, 84";
+        const oceanRgb = isDark ? "110, 132, 156" : "92, 114, 138";
+        const cyanRgb = isDark ? "56, 189, 248" : "14, 116, 144";
+        const goldRgb = isDark ? "245, 198, 86" : "184, 126, 16";
+
+        ctx.clearRect(0, 0, w, h);
+        waves = waves.filter((wv) => (ts - wv.start) < wv.duration);
+
+        // 1. Subtle 30-degree cartographic graticule hairlines
+        const box = getMapBox();
+        ctx.save();
+        ctx.strokeStyle = `rgba(${oceanRgb}, ${isDark ? 0.08 : 0.09})`;
+        ctx.lineWidth = 0.6;
+        ctx.setLineDash([2, 6]);
+        for (let lon = -90; lon <= 150; lon += 30) {
+          const pTop = projectLonLat(lon, LAT_MAX, box);
+          ctx.beginPath();
+          ctx.moveTo(pTop.x, box.y);
+          ctx.lineTo(pTop.x, box.y + box.h);
+          ctx.stroke();
+        }
+        for (let lat = -30; lat <= 60; lat += 30) {
+          const pLeft = projectLonLat(LON_MIN, lat, box);
+          ctx.beginPath();
+          ctx.moveTo(box.x, pLeft.y);
+          ctx.lineTo(box.x + box.w, pLeft.y);
+          ctx.stroke();
+        }
+        ctx.restore();
+
+        // 2. Whisper-thin Natural Earth coastline contours
+        ctx.lineWidth = 0.65;
+        ctx.strokeStyle = `rgba(${cyanRgb}, ${mapExplore ? (isDark ? 0.24 : 0.28) : (isDark ? 0.13 : 0.16)})`;
+        for (let i = 0; i < screenPolys.length; i++) {
+          const pts = screenPolys[i].pts;
+          if (pts.length < 3) continue;
+          ctx.beginPath();
+          ctx.moveTo(pts[0][0], pts[0][1]);
+          for (let j = 1; j < pts.length; j++) ctx.lineTo(pts[j][0], pts[j][1]);
+          ctx.closePath();
+          ctx.stroke();
+        }
+
+        // 3. Sparse ocean micro-ticks
+        for (let i = 0; i < oceanTicks.length; i++) {
+          const ot = oceanTicks[i];
+          ot.eagleGlow *= eagleDecay;
+          for (let wIdx = 0; wIdx < waves.length; wIdx++) {
+            const wv = waves[wIdx];
+            const rawP = (ts - wv.start) / wv.duration;
+            const front = easeOutCubic(rawP) * wv.maxR;
+            const band = Math.abs(diamondDist(ot.x - wv.x, ot.y - wv.y) - front);
+            if (band < 78) {
+              const ex = easeInOutSine(1 - band / 78) * Math.sin(rawP * Math.PI);
+              if (ex > ot.eagleGlow) ot.eagleGlow = ex;
+            }
+          }
+          const rgb = ot.eagleGlow > 0.08 ? goldRgb : oceanRgb;
+          const a = (isDark ? 0.11 : 0.13) + ot.eagleGlow * 0.35;
+          ctx.fillStyle = `rgba(${rgb}, ${a.toFixed(3)})`;
+          ctx.fillRect(ot.x - 0.6, ot.y - 0.6, 1.2, 1.2);
+        }
+
+        // 4. Animus Isometric Diamond Dot-Matrix Continents (Eagle Vision wave lives purely inside the diamond lattice!)
+        const nearNodes = [];
+        const eagleFrontNodes = [];
+        const mapBoost = mapExplore ? 1.32 : 1.0;
+
+        for (let i = 0; i < mapNodes.length; i++) {
+          const n = mapNodes[i];
+          const osc = 0.5 + 0.5 * Math.sin(ts * n.speed + n.phase);
+
+          n.eagleGlow *= eagleDecay;
+          n.cyanGlow *= cyanDecay;
+          if (n.eagleGlow < 0.004) n.eagleGlow = 0;
+          if (n.cyanGlow < 0.004) n.cyanGlow = 0;
+
+          if (pointer.active) {
+            const dx = n.x - pointer.x;
+            const dy = n.y - pointer.y;
+            const d2 = dx * dx + dy * dy;
+            if (d2 < 16900) { // 130px cursor resonance
+              const p = easeInOutSine(1 - Math.sqrt(d2) / 130);
+              if (p > n.cyanGlow) n.cyanGlow = p;
+              if (p > 0.32 && nearNodes.length < 30) nearNodes.push({ x: n.x, y: n.y, p });
+            }
+          }
+
+          // Eagle Vision diamond-metric (L1) propagation — ZERO radial halo blobs!
+          for (let wIdx = 0; wIdx < waves.length; wIdx++) {
+            const wv = waves[wIdx];
+            const rawP = (ts - wv.start) / wv.duration;
+            const front = easeOutCubic(rawP) * wv.maxR;
+            const bw = wv.isFullScan ? 105 : 68;
+            const band = Math.abs(diamondDist(n.x - wv.x, n.y - wv.y) - front);
+            if (band < bw) {
+              const ex = easeInOutSine(1 - band / bw) * Math.sin(rawP * Math.PI);
+              if (ex > n.eagleGlow) n.eagleGlow = ex;
+              if (ex > 0.45 && eagleFrontNodes.length < 44) {
+                eagleFrontNodes.push({ x: n.x, y: n.y, p: ex });
+              }
+            }
+          }
+
+          let rgb = landRgb;
+          let alpha = n.baseAlpha * mapBoost * (isDark ? 0.65 : 0.72);
+          if (n.kind === "pulse") {
+            const b = Math.pow(osc, 2);
+            alpha = (0.14 + b * 0.34) * mapBoost;
+            if (b > 0.7) rgb = cyanRgb;
+          } else if (n.kind === "accent") {
+            rgb = cyanRgb;
+            alpha = (0.24 + osc * 0.36) * mapBoost;
+          }
+
+          if (n.cyanGlow > 0.03) {
+            rgb = cyanRgb;
+            alpha = Math.min(0.92, alpha + n.cyanGlow * 0.5);
+          }
+          if (n.eagleGlow > 0.04) {
+            rgb = goldRgb;
+            alpha = Math.min(0.95, alpha + n.eagleGlow * 0.72);
+          }
+
+          const r = n.size + n.cyanGlow * 1.1 + n.eagleGlow * 1.5;
+          drawDiamond(n.x, n.y, r);
+          ctx.fillStyle = `rgba(${rgb}, ${Math.min(0.95, alpha).toFixed(3)})`;
+          ctx.fill();
+        }
+
+        // 5. Crisp lattice vector hairlines inside cursor radius & Eagle Vision diamond wave front
+        function drawLinks(list, rgb, maxD, alphaMul) {
+          if (list.length < 2) return;
+          ctx.lineWidth = 0.6;
+          for (let i = 0; i < list.length; i++) {
+            for (let j = i + 1; j < list.length; j++) {
+              const dist = Math.hypot(list[i].x - list[j].x, list[i].y - list[j].y);
+              if (dist < maxD) {
+                const la = (1 - dist / maxD) * Math.min(list[i].p, list[j].p) * alphaMul;
+                ctx.beginPath();
+                ctx.moveTo(list[i].x, list[i].y);
+                ctx.lineTo(list[j].x, list[j].y);
+                ctx.strokeStyle = `rgba(${rgb}, ${la.toFixed(3)})`;
+                ctx.stroke();
+              }
+            }
+          }
+        }
+        drawLinks(nearNodes, cyanRgb, 36, isDark ? 0.36 : 0.32);
+        drawLinks(eagleFrontNodes, goldRgb, 38, isDark ? 0.42 : 0.38);
+
+        // 6. Synchronize landmark pin Eagle Vision highlight smoothly with passing diamond wave
+        for (let i = 0; i < LANDMARKS.length; i++) {
+          const lm = LANDMARKS[i];
+          const btn = pinButtons[i];
+          if (!btn || lm._sx === undefined) continue;
+          let hit = false;
+          for (let wIdx = 0; wIdx < waves.length; wIdx++) {
+            const wv = waves[wIdx];
+            const rawP = (ts - wv.start) / wv.duration;
+            const front = easeOutCubic(rawP) * wv.maxR;
+            if (Math.abs(diamondDist(lm._sx - wv.x, lm._sy - wv.y) - front) < 110) {
+              hit = true;
+              break;
+            }
+          }
+          btn.classList.toggle("is-eagle", hit);
+        }
+
+        // 7. Quiet floating Animus corridor motes
+        for (let i = 0; i < motes.length; i++) {
+          const m = motes[i];
+          if (!reducedMotion) {
+            m.x += m.vx;
+            m.y += m.vy;
+            if (m.y < -12) { m.y = h + 12; m.x = Math.random() * w; }
+            if (m.x < -12) m.x = w + 12;
+            if (m.x > w + 12) m.x = -12;
+          }
+          const tw = 0.55 + 0.45 * Math.sin(ts * 0.0018 + m.phase);
+          drawDiamond(m.x, m.y, m.r);
+          ctx.fillStyle = `rgba(${cyanRgb}, ${(0.22 * tw).toFixed(3)})`;
+          ctx.fill();
+        }
+      }
+
+      function loop(ts) {
+        if (!document.hidden) render(ts || 0);
+        rafId = window.requestAnimationFrame(loop);
+      }
+
+      buildPinElements();
+      buildWorldField();
+      if (reducedMotion) render(1200);
+      else rafId = window.requestAnimationFrame(loop);
+
+      // Wire interactive World Map controls
+      if (pinsLayer) {
+        pinsLayer.addEventListener("click", (e) => {
+          const btn = e.target.closest(".map-pin");
+          if (!btn) return;
+          e.stopPropagation();
+          openLandmark(Number(btn.dataset.lmIdx));
+        });
+      }
+      if (btnEagle) btnEagle.addEventListener("click", () => window.__triggerAnimusEagleScan());
+      if (btnHudEagle) btnHudEagle.addEventListener("click", () => window.__triggerAnimusEagleScan());
+      if (btnMapMode) btnMapMode.addEventListener("click", () => setMapExploreMode(!mapExplore));
+      if (btnHudExit) btnHudExit.addEventListener("click", () => setMapExploreMode(false));
+
+      const closeBtn = document.getElementById("lm-close");
+      if (closeBtn) closeBtn.addEventListener("click", closeLandmark);
+      const prevBtn = document.getElementById("lm-prev");
+      if (prevBtn) prevBtn.addEventListener("click", () => openLandmark(activeLandmarkIdx - 1));
+      const nextBtn = document.getElementById("lm-next");
+      if (nextBtn) nextBtn.addEventListener("click", () => openLandmark(activeLandmarkIdx + 1));
+      const toneBtn = document.getElementById("lm-tone-toggle");
+      if (toneBtn) {
+        toneBtn.addEventListener("click", () => {
+          imgToneMode = imgToneMode === "sketch" ? "blueprint" : (imgToneMode === "blueprint" ? "original" : "sketch");
+          applyToneClass();
+        });
+      }
+      const filterBtn = document.getElementById("lm-filter-btn");
+      if (filterBtn) {
+        filterBtn.addEventListener("click", () => {
+          const game = filterBtn.dataset.game;
+          if (!game) return;
+          state.dims.Games = new Set([game]);
+          state.page = 1;
+          setMapExploreMode(false);
+          applyFiltersAndSort();
+          showToast(state.lang === "zh" ? `已筛选《${game}》相关文献` : `Filtered to ${game} works`);
+        });
+      }
+
+      let resizeTimer = null;
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          buildWorldField();
+          if (reducedMotion) render(1200);
+        }, 160);
+      });
+      window.addEventListener("mousemove", (e) => {
+        pointer.x = e.clientX;
+        pointer.y = e.clientY;
+        pointer.active = true;
+      }, { passive: true });
+      window.addEventListener("mouseleave", () => {
+        pointer.active = false;
+      });
+      document.addEventListener("click", (e) => {
+        if (e.target.closest("a, button, input, select, label, summary, .card, .sidebar, .modal-dialog, .stats-grid, .toolbar, .landmark-popover, .map-hud-bar, .animus-ribbon")) {
+          return;
+        }
+        spawnEagleWave(e.clientX, e.clientY, 260, 1550, false);
+        if (reducedMotion) render(performance.now());
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") {
+          if (popover && !popover.hidden) { closeLandmark(); return; }
+          if (mapExplore) { setMapExploreMode(false); return; }
+        }
+        if (
+          (e.key === "m" || e.key === "M") &&
+          !e.ctrlKey && !e.metaKey && !e.altKey &&
+          document.getElementById("feedback-modal").hidden &&
+          !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement || {}).tagName || "")
+        ) {
+          setMapExploreMode(!mapExplore);
+        }
+      });
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && !reducedMotion && !rafId) {
+          rafId = window.requestAnimationFrame(loop);
+        }
+      });
+    }
+
     async function init() {
+      initAnimusBackground();
       initAnalytics();
       renderStaticText();
       wireEvents();
