@@ -1288,14 +1288,16 @@
       filter: grayscale(100%) contrast(1.1) brightness(1.02);
       transition: filter 0.25s ease;
     }
-    html[data-theme="dark"] .landmark-img {
+    html[data-theme="dark"] .landmark-img:not(.is-blueprint):not(.is-original) {
       filter: grayscale(100%) contrast(1.14) brightness(0.92);
     }
-    .landmark-img.is-blueprint {
+    html .landmark-img.is-blueprint,
+    html[data-theme="dark"] .landmark-img.is-blueprint {
       filter: grayscale(100%) invert(0.9) contrast(1.15) brightness(0.96);
     }
-    .landmark-img.is-original {
-      filter: sepia(12%) contrast(1.04);
+    html .landmark-img.is-original,
+    html[data-theme="dark"] .landmark-img.is-original {
+      filter: sepia(10%) contrast(1.04);
     }
     .landmark-img-badge {
       position: absolute;
@@ -3148,7 +3150,8 @@
       if (nextBtn) nextBtn.addEventListener("click", () => openLandmark(activeLandmarkIdx + 1));
       const toneBtn = document.getElementById("lm-tone-toggle");
       if (toneBtn) {
-        toneBtn.addEventListener("click", () => {
+        toneBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
           imgToneMode = imgToneMode === "sketch" ? "blueprint" : (imgToneMode === "blueprint" ? "original" : "sketch");
           applyToneClass();
         });
