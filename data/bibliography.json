@@ -1,14 +1,14 @@
 {
   "meta": {
-    "generated_at": "2026-12-02T10:40:48Z",
+    "generated_at": "2026-12-10T11:36:00Z",
     "zotero_group_id": "6777746",
     "zotero_group_url": "https://www.zotero.org/groups/6777746/assassins_creed_research/library",
-    "zotero_library_version": 768,
-    "total_works": 702,
+    "zotero_library_version": 772,
+    "total_works": 703,
     "total_collections": 60,
     "leaf_collections": 55,
-    "total_tags": 41,
-    "content_sha256": "6e6ab51cfd5c0458678a5f05bdf33bc77115cc8836cb167d60fb91875b4c2946",
+    "total_tags": 42,
+    "content_sha256": "17c57f2f942191e09e08a6e02e28bacb2c07f0b6c627e810f59c1984716ebf20",
     "license_note": "Bibliographic metadata is shared under CC0 1.0; curated 4D taxonomy labels and original English AI triage summaries are shared under CC BY 4.0. Publisher abstracts and full-text PDFs are excluded."
   },
   "taxonomy_tree": {
@@ -79,18 +79,18 @@
   "stats": {
     "by_item_type": {
       "journalArticle": 334,
-      "thesis": 147,
+      "thesis": 148,
       "bookSection": 140,
       "conferencePaper": 53,
       "book": 28
     },
     "by_relevance": {
-      "core": 401,
+      "core": 402,
       "case_study": 301
     },
     "by_doc_type": {
       "research-article": 318,
-      "thesis": 147,
+      "thesis": 148,
       "book-chapter": 137,
       "conference-paper": 53,
       "book": 28,
@@ -99,7 +99,7 @@
     },
     "by_year_bucket": {
       "2024-2026": 227,
-      "2020-2023": 245,
+      "2020-2023": 246,
       "<=2019": 230
     },
     "recent_2024_plus": 227,
@@ -110,9 +110,9 @@
         "Black Flag": 79,
         "Ezio Trilogy": 121,
         "Mirage": 12,
-        "Odyssey": 136,
-        "Origins": 100,
-        "Other games": 308,
+        "Odyssey": 137,
+        "Origins": 101,
+        "Other games": 309,
         "Shadows": 14,
         "Syndicate": 63,
         "Unity": 90,
@@ -120,11 +120,11 @@
       },
       "Subjects": {
         "Architecture": 52,
-        "Culture": 52,
+        "Culture": 53,
         "Education": 155,
         "Games studies": 137,
         "Heritage": 50,
-        "History": 258,
+        "History": 259,
         "Identity": 68,
         "Linguistics&Localization": 17,
         "Media&Adaptation Studies": 74,
@@ -136,14 +136,14 @@
       "Topics": {
         "Archaeogaming": 26,
         "Audio&Music": 26,
-        "Authenticity": 117,
+        "Authenticity": 118,
         "Game AI, Rendering & Computational Methods": 10,
         "Game mechanism": 65,
         "Game-Based Learning & Pedagogy": 134,
-        "Games Industry": 32,
+        "Games Industry": 33,
         "Gender&Race": 81,
         "History Memory": 151,
-        "Mythology & Classical Reception": 46,
+        "Mythology & Classical Reception": 47,
         "Other topics": 11,
         "Philosophy & Ontology of Game Worlds": 36,
         "Player Experience & Affect": 48,
@@ -156,7 +156,7 @@
       },
       "Languages": {
         "Chinese": 6,
-        "English": 401,
+        "English": 402,
         "French": 62,
         "German": 25,
         "Indonesian": 14,
@@ -3375,7 +3375,7 @@
     {
       "key": "RLV97JFQ",
       "item_type": "bookSection",
-      "title": "‘Interact with History Like Never Before’",
+      "title": "‘Interact with History Like Never Before’: Modding the Past in Historical Video Games",
       "authors": [
         {
           "first": "Richard",
@@ -7841,13 +7841,13 @@
       "editor_display": "",
       "year": 2024,
       "date": "2024",
-      "venue": "Tampere University Institutional Repository (Tampere University)",
+      "venue": "Proceedings of the 8th International GamiFIN Conference (GamiFIN 2024), CEUR Workshop Proceedings, Vol. 3669",
       "publisher": "Tampere University",
       "volume": "",
       "issue": "",
-      "pages": "",
+      "pages": "68-78",
       "doi": "",
-      "url": "https://openalex.org/W7132983504",
+      "url": "https://ceur-ws.org/Vol-3669/paper7.pdf",
       "relevance": "core",
       "doc_type": "conference-paper",
       "citations": 2,
@@ -12514,6 +12514,61 @@
       "ai_summary": "The article examines Assassin's Creed: Origins through race and identity theory (drawing on Stuart Hall, Africanist, and Classicist perspectives) to analyze how the game's virtual Black protagonist, Bayek, shapes player identity, and it critiques the franchise's claims to historical accuracy by identifying persistent flaws and tropes in its depiction of Egypt."
     },
     {
+      "key": "SC4C87Q7",
+      "item_type": "thesis",
+      "title": "Blockbuster Resonance in Games: How Assassin's Creed and Magic: The Gathering Simulate Classical Antiquity",
+      "authors": [
+        {
+          "first": "Andrei",
+          "last": "Zanescu"
+        }
+      ],
+      "author_display": "Zanescu, Andrei",
+      "editors": [],
+      "editor_display": "",
+      "year": 2023,
+      "date": "2023",
+      "venue": "Concordia University",
+      "publisher": "",
+      "volume": "",
+      "issue": "",
+      "pages": "",
+      "doi": "",
+      "url": "https://spectrum.library.concordia.ca/id/eprint/992024/",
+      "relevance": "core",
+      "doc_type": "thesis",
+      "citations": null,
+      "dimensions": {
+        "Games": [
+          "Odyssey",
+          "Origins",
+          "Other games"
+        ],
+        "Subjects": [
+          "Culture",
+          "History"
+        ],
+        "Topics": [
+          "Authenticity",
+          "Games Industry",
+          "Mythology & Classical Reception"
+        ],
+        "Languages": [
+          "English"
+        ]
+      },
+      "tags": [
+        "#source/manual-curated",
+        "game:odyssey",
+        "game:origins",
+        "game:other-games",
+        "lang:en",
+        "rel:core",
+        "type:thesis"
+      ],
+      "ai_summary": ""
+    },
+    {
       "key": "ZLWUTNNN",
       "item_type": "bookSection",
       "title": "Chapter 1 Historical Video Games and Teaching Practices",
@@ -15600,7 +15655,7 @@
     {
       "key": "ZG2LMZCZ",
       "item_type": "journalArticle",
-      "title": "‘Named After the Great Odysseus’:",
+      "title": "‘Named After the Great Odysseus’: Putting the Odyssey in Assassin’s Creed Odyssey",
       "authors": [
         {
           "first": "Alexander",
