@@ -1,14 +1,14 @@
 {
   "meta": {
-    "generated_at": "2026-12-10T11:36:00Z",
+    "generated_at": "2026-12-12T07:14:41Z",
     "zotero_group_id": "6777746",
     "zotero_group_url": "https://www.zotero.org/groups/6777746/assassins_creed_research/library",
-    "zotero_library_version": 772,
-    "total_works": 703,
+    "zotero_library_version": 849,
+    "total_works": 704,
     "total_collections": 60,
     "leaf_collections": 55,
-    "total_tags": 42,
-    "content_sha256": "17c57f2f942191e09e08a6e02e28bacb2c07f0b6c627e810f59c1984716ebf20",
+    "total_tags": 43,
+    "content_sha256": "2fb8eb759877fc53fb4636fa2cefe3bccb6c77b04f8a956e12a4625ebed32fc5",
     "license_note": "Bibliographic metadata is shared under CC0 1.0; curated 4D taxonomy labels and original English AI triage summaries are shared under CC BY 4.0. Publisher abstracts and full-text PDFs are excluded."
   },
   "taxonomy_tree": {
@@ -80,29 +80,29 @@
     "by_item_type": {
       "journalArticle": 334,
       "thesis": 148,
-      "bookSection": 140,
+      "bookSection": 141,
       "conferencePaper": 53,
       "book": 28
     },
     "by_relevance": {
       "core": 402,
-      "case_study": 301
+      "case_study": 302
     },
     "by_doc_type": {
       "research-article": 318,
       "thesis": 148,
-      "book-chapter": 137,
+      "book-chapter": 138,
       "conference-paper": 53,
       "book": 28,
       "book-review": 17,
       "other": 2
     },
     "by_year_bucket": {
-      "2024-2026": 227,
+      "2024-2026": 228,
       "2020-2023": 246,
       "<=2019": 230
     },
-    "recent_2024_plus": 227,
+    "recent_2024_plus": 228,
     "dimensions": {
       "Games": {
         "AC1": 84,
@@ -110,9 +110,9 @@
         "Black Flag": 79,
         "Ezio Trilogy": 121,
         "Mirage": 12,
-        "Odyssey": 137,
+        "Odyssey": 138,
         "Origins": 101,
-        "Other games": 309,
+        "Other games": 310,
         "Shadows": 14,
         "Syndicate": 63,
         "Unity": 90,
@@ -122,9 +122,9 @@
         "Architecture": 52,
         "Culture": 53,
         "Education": 155,
-        "Games studies": 137,
+        "Games studies": 138,
         "Heritage": 50,
-        "History": 259,
+        "History": 260,
         "Identity": 68,
         "Linguistics&Localization": 17,
         "Media&Adaptation Studies": 74,
@@ -142,11 +142,11 @@
         "Game-Based Learning & Pedagogy": 134,
         "Games Industry": 33,
         "Gender&Race": 81,
-        "History Memory": 151,
-        "Mythology & Classical Reception": 47,
+        "History Memory": 152,
+        "Mythology & Classical Reception": 48,
         "Other topics": 11,
         "Philosophy & Ontology of Game Worlds": 36,
-        "Player Experience & Affect": 48,
+        "Player Experience & Affect": 49,
         "Postcolonialism": 30,
         "Power&Ideology": 58,
         "Semiotics & Character Analysis": 38,
@@ -156,7 +156,7 @@
       },
       "Languages": {
         "Chinese": 6,
-        "English": 402,
+        "English": 403,
         "French": 62,
         "German": 25,
         "Indonesian": 14,
@@ -523,11 +523,11 @@
       "title": "Architecture as an Object of Artistic Interpretation in Game Design",
       "authors": [
         {
-          "first": "V.",
+          "first": "Vasilii Andreevich",
           "last": "Matvienko"
         }
       ],
-      "author_display": "Matvienko, V.",
+      "author_display": "Matvienko, Vasilii Andreevich",
       "editors": [],
       "editor_display": "",
       "year": 2026,
@@ -1228,11 +1228,11 @@
           "last": "Johanson"
         },
         {
-          "first": "L.",
+          "first": "Lisbeth Bergum",
           "last": "Johanson"
         }
       ],
-      "author_display": "Johanson, Mathias Bergum; Johanson, L.",
+      "author_display": "Johanson, Mathias Bergum; Johanson, Lisbeth Bergum",
       "editors": [],
       "editor_display": "",
       "year": 2026,
@@ -1938,11 +1938,11 @@
       "title": "Localising Combat Ethics in Arabic: Narrative Framing, Martial Register, and Cultural Resonance in Assassin’s Creed Mirage",
       "authors": [
         {
-          "first": "N.",
+          "first": "Noureldin",
           "last": "Abdelaal"
         }
       ],
-      "author_display": "Abdelaal, N.",
+      "author_display": "Abdelaal, Noureldin",
       "editors": [],
       "editor_display": "",
       "year": 2026,
@@ -2039,11 +2039,11 @@
       "title": "Los videojuegos como caballo de Troya en la enseñanza de historia",
       "authors": [
         {
-          "first": "M.",
+          "first": "Manuel",
           "last": "Almazán"
         }
       ],
-      "author_display": "Almazán, M.",
+      "author_display": "Almazán, Manuel",
       "editors": [],
       "editor_display": "",
       "year": 2026,
@@ -3073,11 +3073,11 @@
           "last": "Abidin"
         },
         {
-          "first": "M.",
+          "first": "Mário Passos",
           "last": "Ascenção"
         }
       ],
-      "author_display": "Tuomi, Aarni; Abidin, Husna Zainal; Ascenção, M.",
+      "author_display": "Tuomi, Aarni; Abidin, Husna Zainal; Ascenção, Mário Passos",
       "editors": [],
       "editor_display": "",
       "year": 2026,
@@ -3895,11 +3895,11 @@
       "title": "Assassin's Creed - Nottingham",
       "authors": [
         {
-          "first": "K.",
+          "first": "Kersti",
           "last": "Francis"
         }
       ],
-      "author_display": "Francis, K.",
+      "author_display": "Francis, Kersti",
       "editors": [],
       "editor_display": "",
       "year": 2025,
@@ -5224,11 +5224,11 @@
           "last": "Rusady"
         },
         {
-          "first": "M.",
+          "first": "Muhammad Fadli",
           "last": "Ramadhan"
         }
       ],
-      "author_display": "Rusady, Muhammad Bilal; Ramadhan, M.",
+      "author_display": "Rusady, Muhammad Bilal; Ramadhan, Muhammad Fadli",
       "editors": [],
       "editor_display": "",
       "year": 2025,
@@ -5579,6 +5579,64 @@
       "ai_summary": "The article argues that video game architecture produces a hybrid spatial memory, layering real and virtual experiences, and uses the Notre-Dame reconstruction in Assassin's Creed: Unity to show how deliberate anachronisms can make a virtual cathedral feel as 'authentic' and real to players that it entered collective memory after the 2019 fire."
     },
     {
+      "key": "73KQUXAK",
+      "item_type": "bookSection",
+      "title": "Immersivity in ‘Virtual Antiquity’",
+      "authors": [
+        {
+          "first": "Richard",
+          "last": "Cole"
+        }
+      ],
+      "author_display": "Cole, Richard",
+      "editors": [
+        {
+          "first": "Emma",
+          "last": "Cole"
+        }
+      ],
+      "editor_display": "Cole, Emma",
+      "year": 2025,
+      "date": "2025",
+      "venue": "Experiencing Immersion in Antiquity and Modernity: From Narrative to Virtual Reality",
+      "publisher": "Bloomsbury Academic",
+      "volume": "",
+      "issue": "",
+      "pages": "145-158",
+      "doi": "",
+      "url": "https://doi.org/10.5040/9781350419124.ch-010",
+      "relevance": "case_study",
+      "doc_type": "book-chapter",
+      "citations": null,
+      "dimensions": {
+        "Games": [
+          "Odyssey",
+          "Other games"
+        ],
+        "Subjects": [
+          "Games studies",
+          "History"
+        ],
+        "Topics": [
+          "History Memory",
+          "Mythology & Classical Reception",
+          "Player Experience & Affect"
+        ],
+        "Languages": [
+          "English"
+        ]
+      },
+      "tags": [
+        "#source/author-suggested",
+        "game:odyssey",
+        "game:other-games",
+        "lang:en",
+        "rel:case-study",
+        "type:book-chapter"
+      ],
+      "ai_summary": ""
+    },
+    {
       "key": "VPPMNZG3",
       "item_type": "book",
       "title": "Indigenomicon: American Indians, Video Games, and the Structures of Dispossession",
@@ -5751,7 +5809,7 @@
           "last": "Andaló"
         },
         {
-          "first": "N. C.",
+          "first": "Nicolas Canale",
           "last": "Romeiro"
         },
         {
@@ -5759,7 +5817,7 @@
           "last": "Leal"
         },
         {
-          "first": "L.",
+          "first": "Letícia Maria Fraporti",
           "last": "Zanini"
         },
         {
@@ -5771,7 +5829,7 @@
           "last": "Vieira"
         }
       ],
-      "author_display": "Rocha, Renan Colzani Da; Araujo, Alexia Silva da Silveira; Andaló, Flávio; Romeiro, N. C.; Leal, Gabriela Zanella; Zanini, L.; Vidal, Vinícius Gil; Vieira, Milton Luiz Horn",
+      "author_display": "Rocha, Renan Colzani Da; Araujo, Alexia Silva da Silveira; Andaló, Flávio; Romeiro, Nicolas Canale; Leal, Gabriela Zanella; Zanini, Letícia Maria Fraporti; Vidal, Vinícius Gil; Vieira, Milton Luiz Horn",
       "editors": [],
       "editor_display": "",
       "year": 2025,
@@ -5863,11 +5921,11 @@
       "title": "L’héritage de Praxilla et la philosophie de l’Assassin. Enjeux pédagogiques, militants, ludiques et littéraires de l’extension d’Assassin’s Creed Odyssey",
       "authors": [
         {
-          "first": "A.",
+          "first": "Anne",
           "last": "Debrosse"
         }
       ],
-      "author_display": "Debrosse, A.",
+      "author_display": "Debrosse, Anne",
       "editors": [],
       "editor_display": "",
       "year": 2025,
@@ -6068,11 +6126,11 @@
       "title": "Playing the White Knight: Constructing Masculinity through Violence in Assassin’s Creed II",
       "authors": [
         {
-          "first": "A.",
+          "first": "Ash",
           "last": "Rezvani"
         }
       ],
-      "author_display": "Rezvani, A.",
+      "author_display": "Rezvani, Ash",
       "editors": [],
       "editor_display": "",
       "year": 2025,
@@ -6539,11 +6597,11 @@
           "last": "Ramadhani"
         },
         {
-          "first": "M.",
+          "first": "Mia Rahmawati",
           "last": "Yuwita"
         }
       ],
-      "author_display": "Ramadhani, Revanska Ihza; Yuwita, M.",
+      "author_display": "Ramadhani, Revanska Ihza; Yuwita, Mia Rahmawati",
       "editors": [],
       "editor_display": "",
       "year": 2025,
@@ -6643,11 +6701,11 @@
           "last": "Stanik"
         },
         {
-          "first": "M.",
+          "first": "Marek",
           "last": "Miłosz"
         }
       ],
-      "author_display": "Stanik, Łukasz; Miłosz, M.",
+      "author_display": "Stanik, Łukasz; Miłosz, Marek",
       "editors": [],
       "editor_display": "",
       "year": 2025,
@@ -7776,7 +7834,7 @@
           "last": "Ferreira"
         },
         {
-          "first": "F. S.",
+          "first": "Fernando Salgado",
           "last": "Bernardino"
         },
         {
@@ -7784,7 +7842,7 @@
           "last": "Borges"
         }
       ],
-      "author_display": "Ferreira, Emilly Dias Campos; Bernardino, F. S.; Borges, Lígia Cardoso",
+      "author_display": "Ferreira, Emilly Dias Campos; Bernardino, Fernando Salgado; Borges, Lígia Cardoso",
       "editors": [],
       "editor_display": "",
       "year": 2024,
@@ -7938,11 +7996,11 @@
           "last": "Nabais"
         },
         {
-          "first": "S.",
+          "first": "Sara Marisa da Graça Dias do Carmo",
           "last": "Trindade"
         }
       ],
-      "author_display": "Nabais, Francisco Manuel Dias; Trindade, S.",
+      "author_display": "Nabais, Francisco Manuel Dias; Trindade, Sara Marisa da Graça Dias do Carmo",
       "editors": [],
       "editor_display": "",
       "year": 2024,
@@ -8312,7 +8370,7 @@
       "title": "Configuração de tempo e espaço: passado, presente e futuro em jogos eletrônicos",
       "authors": [
         {
-          "first": "E. L.",
+          "first": "Eduardo Lorini",
           "last": "Carneiro"
         },
         {
@@ -8324,7 +8382,7 @@
           "last": "Campos"
         }
       ],
-      "author_display": "Carneiro, E. L.; Backes, Luciana; Campos, Douglas Fonseca",
+      "author_display": "Carneiro, Eduardo Lorini; Backes, Luciana; Campos, Douglas Fonseca",
       "editors": [],
       "editor_display": "",
       "year": 2024,
@@ -8372,7 +8430,7 @@
       "title": "Connor Kenway’s Search for Freedom as An American Indian in the Video Game Assassin’s Creed III",
       "authors": [
         {
-          "first": "A.",
+          "first": "Adelbertus",
           "last": "Hugo"
         },
         {
@@ -8380,7 +8438,7 @@
           "last": "Wijanarka"
         }
       ],
-      "author_display": "Hugo, A.; Wijanarka, Hirmawan",
+      "author_display": "Hugo, Adelbertus; Wijanarka, Hirmawan",
       "editors": [],
       "editor_display": "",
       "year": 2024,
@@ -9142,7 +9200,7 @@
           "last": "Camuñas-García"
         },
         {
-          "first": "M.",
+          "first": "María Pilar",
           "last": "Cáceres-Reche"
         },
         {
@@ -9150,11 +9208,11 @@
           "last": "Cambil-Hernández"
         },
         {
-          "first": "B.",
+          "first": "Begoña",
           "last": "Serrano-Arnáez"
         }
       ],
-      "author_display": "Camuñas-García, Daniel; Cáceres-Reche, M.; Cambil-Hernández, María de la Encarnación; Serrano-Arnáez, B.",
+      "author_display": "Camuñas-García, Daniel; Cáceres-Reche, María Pilar; Cambil-Hernández, María de la Encarnación; Serrano-Arnáez, Begoña",
       "editors": [],
       "editor_display": "",
       "year": 2024,
@@ -10114,7 +10172,7 @@
           "last": "Root-Williams"
         },
         {
-          "first": "T.",
+          "first": "Taylor M.",
           "last": "Kessner"
         },
         {
@@ -10122,7 +10180,7 @@
           "last": "Bernier"
         }
       ],
-      "author_display": "Root-Williams, Jess; Kessner, T.; Bernier, Jeremy",
+      "author_display": "Root-Williams, Jess; Kessner, Taylor M.; Bernier, Jeremy",
       "editors": [],
       "editor_display": "",
       "year": 2024,
@@ -10650,11 +10708,11 @@
       "title": "Sufferer Odysseus in Video Games of the 21st century",
       "authors": [
         {
-          "first": "E.",
+          "first": "Elena",
           "last": "Kornilova"
         }
       ],
-      "author_display": "Kornilova, E.",
+      "author_display": "Kornilova, Elena",
       "editors": [],
       "editor_display": "",
       "year": 2024,
@@ -11250,7 +11308,7 @@
       "title": "Toward Realism: An Analysis of Coastal Environments in Open-World Video Games",
       "authors": [
         {
-          "first": "P.",
+          "first": "Pablo",
           "last": "Fraile-Jurado"
         },
         {
@@ -11258,11 +11316,11 @@
           "last": "Llovet-Ferrer"
         },
         {
-          "first": "F.",
+          "first": "Francesc Xavier",
           "last": "Roig-Munar"
         }
       ],
-      "author_display": "Fraile-Jurado, P.; Llovet-Ferrer, Marc; Roig-Munar, F.",
+      "author_display": "Fraile-Jurado, Pablo; Llovet-Ferrer, Marc; Roig-Munar, Francesc Xavier",
       "editors": [],
       "editor_display": "",
       "year": 2024,
@@ -11466,7 +11524,7 @@
           "last": "Carvalho"
         },
         {
-          "first": "L.",
+          "first": "Laryssa",
           "last": "Waltter"
         },
         {
@@ -11474,7 +11532,7 @@
           "last": "Boldt"
         }
       ],
-      "author_display": "Costa, Éverton Garcia da; Carvalho, Daiane; Waltter, L.; Boldt, Nicolas",
+      "author_display": "Costa, Éverton Garcia da; Carvalho, Daiane; Waltter, Laryssa; Boldt, Nicolas",
       "editors": [],
       "editor_display": "",
       "year": 2024,
@@ -11939,11 +11997,11 @@
       "title": "‘How liberating it is to leave the past behind’: Perceiving authenticity in the vocal performances of Assassin’s Creed: Origins",
       "authors": [
         {
-          "first": "J.",
+          "first": "Janine Anne",
           "last": "Bower"
         }
       ],
-      "author_display": "Bower, J.",
+      "author_display": "Bower, Janine Anne",
       "editors": [],
       "editor_display": "",
       "year": 2024,
@@ -12198,11 +12256,11 @@
           "last": "Alves"
         },
         {
-          "first": "J.",
+          "first": "José",
           "last": "Loures"
         }
       ],
-      "author_display": "Costa, Caio Túlio Olímpio Pereira da; Alves, Sávyo Enrico Rodrigues; Loures, J.",
+      "author_display": "Costa, Caio Túlio Olímpio Pereira da; Alves, Sávyo Enrico Rodrigues; Loures, José",
       "editors": [],
       "editor_display": "",
       "year": 2023,
@@ -12294,7 +12352,7 @@
       "title": "Animating a Plausible Past: Perceived Realism and Sense of Place Influence Entertainment of and Tourism Intentions From Historical Video Games",
       "authors": [
         {
-          "first": "N.",
+          "first": "Nicholas David",
           "last": "Bowman"
         },
         {
@@ -12302,11 +12360,11 @@
           "last": "Vandewalle"
         },
         {
-          "first": "R.",
+          "first": "Rowan",
           "last": "Daneels"
         },
         {
-          "first": "Y.",
+          "first": "Yoon",
           "last": "Lee"
         },
         {
@@ -12314,7 +12372,7 @@
           "last": "Chen"
         }
       ],
-      "author_display": "Bowman, N.; Vandewalle, Alexander; Daneels, R.; Lee, Y.; Chen, Siyang",
+      "author_display": "Bowman, Nicholas David; Vandewalle, Alexander; Daneels, Rowan; Lee, Yoon; Chen, Siyang",
       "editors": [],
       "editor_display": "",
       "year": 2023,
@@ -14919,11 +14977,11 @@
       "title": "The Archive and Video Games",
       "authors": [
         {
-          "first": "V.",
+          "first": "Viktoriia",
           "last": "Rybina"
         }
       ],
-      "author_display": "Rybina, V.",
+      "author_display": "Rybina, Viktoriia",
       "editors": [],
       "editor_display": "",
       "year": 2023,
@@ -15352,11 +15410,11 @@
       "title": "Virtuelle Wirklichkeiten",
       "authors": [
         {
-          "first": "F.",
+          "first": "Felix",
           "last": "Zimmermann"
         }
       ],
-      "author_display": "Zimmermann, F.",
+      "author_display": "Zimmermann, Felix",
       "editors": [],
       "editor_display": "",
       "year": 2023,
@@ -15706,11 +15764,11 @@
       "title": "“Constellations” of Vocal Expression: A Time Traveler’s Examination of Vocal Performance in Assassin’s Creed: Origins",
       "authors": [
         {
-          "first": "J.",
+          "first": "Janine",
           "last": "Bower"
         }
       ],
-      "author_display": "Bower, J.",
+      "author_display": "Bower, Janine",
       "editors": [],
       "editor_display": "",
       "year": 2023,
@@ -15975,7 +16033,7 @@
       "title": "Affect and the Analysis of Transmedial Characters",
       "authors": [
         {
-          "first": "N.",
+          "first": "Nicolle",
           "last": "Lamerichs"
         },
         {
@@ -15983,7 +16041,7 @@
           "last": "Rosendo"
         }
       ],
-      "author_display": "Lamerichs, N.; Rosendo, Nieves",
+      "author_display": "Lamerichs, Nicolle; Rosendo, Nieves",
       "editors": [],
       "editor_display": "",
       "year": 2022,
@@ -16375,11 +16433,11 @@
       "title": "Authentic-Deconstructionist Games and Tragic Historiography in Assassin’s Creed III",
       "authors": [
         {
-          "first": "S.",
+          "first": "Stephen",
           "last": "Joyce"
         }
       ],
-      "author_display": "Joyce, S.",
+      "author_display": "Joyce, Stephen",
       "editors": [],
       "editor_display": "",
       "year": 2022,
@@ -16538,7 +16596,7 @@
           "last": "Vandewalle"
         },
         {
-          "first": "R.",
+          "first": "Rowan",
           "last": "Daneels"
         },
         {
@@ -16546,11 +16604,11 @@
           "last": "Simons"
         },
         {
-          "first": "S.",
+          "first": "Steven",
           "last": "Malliet"
         }
       ],
-      "author_display": "Vandewalle, Alexander; Daneels, R.; Simons, Emma-Jane; Malliet, S.",
+      "author_display": "Vandewalle, Alexander; Daneels, Rowan; Simons, Emma-Jane; Malliet, Steven",
       "editors": [],
       "editor_display": "",
       "year": 2022,
@@ -17489,11 +17547,11 @@
       "title": "Mashing Up History and Heritage in Assassin’s Creed Odyssey",
       "authors": [
         {
-          "first": "R.",
+          "first": "Richard",
           "last": "Cole"
         }
       ],
-      "author_display": "Cole, R.",
+      "author_display": "Cole, Richard",
       "editors": [],
       "editor_display": "",
       "year": 2022,
@@ -18137,11 +18195,11 @@
       "title": "SCHLIEMANN'S TROY EXHIBITED",
       "authors": [
         {
-          "first": "A.",
+          "first": "Abbey L.R.",
           "last": "Ellis"
         }
       ],
-      "author_display": "Ellis, A.",
+      "author_display": "Ellis, Abbey L.R.",
       "editors": [],
       "editor_display": "",
       "year": 2022,
@@ -18436,11 +18494,11 @@
       "title": "The The Social Action of Edward Kenway in Oliver Bowden's Assassin's Creed Black Flag",
       "authors": [
         {
-          "first": "M.",
+          "first": "Muhammad Alvin",
           "last": "Firmansyah"
         }
       ],
-      "author_display": "Firmansyah, M.",
+      "author_display": "Firmansyah, Muhammad Alvin",
       "editors": [],
       "editor_display": "",
       "year": 2022,
@@ -18488,19 +18546,19 @@
           "last": "Arbain"
         },
         {
-          "first": "M.",
+          "first": "Mangatur Rudolf",
           "last": "Nababan"
         },
         {
-          "first": "R.",
+          "first": "Riyadi",
           "last": "Santosa"
         },
         {
-          "first": "T.",
+          "first": "Tri",
           "last": "Wiratno"
         }
       ],
-      "author_display": "Arbain; Nababan, M.; Santosa, R.; Wiratno, T.",
+      "author_display": "Arbain; Nababan, Mangatur Rudolf; Santosa, Riyadi; Wiratno, Tri",
       "editors": [],
       "editor_display": "",
       "year": 2022,
@@ -18601,11 +18659,11 @@
           "last": "González-Lara"
         },
         {
-          "first": "E.",
+          "first": "Emilio J.",
           "last": "Delgado-Algarra"
         }
       ],
-      "author_display": "González-Lara, Abraham; Delgado-Algarra, E.",
+      "author_display": "González-Lara, Abraham; Delgado-Algarra, Emilio J.",
       "editors": [],
       "editor_display": "",
       "year": 2022,
@@ -18657,7 +18715,7 @@
       "title": "Video Game Experiential Marketing in Tourism: Designing for Experiences",
       "authors": [
         {
-          "first": "M.",
+          "first": "Mattia",
           "last": "Rainoldi"
         },
         {
@@ -18673,7 +18731,7 @@
           "last": "Neuhofer"
         }
       ],
-      "author_display": "Rainoldi, M.; Winckel, Arne Van den; Yu, Joanne; Neuhofer, Barbara",
+      "author_display": "Rainoldi, Mattia; Winckel, Arne Van den; Yu, Joanne; Neuhofer, Barbara",
       "editors": [],
       "editor_display": "",
       "year": 2022,
@@ -19030,11 +19088,11 @@
       "title": "A Broken Mirror Held to History’s Face On the Narrative Use of Computer Screens, Multi Screen Experiences, and a Transmedia Theoretical Console in the Popular Assassin’s Creed Series",
       "authors": [
         {
-          "first": "M.",
+          "first": "Michel",
           "last": "Ottens"
         }
       ],
-      "author_display": "Ottens, M.",
+      "author_display": "Ottens, Michel",
       "editors": [],
       "editor_display": "",
       "year": 2021,
@@ -19234,11 +19292,11 @@
           "last": "Manurung"
         },
         {
-          "first": "M.",
+          "first": "Moses Glorino Rumambo",
           "last": "Pandin"
         }
       ],
-      "author_display": "Manurung, Jonathan; Pandin, M.",
+      "author_display": "Manurung, Jonathan; Pandin, Moses Glorino Rumambo",
       "editors": [],
       "editor_display": "",
       "year": 2021,
@@ -19387,11 +19445,11 @@
       "title": "Assassins, Gods, and Androids: How Narratives and Game Mechanics Shape Eudaimonic Game Experiences",
       "authors": [
         {
-          "first": "R.",
+          "first": "Rowan",
           "last": "Daneels"
         },
         {
-          "first": "S.",
+          "first": "Steven",
           "last": "Malliet"
         },
         {
@@ -19403,15 +19461,15 @@
           "last": "Denayer"
         },
         {
-          "first": "M.",
+          "first": "Michel",
           "last": "Walrave"
         },
         {
-          "first": "H.",
+          "first": "Heidi",
           "last": "Vandebosch"
         }
       ],
-      "author_display": "Daneels, R.; Malliet, S.; Geerts, Lieven; Denayer, Natalie; Walrave, M.; Vandebosch, H.",
+      "author_display": "Daneels, Rowan; Malliet, Steven; Geerts, Lieven; Denayer, Natalie; Walrave, Michel; Vandebosch, Heidi",
       "editors": [],
       "editor_display": "",
       "year": 2021,
@@ -19554,11 +19612,11 @@
       "title": "Assassin’s Creed Origins",
       "authors": [
         {
-          "first": "C.",
+          "first": "Christian",
           "last": "Casey"
         }
       ],
-      "author_display": "Casey, C.",
+      "author_display": "Casey, Christian",
       "editors": [],
       "editor_display": "",
       "year": 2021,
@@ -19604,11 +19662,11 @@
       "title": "Assassin’s Creed Origins Discovery Tour",
       "authors": [
         {
-          "first": "P.",
+          "first": "Perrine",
           "last": "Poiron"
         }
       ],
-      "author_display": "Poiron, P.",
+      "author_display": "Poiron, Perrine",
       "editors": [],
       "editor_display": "",
       "year": 2021,
@@ -19913,11 +19971,11 @@
           "last": "Sharma"
         },
         {
-          "first": "A.",
+          "first": "Adam K.",
           "last": "Dubé"
         }
       ],
-      "author_display": "Xu, Chu; Sharma, Robin; Dubé, A.",
+      "author_display": "Xu, Chu; Sharma, Robin; Dubé, Adam K.",
       "editors": [],
       "editor_display": "",
       "year": 2021,
@@ -20079,15 +20137,15 @@
       "title": "Exploring Player Understandings of Historical Accuracy and Historical Authenticity in Video Games",
       "authors": [
         {
-          "first": "J.",
+          "first": "Jacqueline",
           "last": "Burgess"
         },
         {
-          "first": "C.",
+          "first": "Christian",
           "last": "Jones"
         }
       ],
-      "author_display": "Burgess, J.; Jones, C.",
+      "author_display": "Burgess, Jacqueline; Jones, Christian",
       "editors": [],
       "editor_display": "",
       "year": 2021,
@@ -20179,11 +20237,11 @@
       "title": "Game Studies. Methodological Approaches from the History of Medieval Art: (English version)",
       "authors": [
         {
-          "first": "J.",
+          "first": "Javier",
           "last": "López"
         }
       ],
-      "author_display": "López, J.",
+      "author_display": "López, Javier",
       "editors": [],
       "editor_display": "",
       "year": 2021,
@@ -20227,11 +20285,11 @@
       "title": "Girls and Assassin’s Creed",
       "authors": [
         {
-          "first": "V.",
+          "first": "Veronique",
           "last": "Bailey"
         }
       ],
-      "author_display": "Bailey, V.",
+      "author_display": "Bailey, Veronique",
       "editors": [],
       "editor_display": "",
       "year": 2021,
@@ -20275,11 +20333,11 @@
       "title": "Heritage Sites and Video Games: Questions of Authenticity and Immersion",
       "authors": [
         {
-          "first": "M.",
+          "first": "Michał",
           "last": "Mochocki"
         }
       ],
-      "author_display": "Mochocki, M.",
+      "author_display": "Mochocki, Michał",
       "editors": [],
       "editor_display": "",
       "year": 2021,
@@ -20323,15 +20381,15 @@
       "title": "HISTORICIDADE INTERSEMIÓTICA – ANALISANDO AS TRADUÇÕES LITERÁRIAS DE ASSASSIN’S CREED SOB A ÓTICA DOS POLISSISTEMAS",
       "authors": [
         {
-          "first": "C.",
+          "first": "Carolina Alves",
           "last": "Magaldi"
         },
         {
-          "first": "L.",
+          "first": "Lucas Alves",
           "last": "Mendes"
         }
       ],
-      "author_display": "Magaldi, C.; Mendes, L.",
+      "author_display": "Magaldi, Carolina Alves; Mendes, Lucas Alves",
       "editors": [],
       "editor_display": "",
       "year": 2021,
@@ -20537,11 +20595,11 @@
       "title": "Is There a Digital World?",
       "authors": [
         {
-          "first": "L.",
+          "first": "Luca M.",
           "last": "Possati"
         }
       ],
-      "author_display": "Possati, L.",
+      "author_display": "Possati, Luca M.",
       "editors": [],
       "editor_display": "",
       "year": 2021,
@@ -20741,11 +20799,11 @@
           "last": "Wildt"
         },
         {
-          "first": "S.",
+          "first": "Stef",
           "last": "Aupers"
         }
       ],
-      "author_display": "Wildt, L. de; Aupers, S.",
+      "author_display": "Wildt, L. de; Aupers, Stef",
       "editors": [],
       "editor_display": "",
       "year": 2021,
@@ -20956,7 +21014,7 @@
       "title": "Múmias digitais: práticas funerárias em Assassin's Creed Origins",
       "authors": [
         {
-          "first": "J.",
+          "first": "Jessica Silva",
           "last": "Mendes"
         },
         {
@@ -20964,7 +21022,7 @@
           "last": "Cruz"
         }
       ],
-      "author_display": "Mendes, J.; Cruz, Matheus Morais",
+      "author_display": "Mendes, Jessica Silva; Cruz, Matheus Morais",
       "editors": [],
       "editor_display": "",
       "year": 2021,
@@ -21062,11 +21120,11 @@
       "title": "North American and European Games",
       "authors": [
         {
-          "first": "A. G.",
+          "first": "Alyssa Goldstein",
           "last": "Sepinwall"
         }
       ],
-      "author_display": "Sepinwall, A. G.",
+      "author_display": "Sepinwall, Alyssa Goldstein",
       "editors": [],
       "editor_display": "",
       "year": 2021,
@@ -21119,7 +21177,7 @@
           "last": "Oliveira"
         },
         {
-          "first": "V.",
+          "first": "Vinícius Gurski",
           "last": "Ferraz"
         },
         {
@@ -21131,7 +21189,7 @@
           "last": "Melo"
         }
       ],
-      "author_display": "Oliveira, R. D. de; Ferraz, V.; Silva, J. R. R. Tenório da; Melo, Mayara Soares de",
+      "author_display": "Oliveira, R. D. de; Ferraz, Vinícius Gurski; Silva, J. R. R. Tenório da; Melo, Mayara Soares de",
       "editors": [],
       "editor_display": "",
       "year": 2021,
@@ -21393,11 +21451,11 @@
       "title": "Re-Calibrating Steampunk London: Heterotopia and Spatial Imaginaries in Assassins Creed: Syndicate and The Order 1886",
       "authors": [
         {
-          "first": "H.",
+          "first": "Helena",
           "last": "Esser"
         }
       ],
-      "author_display": "Esser, H.",
+      "author_display": "Esser, Helena",
       "editors": [],
       "editor_display": "",
       "year": 2021,
@@ -22058,11 +22116,11 @@
       "title": "Waltzing on Rooftops and Cobblestones",
       "authors": [
         {
-          "first": "A.",
+          "first": "Ailbhe",
           "last": "Warde-Brown"
         }
       ],
-      "author_display": "Warde-Brown, A.",
+      "author_display": "Warde-Brown, Ailbhe",
       "editors": [],
       "editor_display": "",
       "year": 2021,
@@ -22950,11 +23008,11 @@
       "title": "Dickens's Afterlife: Character and Cultural Memory",
       "authors": [
         {
-          "first": "M.",
+          "first": "Maureen",
           "last": "England"
         }
       ],
-      "author_display": "England, M.",
+      "author_display": "England, Maureen",
       "editors": [],
       "editor_display": "",
       "year": 2020,
@@ -25116,7 +25174,7 @@
       "title": "“There’s always an option” : Collaborative Writing of Multilingual Interactive Fanfiction in a Foreign Language Class",
       "authors": [
         {
-          "first": "F.",
+          "first": "Frederik",
           "last": "Cornillie"
         },
         {
@@ -25124,7 +25182,7 @@
           "last": "Bündgens-Kosten"
         },
         {
-          "first": "S.",
+          "first": "Shannon",
           "last": "Sauro"
         },
         {
@@ -25132,7 +25190,7 @@
           "last": "Veken"
         }
       ],
-      "author_display": "Cornillie, F.; Bündgens-Kosten, Judith; Sauro, S.; Veken, J. Van der",
+      "author_display": "Cornillie, Frederik; Bündgens-Kosten, Judith; Sauro, Shannon; Veken, J. Van der",
       "editors": [],
       "editor_display": "",
       "year": 2020,
@@ -25712,11 +25770,11 @@
       "title": "Dickens as Icon and Antonomasia in Assassin's Creed : Syndicate",
       "authors": [
         {
-          "first": "F.",
+          "first": "Francesca",
           "last": "Orestano"
         }
       ],
-      "author_display": "Orestano, F.",
+      "author_display": "Orestano, Francesca",
       "editors": [],
       "editor_display": "",
       "year": 2019,
@@ -25957,11 +26015,11 @@
       "title": "From Paine to PlayStation",
       "authors": [
         {
-          "first": "A.",
+          "first": "Andrey",
           "last": "Mintchev"
         }
       ],
-      "author_display": "Mintchev, A.",
+      "author_display": "Mintchev, Andrey",
       "editors": [],
       "editor_display": "",
       "year": 2019,
@@ -26058,7 +26116,7 @@
       "title": "History, design and archaeology: The reception of Julius Caesar and the representation of gender and agency in Assassin’s Creed Origins",
       "authors": [
         {
-          "first": "N.",
+          "first": "Nelson",
           "last": "Bondioli"
         },
         {
@@ -26070,7 +26128,7 @@
           "last": "Carneiro"
         }
       ],
-      "author_display": "Bondioli, N.; Texeira-Bastos, Marcio; Carneiro, Luciano C.",
+      "author_display": "Bondioli, Nelson; Texeira-Bastos, Marcio; Carneiro, Luciano C.",
       "editors": [],
       "editor_display": "",
       "year": 2019,
@@ -26115,11 +26173,11 @@
       "title": "História e Memória em Assassin's Creed (2007-2015)",
       "authors": [
         {
-          "first": "R.",
+          "first": "Robson Scarassati",
           "last": "Bello"
         }
       ],
-      "author_display": "Bello, R.",
+      "author_display": "Bello, Robson Scarassati",
       "editors": [],
       "editor_display": "",
       "year": 2019,
@@ -26334,11 +26392,11 @@
       "title": "Memory games: history, memory, and anachronism in the Paris of Assassin’s Creed Unity",
       "authors": [
         {
-          "first": "C.",
+          "first": "Christopher",
           "last": "Leffler"
         }
       ],
-      "author_display": "Leffler, C.",
+      "author_display": "Leffler, Christopher",
       "editors": [],
       "editor_display": "",
       "year": 2019,
@@ -26595,7 +26653,7 @@
       "title": "The big screen treatment: Gratifications sought in game-to-film transmedia consumption",
       "authors": [
         {
-          "first": "J.",
+          "first": "Jaime",
           "last": "Banks"
         },
         {
@@ -26603,7 +26661,7 @@
           "last": "Wasserman"
         }
       ],
-      "author_display": "Banks, J.; Wasserman, Joe A.",
+      "author_display": "Banks, Jaime; Wasserman, Joe A.",
       "editors": [],
       "editor_display": "",
       "year": 2019,
@@ -26762,7 +26820,7 @@
           "last": "Chamberland"
         },
         {
-          "first": "L.",
+          "first": "Ludovic",
           "last": "Lefebvre"
         },
         {
@@ -26770,11 +26828,11 @@
           "last": "Bergeron-Boucher"
         },
         {
-          "first": "A.",
+          "first": "Alexandre",
           "last": "Campeau-Lecours"
         },
         {
-          "first": "S.",
+          "first": "Sebastien",
           "last": "Tremblay"
         },
         {
@@ -26782,7 +26840,7 @@
           "last": "Jackson"
         }
       ],
-      "author_display": "Beaudoin-Gagnon, Nicolas; Fortin-Côté, Alexis; Chamberland, Cindy; Lefebvre, L.; Bergeron-Boucher, Jérémy; Campeau-Lecours, A.; Tremblay, S.; Jackson, Philip L.",
+      "author_display": "Beaudoin-Gagnon, Nicolas; Fortin-Côté, Alexis; Chamberland, Cindy; Lefebvre, Ludovic; Bergeron-Boucher, Jérémy; Campeau-Lecours, Alexandre; Tremblay, Sebastien; Jackson, Philip L.",
       "editors": [],
       "editor_display": "",
       "year": 2019,
@@ -27148,11 +27206,11 @@
       "title": "Videojuegos y convergencia creativa: de las redes sociales a las plataformas de libre-creación",
       "authors": [
         {
-          "first": "J. E.",
+          "first": "José Enrique",
           "last": "Romero"
         }
       ],
-      "author_display": "Romero, J. E.",
+      "author_display": "Romero, José Enrique",
       "editors": [],
       "editor_display": "",
       "year": 2019,
@@ -27456,11 +27514,11 @@
       "title": "“Assassin’s Creed reminds us that history is human experience”: Students’ senses of empathy while playing a narrative video game",
       "authors": [
         {
-          "first": "L.",
+          "first": "Lisa",
           "last": "Gilbert"
         }
       ],
-      "author_display": "Gilbert, L.",
+      "author_display": "Gilbert, Lisa",
       "editors": [],
       "editor_display": "",
       "year": 2019,
@@ -27515,15 +27573,15 @@
           "last": "Mol"
         },
         {
-          "first": "K.",
+          "first": "Krijn H. J.",
           "last": "Boom"
         },
         {
-          "first": "C.",
+          "first": "Csilla E.",
           "last": "Ariese"
         }
       ],
-      "author_display": "Politopoulos, Aris; Mol, Angus A. A.; Boom, K.; Ariese, C.",
+      "author_display": "Politopoulos, Aris; Mol, Angus A. A.; Boom, Krijn H. J.; Ariese, Csilla E.",
       "editors": [],
       "editor_display": "",
       "year": 2019,
@@ -28021,7 +28079,7 @@
       "title": "Effects of soundtrack music on the video game experience",
       "authors": [
         {
-          "first": "C.",
+          "first": "Christoph",
           "last": "Klimmt"
         },
         {
@@ -28045,7 +28103,7 @@
           "last": "Wolf"
         }
       ],
-      "author_display": "Klimmt, C.; Possler, Daniel; May, Nicolás; Auge, Hendrik; Wanjek, Louisa; Wolf, Anna",
+      "author_display": "Klimmt, Christoph; Possler, Daniel; May, Nicolás; Auge, Hendrik; Wanjek, Louisa; Wolf, Anna",
       "editors": [],
       "editor_display": "",
       "year": 2018,
@@ -29131,11 +29189,11 @@
       "title": "Simulational Realism—Playing as Trying to Remember",
       "authors": [
         {
-          "first": "K.",
+          "first": "Konrad",
           "last": "Wojnowski"
         }
       ],
-      "author_display": "Wojnowski, K.",
+      "author_display": "Wojnowski, Konrad",
       "editors": [],
       "editor_display": "",
       "year": 2018,
@@ -29231,11 +29289,11 @@
       "title": "Stay Your Blade",
       "authors": [
         {
-          "first": "C.",
+          "first": "Connie",
           "last": "Veugen"
         }
       ],
-      "author_display": "Veugen, C.",
+      "author_display": "Veugen, Connie",
       "editors": [],
       "editor_display": "",
       "year": 2018,
@@ -29509,11 +29567,11 @@
       "title": "‘Requiescat in Pace’. Initiation and Assassination Rituals in the Assassin’s Creed Game Series",
       "authors": [
         {
-          "first": "F.",
+          "first": "Frank G.",
           "last": "Bosman"
         }
       ],
-      "author_display": "Bosman, F.",
+      "author_display": "Bosman, Frank G.",
       "editors": [],
       "editor_display": "",
       "year": 2018,
@@ -30166,11 +30224,11 @@
           "last": "Souza"
         },
         {
-          "first": "R.",
+          "first": "Renata",
           "last": "Mancini"
         }
       ],
-      "author_display": "Souza, P.; Mancini, R.",
+      "author_display": "Souza, P.; Mancini, Renata",
       "editors": [],
       "editor_display": "",
       "year": 2017,
@@ -30438,11 +30496,11 @@
       "title": "Fictional Characters’ Heroism in Assassin’s Creed III Video Game in the Perception of Indonesian Video Gamers",
       "authors": [
         {
-          "first": "R.",
+          "first": "Rahmawan",
           "last": "Jatmiko"
         }
       ],
-      "author_display": "Jatmiko, R.",
+      "author_display": "Jatmiko, Rahmawan",
       "editors": [],
       "editor_display": "",
       "year": 2017,
@@ -30488,11 +30546,11 @@
       "title": "Helix, o streaming de memórias de Assassin's Creed Unity",
       "authors": [
         {
-          "first": "K.",
+          "first": "Karen K.",
           "last": "Kremer"
         }
       ],
-      "author_display": "Kremer, K.",
+      "author_display": "Kremer, Karen K.",
       "editors": [],
       "editor_display": "",
       "year": 2017,
@@ -31116,11 +31174,11 @@
       "title": "Steering against Complex Vehicles in Assassin’s Creed Syndicate",
       "authors": [
         {
-          "first": "E.",
+          "first": "Eric",
           "last": "Martel"
         }
       ],
-      "author_display": "Martel, E.",
+      "author_display": "Martel, Eric",
       "editors": [],
       "editor_display": "",
       "year": 2017,
@@ -33499,11 +33557,11 @@
           "last": "Balela"
         },
         {
-          "first": "D.",
+          "first": "Darren",
           "last": "Mundy"
         }
       ],
-      "author_display": "Balela, Majed S.; Mundy, D.",
+      "author_display": "Balela, Majed S.; Mundy, Darren",
       "editors": [],
       "editor_display": "",
       "year": 2015,
@@ -34733,11 +34791,11 @@
           "last": "Church"
         },
         {
-          "first": "M.",
+          "first": "Michael",
           "last": "Klein"
         }
       ],
-      "author_display": "Church, Jonathan; Klein, M.",
+      "author_display": "Church, Jonathan; Klein, Michael",
       "editors": [],
       "editor_display": "",
       "year": 2014,
