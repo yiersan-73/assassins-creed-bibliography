@@ -9,6 +9,10 @@
 > [!TIP]
 > **需要找论文、写课程论文或毕业论文文献综述？无需注册账号、无需懂代码！** 可直接打开 **[在线交互检索站（支持四维筛选与一键引文）](https://yiersan-73.github.io/assassins-creed-bibliography/)**，或进入 **[Zotero 公开文献库（702 篇）](https://www.zotero.org/groups/6777746/assassins_creed_research/library)** 按 60 个四维目录与 41 个标签浏览导出。
 
+### 🎬 80 秒交互检索站产品导览
+
+https://github.com/user-attachments/assets/b5f83f04-64f7-407a-84d6-b424bc2ac772
+
 ---
 
 ## 📚 文献库收录概览

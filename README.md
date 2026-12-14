@@ -9,6 +9,10 @@ An open, Zotero-backed scholarly bibliography of **702** curated academic works 
 > [!TIP]
 > **Looking for papers or writing a literature review? No login or coding needed!** Search 4D facets and copy citations instantly in the **[Interactive Web Catalog](https://yiersan-73.github.io/assassins-creed-bibliography/)**, or browse all 60 folders & 41 tags directly inside the **[Zotero Public Group (702 Works)](https://www.zotero.org/groups/6777746/assassins_creed_research/library)**.
 
+### 🎬 80-Second Interactive Catalog Walkthrough
+
+https://github.com/user-attachments/assets/b5f83f04-64f7-407a-84d6-b424bc2ac772
+
 ---
 
 ## 📚 Collection Highlights & Coverage
