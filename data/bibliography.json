@@ -1,14 +1,14 @@
 {
   "meta": {
-    "generated_at": "2026-12-12T07:14:41Z",
+    "generated_at": "2026-12-14T15:23:11Z",
     "zotero_group_id": "6777746",
     "zotero_group_url": "https://www.zotero.org/groups/6777746/assassins_creed_research/library",
-    "zotero_library_version": 849,
-    "total_works": 704,
+    "zotero_library_version": 850,
+    "total_works": 705,
     "total_collections": 60,
     "leaf_collections": 55,
     "total_tags": 43,
-    "content_sha256": "2fb8eb759877fc53fb4636fa2cefe3bccb6c77b04f8a956e12a4625ebed32fc5",
+    "content_sha256": "e1c0e97fa906ab2a4452c0c08ee7646bb2c42ce0232b4114dc2a513f933f29b6",
     "license_note": "Bibliographic metadata is shared under CC0 1.0; curated 4D taxonomy labels and original English AI triage summaries are shared under CC BY 4.0. Publisher abstracts and full-text PDFs are excluded."
   },
   "taxonomy_tree": {
@@ -80,18 +80,18 @@
     "by_item_type": {
       "journalArticle": 334,
       "thesis": 148,
-      "bookSection": 141,
+      "bookSection": 142,
       "conferencePaper": 53,
       "book": 28
     },
     "by_relevance": {
       "core": 402,
-      "case_study": 302
+      "case_study": 303
     },
     "by_doc_type": {
       "research-article": 318,
       "thesis": 148,
-      "book-chapter": 138,
+      "book-chapter": 139,
       "conference-paper": 53,
       "book": 28,
       "book-review": 17,
@@ -99,7 +99,7 @@
     },
     "by_year_bucket": {
       "2024-2026": 228,
-      "2020-2023": 246,
+      "2020-2023": 247,
       "<=2019": 230
     },
     "recent_2024_plus": 228,
@@ -112,7 +112,7 @@
         "Mirage": 12,
         "Odyssey": 138,
         "Origins": 101,
-        "Other games": 310,
+        "Other games": 311,
         "Shadows": 14,
         "Syndicate": 63,
         "Unity": 90,
@@ -121,10 +121,10 @@
       "Subjects": {
         "Architecture": 52,
         "Culture": 53,
-        "Education": 155,
+        "Education": 156,
         "Games studies": 138,
-        "Heritage": 50,
-        "History": 260,
+        "Heritage": 51,
+        "History": 261,
         "Identity": 68,
         "Linguistics&Localization": 17,
         "Media&Adaptation Studies": 74,
@@ -139,7 +139,7 @@
         "Authenticity": 118,
         "Game AI, Rendering & Computational Methods": 10,
         "Game mechanism": 65,
-        "Game-Based Learning & Pedagogy": 134,
+        "Game-Based Learning & Pedagogy": 135,
         "Games Industry": 33,
         "Gender&Race": 81,
         "History Memory": 152,
@@ -156,7 +156,7 @@
       },
       "Languages": {
         "Chinese": 6,
-        "English": 403,
+        "English": 404,
         "French": 62,
         "German": 25,
         "Indonesian": 14,
@@ -24798,6 +24798,77 @@
         "type:research-article"
       ],
       "ai_summary": "This exploratory study examines how the Assassin's Creed video game was used in a Quebec high school history class, identifying its reported learning benefits, effective teaching practices, and challenges of classroom integration."
+    },
+    {
+      "key": "VK5ZGRDH",
+      "item_type": "bookSection",
+      "title": "Teaching through Play: Using Video Games as a Platform to Teach about the Past",
+      "authors": [
+        {
+          "first": "Krijn H.J.",
+          "last": "Boom"
+        },
+        {
+          "first": "Csilla E.",
+          "last": "Ariese"
+        },
+        {
+          "first": "Bram",
+          "last": "van den Hout"
+        },
+        {
+          "first": "Angus A.A.",
+          "last": "Mol"
+        },
+        {
+          "first": "Aris",
+          "last": "Politopoulos"
+        }
+      ],
+      "author_display": "Boom, Krijn H.J.; Ariese, Csilla E.; van den Hout, Bram; Mol, Angus A.A.; Politopoulos, Aris",
+      "editors": [
+        {
+          "first": "Sebastian",
+          "last": "Hageneuer"
+        }
+      ],
+      "editor_display": "Hageneuer, Sebastian",
+      "year": 2020,
+      "date": "2020",
+      "venue": "Communicating the Past in the Digital Age",
+      "publisher": "Ubiquity Press",
+      "volume": "",
+      "issue": "",
+      "pages": "27-44",
+      "doi": "",
+      "url": "https://doi.org/10.5334/bch.c",
+      "relevance": "case_study",
+      "doc_type": "book-chapter",
+      "citations": null,
+      "dimensions": {
+        "Games": [
+          "Other games"
+        ],
+        "Subjects": [
+          "Education",
+          "Heritage",
+          "History"
+        ],
+        "Topics": [
+          "Game-Based Learning & Pedagogy"
+        ],
+        "Languages": [
+          "English"
+        ]
+      },
+      "tags": [
+        "#source/author-suggested",
+        "game:other-games",
+        "lang:en",
+        "rel:case-study",
+        "type:book-chapter"
+      ],
+      "ai_summary": ""
     },
     {
       "key": "RLQ9T4Y4",
