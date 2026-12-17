@@ -1519,7 +1519,9 @@
       tencentFeedbackUrl: "https://wj.qq.com/s2/28918568/l2zm/",
       // Privacy-friendly cookie-free analytics (GoatCounter subdomain code)
       goatcounterCode: "yiersan",
-      githubRepo: "yiersan-73/assassins-creed-bibliography"
+      githubRepo: "yiersan-73/assassins-creed-bibliography",
+      youtubeVideoUrl: "https://youtu.be/JqVSZuQq6NA",
+      bilibiliVideoUrl: "https://www.bilibili.com/video/BV1dPmfzhECv/"
     };
 
     const I18N = {
@@ -2048,8 +2050,12 @@
       }
       document.getElementById("footer-compliance").innerHTML =
         `${escapeHtml(t.compliance)} · <a href="https://github.com/${escapeHtml(CATALOG_CONFIG.githubRepo)}/issues" id="footer-feedback-link">${escapeHtml(t.missingLink)}</a>`;
+      const videoLinks = [
+        CATALOG_CONFIG.youtubeVideoUrl ? `<a href="${escapeHtml(CATALOG_CONFIG.youtubeVideoUrl)}" target="_blank" rel="noopener">YouTube</a>` : "",
+        CATALOG_CONFIG.bilibiliVideoUrl ? `<a href="${escapeHtml(CATALOG_CONFIG.bilibiliVideoUrl)}" target="_blank" rel="noopener">Bilibili</a>` : ""
+      ].filter(Boolean).join(" · ");
       document.getElementById("footer-sync").innerHTML =
-        `SNAPSHOT:${escapeHtml((m.generated_at || "").slice(0, 10))} // ZOTERO v${escapeHtml(m.zotero_library_version || "?")} // <a href="https://doi.org/10.5281/zenodo.24557853" target="_blank" rel="noopener">DOI:10.5281/zenodo.24557853</a>`;
+        `SNAPSHOT:${escapeHtml((m.generated_at || "").slice(0, 10))} // ZOTERO v${escapeHtml(m.zotero_library_version || "?")} // <a href="https://doi.org/10.5281/zenodo.24557853" target="_blank" rel="noopener">DOI:10.5281/zenodo.24557853</a>${videoLinks ? ` // VIDEO: ${videoLinks}` : ""}`;
     }
 
     function renderFacetControls() {
