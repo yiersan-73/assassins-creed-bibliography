@@ -9,7 +9,7 @@ An open, Zotero-backed scholarly bibliography of **702** curated academic works 
 > [!TIP]
 > **Looking for papers or writing a literature review? No login or coding needed!** Search 4D facets and copy citations instantly in the **[Interactive Web Catalog](https://yiersan-73.github.io/assassins-creed-bibliography/)**, or browse all 60 folders & 41 tags directly inside the **[Zotero Public Group (702 Works)](https://www.zotero.org/groups/6777746/assassins_creed_research/library)**.
 
-### 🎬 80-Second Interactive Catalog Walkthrough
+### 🎬 Interactive Catalog Walkthrough
 
 > Watch in 1080p 60fps: **[YouTube](https://youtu.be/JqVSZuQq6NA)** · **[Bilibili (中文)](https://www.bilibili.com/video/BV1dPmfzhECv/)**
 
@@ -19,9 +19,9 @@ https://github.com/user-attachments/assets/b5f83f04-64f7-407a-84d6-b424bc2ac772
 
 ## 📚 Collection Highlights & Coverage
 
-- **Curated Scholarly Scale**: **`702`** verified works (`334` journal articles, `147` theses, `140` book chapters, `53` conference papers, `28` monographs; `401` `core` + `301` `case_study`) with **`0`** passing-mention noise.
+- **Curated Scholarly Scale**: **`702`** verified works (`334` journal articles, `147` theses, `140` book chapters, `53` conference papers, `28` monographs; `401` `core` + `301` `case_study`), filtered against `passing_mention` noise.
 - **High Currency**: **`32.3%`** (`227` works) were published between **2024 and 2026**, covering recent entries (*Mirage*, *Shadows*) alongside foundational scholarship.
-- **Multi-Source & Citation Ready**: Aggregated across **OpenAlex**, **OpenAIRE**, **HAL**, **DataCite**, **DiGRA**, **DOAJ**, **CiNii**, and **CNKI** (`100%` carry verified publication years, publisher DOI/URL links, and concise English `AI Summary` triage notes, enriched via Crossref with `volume`, `issue`, `pages`, `publisher`, and `editor` fields).
+- **Multi-Source & Citation Ready**: Aggregated across **OpenAlex**, **OpenAIRE**, **HAL**, **DataCite**, **DiGRA**, **DOAJ**, **CiNii**, and **CNKI**, where records carry verified publication years, publisher DOI/URL links, and concise English `AI Summary` triage notes, enriched via Crossref with `volume`, `issue`, `pages`, `publisher`, and `editor` fields.
 
 ### Top Coverage Snapshot
 

@@ -9,7 +9,7 @@
 > [!TIP]
 > **需要找论文、写课程论文或毕业论文文献综述？无需注册账号、无需懂代码！** 可直接打开 **[在线交互检索站（支持四维筛选与一键引文）](https://yiersan-73.github.io/assassins-creed-bibliography/)**，或进入 **[Zotero 公开文献库（702 篇）](https://www.zotero.org/groups/6777746/assassins_creed_research/library)** 按 60 个四维目录与 41 个标签浏览导出。
 
-### 🎬 80 秒交互检索站产品导览
+### 🎬 交互检索站产品导览
 
 > 1080p 60fps 高清完整版：**[Bilibili 哔哩哔哩](https://www.bilibili.com/video/BV1dPmfzhECv/)** · **[YouTube](https://youtu.be/JqVSZuQq6NA)**
 
@@ -19,9 +19,9 @@ https://github.com/user-attachments/assets/b5f83f04-64f7-407a-84d6-b424bc2ac772
 
 ## 📚 文献库收录概览
 
-- **学术体量与纯度**：共收录 **`702`** 篇严格去重清洗的文献（期刊论文 `334`、学位论文 `147`、书章节 `140`、会议论文 `53`、专著 `28`；`core=401`、`case-study=301`），**`0`** 篇擦边文残留（已自动拦截全部 `passing-mention`）。
+- **学术体量与纯度**：共收录 **`702`** 篇严格去重清洗的文献（期刊论文 `334`、学位论文 `147`、书章节 `140`、会议论文 `53`、专著 `28`；`core=401`、`case-study=301`），已通过多轮规则与模型过滤拦截擦边文（`passing-mention`）。
 - **高前沿时效性**：**`32.3%`**（`227` 篇）发表于 **2024–2026 年**，兼顾 *Mirage* / *Shadows* 前沿动态与经典奠基文献。
-- **多源聚合与引文即用**：覆盖 **OpenAlex**、**OpenAIRE**、**HAL**、**DataCite**、**DiGRA**、**DOAJ**、**CiNii** 与 **CNKI**，**`100%`** 附带核验年份、出版商 DOI/URL 链接与英文 `AI Summary` 速读卡片，并已通过 Crossref 补齐期刊卷/期/页码与书章节出版社、主编字段。
+- **多源聚合与引文即用**：覆盖 **OpenAlex**、**OpenAIRE**、**HAL**、**DataCite**、**DiGRA**、**DOAJ**、**CiNii** 与 **CNKI**，全部条目均附带核验年份、出版商 DOI/URL 链接与英文 `AI Summary` 速读卡片，并已通过 Crossref 补齐期刊卷/期/页码与书章节出版社、主编字段。
 
 ### 热门维度覆盖速览
 
