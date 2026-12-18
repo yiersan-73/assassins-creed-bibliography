@@ -4,6 +4,11 @@ on:
   schedule:
     # Weekly sync every Monday at 03:00 UTC (11:00 UTC+8)
     - cron: "0 3 * * 1"
+  push:
+    branches:
+      - main
+    paths:
+      - "data/bibliography.csv"
   workflow_dispatch:
 
 permissions:
@@ -25,9 +30,11 @@ jobs:
         run: python -m pip install --no-cache-dir requests
 
       - name: Export public Zotero group snapshot (CC0 / CC BY 4.0)
+        if: github.event_name != 'push'
         run: python export_catalog.py --group-id 6777746 --skip-if-unchanged
 
       - name: Commit updated catalog if changed
+        if: github.event_name != 'push'
         run: |
           if git diff --quiet -- data/ docs/data/catalog.json; then
             echo "Catalog is already up to date."
@@ -38,3 +45,31 @@ jobs:
           git add data/bibliography.json data/bibliography.csv docs/data/catalog.json
           git commit -m "chore(catalog): sync public Zotero group snapshot"
           git push
+
+      - name: Sync bibliography.csv to Hugging Face Datasets (optional)
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_DATASET_REPO: ${{ vars.HF_DATASET_REPO || 'Jame-2873/assassins-creed-bibliography' }}
+        run: |
+          if [ -z "${HF_TOKEN:-}" ]; then
+            echo "HF_TOKEN secret is not configured; skipping Hugging Face sync."
+            exit 0
+          fi
+          python -m pip install --no-cache-dir huggingface_hub
+          python - <<'PY'
+          import os
+          from huggingface_hub import HfApi
+
+          repo_id = os.environ["HF_DATASET_REPO"].strip()
+          api = HfApi(token=os.environ["HF_TOKEN"].strip())
+          # Upload only bibliography.csv so the Hugging Face Dataset Viewer schema stays intact
+          # (bibliography.json uses a nested {meta, items} wrapper). upload_file is a no-op if unchanged.
+          api.upload_file(
+              path_or_fileobj="data/bibliography.csv",
+              path_in_repo="bibliography.csv",
+              repo_id=repo_id,
+              repo_type="dataset",
+              commit_message="chore(data): sync bibliography.csv from GitHub",
+          )
+          print(f"Synced data/bibliography.csv -> huggingface.co/datasets/{repo_id}")
+          PY
