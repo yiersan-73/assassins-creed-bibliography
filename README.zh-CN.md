@@ -2,12 +2,12 @@
 
 [English](./README.md) | 简体中文
 
-面向游戏研究（Game Studies）与数字人文（Digital Humanities）的 **《刺客信条》开放 Zotero 学术文献库（`705` 篇）**，配套配置驱动的多源学术抓取 + Multi-LLM 自动策展工具。
+面向游戏研究（Game Studies）与数字人文（Digital Humanities）的 **《刺客信条》开放 Zotero 学术文献库（`703` 篇）**，配套配置驱动的多源学术抓取 + Multi-LLM 自动策展工具。
 
-[![Web Catalog](https://img.shields.io/badge/在线检索站-四维交互查询-2563EB?style=flat-square&logo=githubpages&logoColor=white)](https://yiersan-73.github.io/assassins-creed-bibliography/) [![Open Zotero Library](https://img.shields.io/badge/Zotero_文献库-705_篇-CC2936?style=flat-square&logo=zotero&logoColor=white)](https://www.zotero.org/groups/6777746/assassins_creed_research/library) [![Taxonomy](https://img.shields.io/badge/分类体系-60_集合_%7C_43_标签-2B6CB0?style=flat-square)](https://www.zotero.org/groups/6777746/assassins_creed_research/library) [![Languages](https://img.shields.io/badge/收录语种-11_类语言分区-0D9488?style=flat-square)](https://www.zotero.org/groups/6777746/assassins_creed_research/library) [![Multi-LLM Pipeline](https://img.shields.io/badge/策展引擎-OpenAI_%7C_Claude_%7C_Ollama-10A37F?style=flat-square)](#-%E8%87%AA%E5%8A%A8%E5%8C%96%E7%AD%96%E5%B1%95%E5%BC%95%E6%93%8E%E9%9D%A2%E5%90%91%E5%BC%80%E5%8F%91%E8%80%85%E4%B8%8E%E5%A4%8D%E7%94%A8%E8%80%85) [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24557853-1682D4?style=flat-square&logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.24557853) [![Bilibili 导览](https://img.shields.io/badge/Bilibili-%E8%A7%86%E9%A2%91%E5%AF%BC%E8%A7%88-00A1D6?style=flat-square&logo=bilibili&logoColor=white)](https://www.bilibili.com/video/BV1dPmfzhECv/) [![YouTube Walkthrough](https://img.shields.io/badge/YouTube-Video_Tour-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://youtu.be/JqVSZuQq6NA) [![License: MIT](https://img.shields.io/badge/Code_License-MIT-F7DF1E?style=flat-square)](./LICENSE)
+[![Web Catalog](https://img.shields.io/badge/在线检索站-四维交互查询-2563EB?style=flat-square&logo=githubpages&logoColor=white)](https://yiersan-73.github.io/assassins-creed-bibliography/) [![Open Zotero Library](https://img.shields.io/badge/Zotero_文献库-703_篇-CC2936?style=flat-square&logo=zotero&logoColor=white)](https://www.zotero.org/groups/6777746/assassins_creed_research/library) [![Taxonomy](https://img.shields.io/badge/分类体系-60_集合_%7C_43_标签-2B6CB0?style=flat-square)](https://www.zotero.org/groups/6777746/assassins_creed_research/library) [![Languages](https://img.shields.io/badge/收录语种-11_类语言分区-0D9488?style=flat-square)](https://www.zotero.org/groups/6777746/assassins_creed_research/library) [![Multi-LLM Pipeline](https://img.shields.io/badge/策展引擎-OpenAI_%7C_Claude_%7C_Ollama-10A37F?style=flat-square)](#-%E8%87%AA%E5%8A%A8%E5%8C%96%E7%AD%96%E5%B1%95%E5%BC%95%E6%93%8E%E9%9D%A2%E5%90%91%E5%BC%80%E5%8F%91%E8%80%85%E4%B8%8E%E5%A4%8D%E7%94%A8%E8%80%85) [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24557853-1682D4?style=flat-square&logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.24557853) [![Bilibili 导览](https://img.shields.io/badge/Bilibili-%E8%A7%86%E9%A2%91%E5%AF%BC%E8%A7%88-00A1D6?style=flat-square&logo=bilibili&logoColor=white)](https://www.bilibili.com/video/BV1dPmfzhECv/) [![YouTube Walkthrough](https://img.shields.io/badge/YouTube-Video_Tour-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://youtu.be/JqVSZuQq6NA) [![License: MIT](https://img.shields.io/badge/Code_License-MIT-F7DF1E?style=flat-square)](./LICENSE)
 
 > [!TIP]
-> **需要找论文、写课程论文或毕业论文文献综述？无需注册账号、无需懂代码！** 可直接打开 **[在线交互检索站（支持四维筛选与一键引文）](https://yiersan-73.github.io/assassins-creed-bibliography/)**，或进入 **[Zotero 公开文献库（705 篇）](https://www.zotero.org/groups/6777746/assassins_creed_research/library)** 按 60 个四维目录与 43 个标签浏览导出。
+> **需要找论文、写课程论文或毕业论文文献综述？无需注册账号、无需懂代码！** 可直接打开 **[在线交互检索站（支持四维筛选与一键引文）](https://yiersan-73.github.io/assassins-creed-bibliography/)**，或进入 **[Zotero 公开文献库（703 篇）](https://www.zotero.org/groups/6777746/assassins_creed_research/library)** 按 60 个四维目录与 43 个标签浏览导出。
 
 ### 🎬 交互检索站产品导览
 
@@ -19,8 +19,8 @@ https://github.com/user-attachments/assets/b5f83f04-64f7-407a-84d6-b424bc2ac772
 
 ## 📚 文献库收录概览
 
-- **学术体量与纯度**：共收录 **`705`** 篇严格去重清洗的文献（期刊论文 `334`、学位论文 `148`、书章节 `142`、会议论文 `53`、专著 `28`；`core=402`、`case-study=303`），已通过多轮规则与模型过滤拦截擦边文（`passing-mention`）。
-- **高前沿时效性**：**`32.3%`**（`228` 篇）发表于 **2024–2026 年**，兼顾 *Mirage* / *Shadows* 前沿动态与经典奠基文献。
+- **学术体量与纯度**：共收录 **`703`** 篇严格去重清洗的文献（期刊论文 `334`、学位论文 `148`、书章节 `142`、会议论文 `51`、专著 `28`；`core=400`、`case-study=303`），已通过多轮规则与模型过滤拦截擦边文（`passing-mention`）。
+- **高前沿时效性**：**`32.3%`**（`227` 篇）发表于 **2024–2026 年**，兼顾 *Mirage* / *Shadows* 前沿动态与经典奠基文献。
 - **多源聚合与引文即用**：覆盖 **OpenAlex**、**OpenAIRE**、**HAL**、**DataCite**、**DiGRA**、**DOAJ**、**CiNii** 与 **CNKI**，全部条目均附带核验年份、出版商 DOI/URL 链接与英文 `AI Summary` 速读卡片，并已通过 Crossref 补齐期刊卷/期/页码与书章节出版社、主编字段。
 
 ### 热门维度覆盖速览
@@ -29,7 +29,7 @@ https://github.com/user-attachments/assets/b5f83f04-64f7-407a-84d6-b424bc2ac772
 | :--- | :--- | :--- |
 | **游戏作品** | `Odyssey` (`136`)、`Ezio Trilogy` (`121`)、`Origins` (`100`)、`Unity` (`90`)、`AC1` (`84`)、`AC3` (`84`) | 12 个子类 |
 | **核心议题** | `History Memory` (`151`)、`Pedagogy` (`134`)、`Authenticity` (`117`)、`Gender&Race` (`81`) | 19 个子类 |
-| **学术语种** | `English` (`404`)、`Portuguese` (`70`)、`French` (`62`)、`Spanish` (`57`)、`German` (`25`)、`Chinese` (`6`)、`Japanese` (`1`) | 11 个语种 |
+| **学术语种** | `English` (`402`)、`Portuguese` (`70`)、`French` (`62`)、`Spanish` (`57`)、`German` (`25`)、`Chinese` (`6`)、`Japanese` (`1`) | 11 个语种 |
 
 ### 每篇文献包含哪些字段
 
@@ -66,7 +66,7 @@ Tags:       Controlled tags (rel:* / type:* / game:* / lang:* / #source/*)
 <details>
 <summary>点击展开查看收录方法论、学术边界与多源策展架构</summary>
 
-- **当前数据源与更新节奏**：以 **OpenAlex**（含多语种检索与权威出版商无摘要专著/书章节补漏）、**OpenAIRE Graph v2**、**HAL**、**DataCite**、**DiGRA**、**DOAJ**、**CiNii Research** 及合规本地 **CNKI** RefWorks 导出文件构建，结合 **Crossref** 引文补全与人工质量审计（当前快照截至 **2026-12**，共 `705` 篇）。
+- **当前数据源与更新节奏**：以 **OpenAlex**（含多语种检索与权威出版商无摘要专著/书章节补漏）、**OpenAIRE Graph v2**、**HAL**、**DataCite**、**DiGRA**、**DOAJ**、**CiNii Research** 及合规本地 **CNKI** RefWorks 导出文件构建，结合 **Crossref** 引文补全与人工质量审计（当前快照截至 **2026-12**，共 `703` 篇）。
 - **收录与过滤标准**：通过多层学术预过滤（剔除游戏攻略、预告片、官方同人小说、设定集/谜题书/菜谱书、非学术消费类杂志、3D 模型资产及期刊/图书目录页）、跨源 DOI 与严格标题去重，以及 Multi-LLM 门控，仅保留经核验的核心专论（`core`）与实质性案例研究（`case_study`），拦截全部擦边文（`passing_mention`）。
 - **已知学术边界**：对无 DOI 区域专著与东亚付费库（知网/万方/KCI）的覆盖仍在通过本地 RIS/RefWorks 增量导入持续补齐；`Extra` 中的 `AI Summary` 仅供快速初筛，正式论文引用前请务必核对原文全文。
 

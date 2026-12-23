@@ -2,12 +2,12 @@
 
 English | [简体中文](./README.zh-CN.md)
 
-An open, Zotero-backed scholarly bibliography of **705** curated academic works on *Assassin's Creed* (Game Studies & Digital Humanities), maintained with a reusable multi-source + Multi-LLM curation pipeline.
+An open, Zotero-backed scholarly bibliography of **703** curated academic works on *Assassin's Creed* (Game Studies & Digital Humanities), maintained with a reusable multi-source + Multi-LLM curation pipeline.
 
-[![Web Catalog](https://img.shields.io/badge/Web_Catalog-Interactive_Search-2563EB?style=flat-square&logo=githubpages&logoColor=white)](https://yiersan-73.github.io/assassins-creed-bibliography/) [![Open Zotero Library](https://img.shields.io/badge/Zotero_Library-705_Works-CC2936?style=flat-square&logo=zotero&logoColor=white)](https://www.zotero.org/groups/6777746/assassins_creed_research/library) [![Taxonomy](https://img.shields.io/badge/Taxonomy-60_Collections_%7C_43_Tags-2B6CB0?style=flat-square)](https://www.zotero.org/groups/6777746/assassins_creed_research/library) [![Languages](https://img.shields.io/badge/Languages-11_Language_Buckets-0D9488?style=flat-square)](https://www.zotero.org/groups/6777746/assassins_creed_research/library) [![Multi-LLM Pipeline](https://img.shields.io/badge/Pipeline-OpenAI_%7C_Claude_%7C_Ollama-10A37F?style=flat-square)](#-automated-curation-pipeline-for-developers) [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24557853-1682D4?style=flat-square&logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.24557853) [![YouTube Walkthrough](https://img.shields.io/badge/YouTube-Video_Tour-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://youtu.be/JqVSZuQq6NA) [![Bilibili 导览](https://img.shields.io/badge/Bilibili-%E8%A7%86%E9%A2%91%E5%AF%BC%E8%A7%88-00A1D6?style=flat-square&logo=bilibili&logoColor=white)](https://www.bilibili.com/video/BV1dPmfzhECv/) [![License: MIT](https://img.shields.io/badge/Code_License-MIT-F7DF1E?style=flat-square)](./LICENSE)
+[![Web Catalog](https://img.shields.io/badge/Web_Catalog-Interactive_Search-2563EB?style=flat-square&logo=githubpages&logoColor=white)](https://yiersan-73.github.io/assassins-creed-bibliography/) [![Open Zotero Library](https://img.shields.io/badge/Zotero_Library-703_Works-CC2936?style=flat-square&logo=zotero&logoColor=white)](https://www.zotero.org/groups/6777746/assassins_creed_research/library) [![Taxonomy](https://img.shields.io/badge/Taxonomy-60_Collections_%7C_43_Tags-2B6CB0?style=flat-square)](https://www.zotero.org/groups/6777746/assassins_creed_research/library) [![Languages](https://img.shields.io/badge/Languages-11_Language_Buckets-0D9488?style=flat-square)](https://www.zotero.org/groups/6777746/assassins_creed_research/library) [![Multi-LLM Pipeline](https://img.shields.io/badge/Pipeline-OpenAI_%7C_Claude_%7C_Ollama-10A37F?style=flat-square)](#-automated-curation-pipeline-for-developers) [![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.24557853-1682D4?style=flat-square&logo=zenodo&logoColor=white)](https://doi.org/10.5281/zenodo.24557853) [![YouTube Walkthrough](https://img.shields.io/badge/YouTube-Video_Tour-FF0000?style=flat-square&logo=youtube&logoColor=white)](https://youtu.be/JqVSZuQq6NA) [![Bilibili 导览](https://img.shields.io/badge/Bilibili-%E8%A7%86%E9%A2%91%E5%AF%BC%E8%A7%88-00A1D6?style=flat-square&logo=bilibili&logoColor=white)](https://www.bilibili.com/video/BV1dPmfzhECv/) [![License: MIT](https://img.shields.io/badge/Code_License-MIT-F7DF1E?style=flat-square)](./LICENSE)
 
 > [!TIP]
-> **Looking for papers or writing a literature review? No login or coding needed!** Search 4D facets and copy citations instantly in the **[Interactive Web Catalog](https://yiersan-73.github.io/assassins-creed-bibliography/)**, or browse all 60 folders & 43 tags directly inside the **[Zotero Public Group (705 Works)](https://www.zotero.org/groups/6777746/assassins_creed_research/library)**.
+> **Looking for papers or writing a literature review? No login or coding needed!** Search 4D facets and copy citations instantly in the **[Interactive Web Catalog](https://yiersan-73.github.io/assassins-creed-bibliography/)**, or browse all 60 folders & 43 tags directly inside the **[Zotero Public Group (703 Works)](https://www.zotero.org/groups/6777746/assassins_creed_research/library)**.
 
 ### 🎬 Interactive Catalog Walkthrough
 
@@ -19,8 +19,8 @@ https://github.com/user-attachments/assets/b5f83f04-64f7-407a-84d6-b424bc2ac772
 
 ## 📚 Collection Highlights & Coverage
 
-- **Curated Scholarly Scale**: **`705`** verified works (`334` journal articles, `148` theses, `142` book chapters, `53` conference papers, `28` monographs; `402` `core` + `303` `case_study`), filtered against `passing_mention` noise.
-- **High Currency**: **`32.3%`** (`228` works) were published between **2024 and 2026**, covering recent entries (*Mirage*, *Shadows*) alongside foundational scholarship.
+- **Curated Scholarly Scale**: **`703`** verified works (`334` journal articles, `148` theses, `142` book chapters, `51` conference papers, `28` monographs; `400` `core` + `303` `case_study`), filtered against `passing_mention` noise.
+- **High Currency**: **`32.3%`** (`227` works) were published between **2024 and 2026**, covering recent entries (*Mirage*, *Shadows*) alongside foundational scholarship.
 - **Multi-Source & Citation Ready**: Aggregated across **OpenAlex**, **OpenAIRE**, **HAL**, **DataCite**, **DiGRA**, **DOAJ**, **CiNii**, and **CNKI**, where records carry verified publication years, publisher DOI/URL links, and concise English `AI Summary` triage notes, enriched via Crossref with `volume`, `issue`, `pages`, `publisher`, and `editor` fields.
 
 ### Top Coverage Snapshot
@@ -29,7 +29,7 @@ https://github.com/user-attachments/assets/b5f83f04-64f7-407a-84d6-b424bc2ac772
 | :--- | :--- | :--- |
 | **Installments** | `Odyssey` (`136`), `Ezio Trilogy` (`121`), `Origins` (`100`), `Unity` (`90`), `AC1` (`84`), `AC3` (`84`) | 12 folders |
 | **Research Topics** | `History Memory` (`151`), `Pedagogy` (`134`), `Authenticity` (`117`), `Gender&Race` (`81`) | 19 folders |
-| **Languages** | `English` (`404`), `Portuguese` (`70`), `French` (`62`), `Spanish` (`57`), `German` (`25`), `Chinese` (`6`), `Japanese` (`1`) | 11 folders |
+| **Languages** | `English` (`402`), `Portuguese` (`70`), `French` (`62`), `Spanish` (`57`), `German` (`25`), `Chinese` (`6`), `Japanese` (`1`) | 11 folders |
 
 ### What's Inside Every Record
 
@@ -66,7 +66,7 @@ Tags:       Controlled tags (rel:* / type:* / game:* / lang:* / #source/*)
 <details>
 <summary>Methodology, inclusion criteria & multi-source architecture</summary>
 
-- **Current Sources & Maintenance**: Built from **OpenAlex** (including multilingual queries and reputable-publisher no-abstract book chapters), **OpenAIRE Graph v2**, **HAL**, **DataCite**, **DiGRA Digital Library**, **DOAJ**, **CiNii Research**, and legal local **CNKI** RefWorks exports, paired with **Crossref** bibliographic enrichment and manual quality audits (current snapshot: **2026-12**, `705` works).
+- **Current Sources & Maintenance**: Built from **OpenAlex** (including multilingual queries and reputable-publisher no-abstract book chapters), **OpenAIRE Graph v2**, **HAL**, **DataCite**, **DiGRA Digital Library**, **DOAJ**, **CiNii Research**, and legal local **CNKI** RefWorks exports, paired with **Crossref** bibliographic enrichment and manual quality audits (current snapshot: **2026-12**, `703` works).
 - **Inclusion & Filtering Criteria**: Passes multi-layer academic pre-filtering (excluding guides, trailers, official tie-in novels, art/puzzle/cookbooks, consumer magazines, 3D assets, and structural index pages), cross-source DOI + strict-title deduplication, and Multi-LLM triage retaining only verified `core` and `case_study` scholarship (`passing_mention` rejected).
 - **Known Limitations**: Coverage of non-DOI regional monographs and paywalled East Asian databases (CNKI/Wanfang/KCI) continues to expand incrementally via manual RIS/RefWorks exports. The `AI Summary` in `Extra` is meant for rapid triage—always verify claims against the original full text before citing.
 
