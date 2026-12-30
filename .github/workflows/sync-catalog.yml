@@ -9,6 +9,7 @@ on:
       - main
     paths:
       - "data/bibliography.csv"
+      - ".github/workflows/sync-catalog.yml"
   workflow_dispatch:
 
 permissions:
@@ -27,7 +28,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install minimal dependencies
-        run: python -m pip install --no-cache-dir requests
+        run: python -m pip install --no-cache-dir -r requirements.txt
 
       - name: Export public Zotero group snapshot (CC0 / CC BY 4.0)
         if: github.event_name != 'push'
