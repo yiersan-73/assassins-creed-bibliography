@@ -1160,9 +1160,91 @@ def resolve_zotero_item_type(doc_type: str, work_type: str = "", source_type: st
 
 
 def normalize_relevance(raw_rel: str) -> str:
-    """Normalize relevance label into one of (core, case_study, passing_mention)."""
+    """Normalize relevance label strictly into (core, case_study, passing_mention) or '' if unknown/invalid."""
     cleaned = re.sub(r"[\s\-]+", "_", (raw_rel or "").strip().lower())
-    return cleaned if cleaned in VALID_RELEVANCES else "case_study"
+    return cleaned if cleaned in VALID_RELEVANCES else ""
+
+
+PENDING_REVIEW_FILE = "pending_review_queue.json"
+GENERIC_CHAPTER_TITLES = {
+    "introduction",
+    "conclusion",
+    "preface",
+    "foreword",
+    "epilogue",
+    "afterword",
+    "acknowledgments",
+    "acknowledgements",
+    "index",
+    "references",
+    "bibliography",
+    "editorial",
+}
+
+
+def is_duplicate_work(
+    norm_title: str,
+    doi: str,
+    existing_titles: set,
+    existing_dois: set,
+) -> bool:
+    """Check duplication without dropping distinct-DOI generic chapter titles like 'Introduction'."""
+    clean_d = (doi or "").strip().lower()
+    if clean_d and clean_d in existing_dois:
+        return True
+    if norm_title and norm_title in existing_titles:
+        if clean_d and norm_title in GENERIC_CHAPTER_TITLES:
+            return False
+        return True
+    return False
+
+
+def route_classification_decision(ai_result: Any) -> str:
+    """Return 'accept', 'reject', or 'pending_review' strictly from validated LLM output."""
+    if not isinstance(ai_result, dict):
+        return "pending_review"
+    if ai_result.get("status", "ok") != "ok":
+        return "pending_review"
+    rel = normalize_relevance(ai_result.get("relevance") or "")
+    if rel in ("core", "case_study"):
+        return "accept"
+    if rel == "passing_mention":
+        return "reject"
+    return "pending_review"
+
+
+def save_pending_review_queue(
+    records: List[dict],
+    filepath: Optional[str] = None,
+) -> bool:
+    """Persist failed/unvalidated classifications to a retryable pending queue deduplicated by DOI/source_id."""
+    if not records:
+        return True
+    target_path = filepath or PENDING_REVIEW_FILE
+    try:
+        existing: List[dict] = []
+        if os.path.exists(target_path):
+            with open(target_path, "r", encoding="utf-8") as f:
+                loaded = json.load(f)
+                if isinstance(loaded, list):
+                    existing = loaded
+        by_key: Dict[str, dict] = {}
+        for rec in existing + list(records):
+            if not isinstance(rec, dict):
+                continue
+            doi_k = (rec.get("doi") or "").strip().lower()
+            src_k = str(rec.get("source_id") or "").strip().lower()
+            title_k = normalize_text(rec.get("title") or "")
+            dedup_k = f"doi:{doi_k}" if doi_k else (f"src:{src_k}" if src_k else f"title:{title_k}")
+            by_key[dedup_k] = rec
+        tmp_path = f"{target_path}.tmp"
+        with open(tmp_path, "w", encoding="utf-8") as f:
+            json.dump(list(by_key.values()), f, ensure_ascii=False, indent=2)
+        os.replace(tmp_path, target_path)
+        return True
+    except Exception as e:
+        print(f"⚠️ Failed to save pending review queue {target_path}: {e}")
+        return False
 
 
 _GENERIC_ABSTRACT_LANG_PREFIXES: List[Tuple[re.Pattern, str]] = [
@@ -1506,7 +1588,7 @@ def _parse_openalex_work(
     norm_title = normalize_text(title)
     text_full = f"{title} {abstract}"
 
-    if norm_title in existing_titles or (doi and doi in existing_dois):
+    if is_duplicate_work(norm_title, doi, existing_titles, existing_dois):
         return None
 
     matched_terms: List[str] = []
@@ -2092,6 +2174,7 @@ def classify_with_llm(
     prompt_lines.append(f"Abstract: {clean_abstract}")
     user_prompt = "\n".join(prompt_lines)
 
+    last_error = ""
     for attempt in range(1, max_retries + 1):
         try:
             raw_text = _call_llm_text(SYSTEM_PROMPT, user_prompt, max_tokens=2000)
@@ -2103,13 +2186,19 @@ def classify_with_llm(
             clean_json_str = json_match.group(0) if json_match else cleaned_text
 
             result = json.loads(clean_json_str)
+            if not isinstance(result, dict):
+                raise ValueError("LLM response JSON is not an object")
+            norm_rel = normalize_relevance(result.get("relevance") or "")
+            if not norm_rel:
+                raise ValueError(f"Unknown or missing relevance label: {result.get('relevance')!r}")
+
             guarded_keys = apply_generic_language_guardrail(
                 clean_abstract,
                 result.get("collection_keys", []),
             )
             result["collection_keys"] = enforce_four_categories(guarded_keys)
-            norm_rel = normalize_relevance(result.get("relevance") or "")
             result["relevance"] = norm_rel
+            result["status"] = "ok"
             result["doc_type"] = normalize_doc_type(
                 result.get("doc_type", ""),
                 work_type=work_type,
@@ -2118,16 +2207,21 @@ def classify_with_llm(
             return result
 
         except Exception as e:
+            last_error = str(e)
             print(f"⚠️ LLM classification failed ({LLM_PROVIDER}/{LLM_MODEL}, attempt {attempt}/{max_retries}): {e}")
             if attempt < max_retries:
                 time.sleep(attempt * 2)
             else:
                 return {
-                    "relevance": "case_study",
+                    "status": "error",
+                    "relevance": "",
+                    "error": last_error,
+                    "model": f"{LLM_PROVIDER}/{LLM_MODEL}",
+                    "attempts": max_retries,
                     "doc_type": normalize_doc_type("", work_type=work_type, source_type=source_type),
-                    "collection_keys": list(DEFAULTS.values()),
+                    "collection_keys": [],
                     "tags": [],
-                    "one_sentence_summary": "Failed to extract summary due to API failure.",
+                    "one_sentence_summary": "",
                 }
 
 
@@ -2589,11 +2683,27 @@ def main(argv: Optional[List[str]] = None):
             source_type=source_type,
         )
 
-        rel = ai_result.get("relevance", "case_study")
+        decision = route_classification_decision(ai_result)
+        rel = normalize_relevance(ai_result.get("relevance") or "")
         doc_type = ai_result.get("doc_type", "research-article")
-        print(f"🎯 Relevance: {rel} | DocType: {doc_type}")
+        print(f"🎯 Decision: {decision} | Relevance: {rel or 'invalid'} | DocType: {doc_type}")
 
-        if rel == "passing_mention":
+        if decision == "pending_review":
+            print(f"⏸️ [Pending Review] Classification unvalidated/failed; queuing in {PENDING_REVIEW_FILE}")
+            save_pending_review_queue([{
+                "timestamp": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+                "source_id": paper.get("paperId") or "",
+                "title": title,
+                "doi": doi,
+                "reason": ai_result.get("error") or f"invalid_relevance:{ai_result.get('relevance')!r}",
+                "model": ai_result.get("model") or f"{LLM_PROVIDER}/{LLM_MODEL}",
+                "attempts": ai_result.get("attempts") or 1,
+            }])
+            print("-" * 40)
+            time.sleep(0.3)
+            continue
+
+        if decision == "reject":
             print(f"🚫 [Gatekeeper] Classified as passing_mention; skipping Zotero and recording in {REJECTED_CACHE_FILE}")
             rejected_records.append({
                 "timestamp": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),

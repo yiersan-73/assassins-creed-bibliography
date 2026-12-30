@@ -44,9 +44,24 @@ VALID_DOC_TYPES = {
 }
 YEAR_RE = re.compile(r"\b((?:19|20)\d{2})\b")
 EXTRA_FIELD_RE = re.compile(
-    r"^(Relevance|DocType|Citations|Retrieved|AI Summary)\s*:\s*(.*)$",
+    r"^(AC-Relevance|Relevance|Doc-Type|DocType|Citations|Retrieved|AI-Summary|AI Summary|DOI)\s*:\s*(.*)$",
     re.IGNORECASE,
 )
+DOI_URL_RE = re.compile(r"^https?://(?:dx\.)?doi\.org/(.+)$", re.IGNORECASE)
+
+
+def classify_thesis_level(thesis_type_raw: str) -> str:
+    """Classify a raw Zotero thesisType string into phd / masters / bachelor / unknown without guessing from summaries."""
+    s = normalize_ws(thesis_type_raw).lower()
+    if not s:
+        return "unknown"
+    if re.search(r"\b(ph\.?d\.?|doctor(?:al|ate)?|doktor|d\.?phil\.?|dr\.?\s*phil|dissertation|th[eè]se de doctorat|doutorado|tesis doctoral)\b|\u535a\u58eb", s):
+        return "phd"
+    if re.search(r"\b(master(?:'?s)?|m\.?a\.?|m\.?s\.?c?\.?|m\.?phil\.?|masterarbeit|magister|m[eé]moire|mestrado|disserta[cç][aã]o|tfm|fin de m[aá]ster|tesi di laurea magistrale)\b|\u7855\u58eb", s):
+        return "masters"
+    if re.search(r"\b(bachelor(?:'?s)?|b\.?a\.?|b\.?s\.?c?\.?|undergraduate|honours?|honors?|bachelorarbeit|tfg|fin de grado|tcc|trabalho de conclus[aã]o|licenciatura|monograf[ií]a)\b|\u672c\u79d1|\u5b66\u58eb", s):
+        return "bachelor"
+    return "unknown"
 
 
 def atomic_write_text(filepath: Path, content: str) -> None:
@@ -86,11 +101,12 @@ def extract_year(date_str: Any) -> Optional[int]:
 
 
 def parse_extra_metadata(extra_raw: Any) -> Dict[str, Any]:
-    """Parse Relevance, DocType, Citations, and AI Summary from Zotero Extra field."""
+    """Parse Relevance, DocType, Citations, DOI, and AI Summary from Zotero Extra field."""
     result: Dict[str, Any] = {
         "relevance": "",
         "doc_type": "",
         "citations": None,
+        "doi": "",
         "ai_summary": "",
     }
     if not extra_raw:
@@ -107,15 +123,17 @@ def parse_extra_metadata(extra_raw: Any) -> Dict[str, Any]:
             key = m.group(1).lower()
             val = m.group(2).strip()
             in_ai_summary = False
-            if key == "relevance":
+            if key in ("relevance", "ac-relevance"):
                 result["relevance"] = re.sub(r"[\s\-]+", "_", val.lower())
-            elif key == "doctype":
+            elif key in ("doctype", "doc-type"):
                 result["doc_type"] = re.sub(r"[\s_]+", "-", val.lower())
             elif key == "citations":
                 digits = re.sub(r"[^\d]", "", val)
                 if digits:
                     result["citations"] = int(digits)
-            elif key == "ai summary":
+            elif key == "doi":
+                result["doi"] = clean_doi(val)
+            elif key in ("ai summary", "ai-summary"):
                 in_ai_summary = True
                 if val:
                     ai_lines.append(val)
@@ -291,9 +309,15 @@ def sanitize_item(
     issue = normalize_ws(data.get("issue"))
     pages = normalize_ws(data.get("pages"))
 
-    doi = clean_doi(data.get("DOI"))
+    extra_meta = parse_extra_metadata(data.get("extra"))
     raw_url = normalize_ws(data.get("url"))
+    doi = clean_doi(data.get("DOI")) or extra_meta["doi"]
+    if not doi and raw_url and DOI_URL_RE.match(raw_url):
+        doi = clean_doi(raw_url)
     url = f"https://doi.org/{doi}" if doi else raw_url
+
+    thesis_type = normalize_ws(data.get("thesisType")) if item_type == "thesis" else ""
+    thesis_level = classify_thesis_level(thesis_type) if item_type == "thesis" else ""
 
     tags = sorted(
         {
@@ -304,7 +328,6 @@ def sanitize_item(
         key=str.lower,
     )
 
-    extra_meta = parse_extra_metadata(data.get("extra"))
     relevance = extra_meta["relevance"]
     if not relevance:
         if "rel:core" in tags:
@@ -357,6 +380,8 @@ def sanitize_item(
         "url": url,
         "relevance": relevance,
         "doc_type": doc_type,
+        "thesis_type": thesis_type,
+        "thesis_level": thesis_level,
         "citations": extra_meta["citations"],
         "dimensions": dims,
         "tags": tags,
@@ -385,7 +410,7 @@ def compute_stats(
         yr = it.get("year")
         if isinstance(yr, int):
             if yr >= 2024:
-                by_year_bucket["2024-2026"] += 1
+                by_year_bucket["2024+"] += 1
                 recent_2024_plus += 1
             elif yr >= 2020:
                 by_year_bucket["2020-2023"] += 1
@@ -615,9 +640,10 @@ def main(argv: Optional[List[str]] = None) -> int:
             "total_tags": len(unique_tags),
             "content_sha256": content_sha256,
             "license_note": (
-                "Bibliographic metadata is shared under CC0 1.0; curated 4D taxonomy labels "
-                "and original English AI triage summaries are shared under CC BY 4.0. "
-                "Publisher abstracts and full-text PDFs are excluded."
+                "Objective bibliographic metadata is shared under CC0 1.0; human-designed 4D "
+                "taxonomy labels are shared under CC BY 4.0; automated one-sentence English AI "
+                "triage summaries (ai_summary) are provided as-is under CC0 1.0 with no copyright "
+                "claim. Publisher abstracts and full-text PDFs are excluded."
             ),
         },
         "taxonomy_tree": taxonomy_tree,

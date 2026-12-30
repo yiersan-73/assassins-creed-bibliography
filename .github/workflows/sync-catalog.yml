@@ -33,6 +33,22 @@ jobs:
         if: github.event_name != 'push'
         run: python export_catalog.py --group-id 6777746 --skip-if-unchanged
 
+      - name: Verify snapshot consistency and offline regression suite
+        run: |
+          python - <<'PY'
+          import csv, json
+          bib = json.load(open("data/bibliography.json", encoding="utf-8"))
+          web = json.load(open("docs/data/catalog.json", encoding="utf-8"))
+          csv_keys = [r["zotero_key"] for r in csv.DictReader(open("data/bibliography.csv", encoding="utf-8"))]
+          bib_keys = [x["key"] for x in bib["items"]]
+          web_keys = [x["key"] for x in web["items"]]
+          assert bib_keys == web_keys == csv_keys, "JSON/CSV key sets diverged"
+          assert len(bib_keys) == len(set(bib_keys)), "Duplicate Zotero keys found"
+          assert bib["meta"]["total_works"] == len(bib_keys), "total_works mismatch"
+          print(f"Snapshot verified: {len(bib_keys)} unique works across JSON & CSV")
+          PY
+          python test_core.py
+
       - name: Commit updated catalog if changed
         if: github.event_name != 'push'
         run: |

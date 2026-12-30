@@ -1315,11 +1315,32 @@ def classify_and_ingest_in_chunks(candidates: List[dict], chunk_size: int = 50) 
                 work_type=work_type,
                 source_type=source_type,
             )
-            relevance = ai_result.get("relevance") or "case_study"
+            decision = core.route_classification_decision(ai_result)
+            relevance = core.normalize_relevance(ai_result.get("relevance") or "")
             doc_type = ai_result.get("doc_type", "research-article")
-            print(f"🎯 Relevance: {relevance} | DocType: {doc_type}")
+            print(f"🎯 Decision: {decision} | Relevance: {relevance or 'invalid'} | DocType: {doc_type}")
 
-            if relevance == "passing_mention":
+            if decision == "pending_review":
+                print(f"⏸️ [Pending Review] Classification unvalidated/failed; queuing in {core.PENDING_REVIEW_FILE}")
+                core.save_pending_review_queue(
+                    [
+                        {
+                            "timestamp": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+                            "source_id": paper.get("paperId") or "",
+                            "title": title,
+                            "doi": doi,
+                            "source": paper.get("sourceName", ""),
+                            "reason": ai_result.get("error") or f"invalid_relevance:{ai_result.get('relevance')!r}",
+                            "model": ai_result.get("model") or f"{core.LLM_PROVIDER}/{core.LLM_MODEL}",
+                            "attempts": ai_result.get("attempts") or 1,
+                        }
+                    ]
+                )
+                totals["pending_review"] = totals.get("pending_review", 0) + 1
+                time.sleep(0.3)
+                continue
+
+            if decision == "reject":
                 print(f"🚫 [Passing-Mention Blocked] Skipping Zotero and recording in {core.REJECTED_CACHE_FILE}")
                 rejected_records.append(
                     {

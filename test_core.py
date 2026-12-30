@@ -325,6 +325,109 @@ print("PROBE_JSON:" + json.dumps(out))
         self.assertEqual(r_hm["core"], 1)
         self.assertEqual(r_hm["pushed"], 1)
 
+    def test_08_llm_failure_and_unknown_relevance_go_to_pending_review(self):
+        """Timeout, empty object, and unknown relevance must never auto-ingest or auto-reject."""
+        self.assertEqual(core.normalize_relevance(""), "")
+        self.assertEqual(core.normalize_relevance("bogus_label"), "")
+        self.assertEqual(core.route_classification_decision({}), "pending_review")
+        self.assertEqual(core.route_classification_decision({"status": "error", "relevance": "case_study"}), "pending_review")
+        self.assertEqual(core.route_classification_decision({"status": "ok", "relevance": "weird"}), "pending_review")
+        self.assertEqual(core.route_classification_decision({"status": "ok", "relevance": "passing_mention"}), "reject")
+        self.assertEqual(core.route_classification_decision({"status": "ok", "relevance": "core"}), "accept")
+
+        # Simulate API timeout, empty JSON object, and unknown relevance through classify_with_llm
+        for side_effect in [TimeoutError("timed out"), "{}", '{"relevance": "unknown_tag"}']:
+            with (
+                mock.patch.object(
+                    core,
+                    "_call_llm_text",
+                    side_effect=side_effect if isinstance(side_effect, Exception) else None,
+                    return_value=None if isinstance(side_effect, Exception) else side_effect,
+                ),
+                mock.patch("time.sleep"),
+            ):
+                res = core.classify_with_llm("Test Paper", "Test abstract", max_retries=1)
+            self.assertEqual(res.get("status"), "error")
+            self.assertEqual(core.route_classification_decision(res), "pending_review")
+
+        # End-to-end mocked incremental run: 0 pushed, 0 rejected, 1 pending_review
+        fake_paper = {
+            "paperId": "W9990001",
+            "title": "Timeout Candidate",
+            "abstract": "Assassin's Creed historical representation study.",
+            "year": 2026,
+            "venue": "Journal of Games",
+            "authors": [{"name": "Jane Doe"}],
+            "externalIds": {"DOI": "10.9999/timeout.test"},
+            "citationCount": 0,
+            "workType": "article",
+            "sourceType": "journal",
+        }
+        push_mock = mock.MagicMock(return_value=[])
+        reject_mock = mock.MagicMock()
+        with tempfile.TemporaryDirectory() as tmpdir:
+            q_path = os.path.join(tmpdir, "pending.json")
+            with (
+                mock.patch.object(core, "classify_with_llm", return_value={"status": "error", "relevance": "", "error": "timeout"}),
+                mock.patch.object(core, "batch_push_to_zotero", push_mock),
+                mock.patch.object(core, "save_rejected_cache", reject_mock),
+                mock.patch.object(core, "PENDING_REVIEW_FILE", q_path),
+                mock.patch("time.sleep"),
+            ):
+                totals = inc.classify_and_ingest([fake_paper], chunk_size=10)
+            self.assertEqual(totals["pushed"], 0)
+            self.assertEqual(totals["rejected"], 0)
+            self.assertEqual(totals.get("pending_review"), 1)
+            push_mock.assert_not_called()
+            reject_mock.assert_not_called()
+            saved = json.loads(Path(q_path).read_text(encoding="utf-8"))
+            self.assertEqual(len(saved), 1)
+            self.assertEqual(saved[0]["doi"], "10.9999/timeout.test")
+
+    def test_09_generic_chapter_title_dedup_and_incremental_overflow(self):
+        """Different-DOI 'Introduction' chapters must not collide; 5,001-hit pagination must stay incomplete."""
+        existing_titles = {core.normalize_text("Introduction")}
+        existing_dois = {"10.5040/book-a.ch1"}
+        # Same generic title + DIFFERENT DOI -> NOT a duplicate
+        self.assertFalse(core.is_duplicate_work("introduction", "10.5040/book-b.ch1", existing_titles, existing_dois))
+        # Same DOI -> duplicate
+        self.assertTrue(core.is_duplicate_work("introduction", "10.5040/book-a.ch1", existing_titles, existing_dois))
+
+        # Simulate 5,001 results with max_pages=25, per_page=200 -> stats["complete"] must be False
+        fake_resp = mock.MagicMock()
+        fake_resp.status_code = 200
+        fake_resp.json.return_value = {"meta": {"count": 5001}, "results": [{"id": f"W{i}"} for i in range(200)]}
+        with (
+            mock.patch.object(core.openalex_session, "get", return_value=fake_resp),
+            mock.patch.object(core, "_parse_openalex_work", return_value=None),
+            mock.patch("time.sleep"),
+        ):
+            _, stats = inc.fetch_incremental_papers(
+                since_date="2026-01-01",
+                existing_titles=set(),
+                existing_dois=set(),
+                max_pages=25,
+                per_page=200,
+            )
+        self.assertFalse(stats["complete"])
+        self.assertEqual(stats["pages_scanned"], 25)
+
+    def test_10_export_catalog_thesis_level_and_extra_parsing(self):
+        """export_catalog must preserve thesisType/level, parse AI-Summary/DOI from Extra, and align CC0 license."""
+        import export_catalog as exp
+        self.assertEqual(exp.classify_thesis_level("Master's thesis (Masterarbeit)"), "masters")
+        self.assertEqual(exp.classify_thesis_level("Bachelor's thesis (Trabajo de Fin de Grado)"), "bachelor")
+        self.assertEqual(exp.classify_thesis_level("Ph.D. dissertation"), "phd")
+        self.assertEqual(exp.classify_thesis_level(""), "unknown")
+
+        extra = exp.parse_extra_metadata(
+            "DOI: 10.5040/9781350419124.ch-010\nAC-Relevance: case_study\nDoc-Type: book-chapter\nAI-Summary: Sample summary."
+        )
+        self.assertEqual(extra["doi"], "10.5040/9781350419124.ch-010")
+        self.assertEqual(extra["relevance"], "case_study")
+        self.assertEqual(extra["doc_type"], "book-chapter")
+        self.assertEqual(extra["ai_summary"], "Sample summary.")
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

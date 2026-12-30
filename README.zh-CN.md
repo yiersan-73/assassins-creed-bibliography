@@ -27,8 +27,8 @@ https://github.com/user-attachments/assets/b5f83f04-64f7-407a-84d6-b424bc2ac772
 
 | 维度 | 高频代表分类（篇数） | 目录规模 |
 | :--- | :--- | :--- |
-| **游戏作品** | `Odyssey` (`136`)、`Ezio Trilogy` (`121`)、`Origins` (`100`)、`Unity` (`90`)、`AC1` (`84`)、`AC3` (`84`) | 12 个子类 |
-| **核心议题** | `History Memory` (`151`)、`Pedagogy` (`134`)、`Authenticity` (`117`)、`Gender&Race` (`81`) | 19 个子类 |
+| **游戏作品** | `Odyssey` (`138`)、`Ezio Trilogy` (`121`)、`Origins` (`101`)、`Unity` (`90`)、`AC1` (`84`)、`AC3` (`84`) | 12 个子类 |
+| **核心议题** | `History Memory` (`152`)、`Pedagogy` (`135`)、`Authenticity` (`118`)、`Gender&Race` (`81`) | 19 个子类 |
 | **学术语种** | `English` (`402`)、`Portuguese` (`70`)、`French` (`62`)、`Spanish` (`57`)、`German` (`25`)、`Chinese` (`6`)、`Japanese` (`1`) | 11 个语种 |
 
 ### 每篇文献包含哪些字段

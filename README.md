@@ -27,8 +27,8 @@ https://github.com/user-attachments/assets/b5f83f04-64f7-407a-84d6-b424bc2ac772
 
 | Dimension | Highest-Volume Categories | Scale |
 | :--- | :--- | :--- |
-| **Installments** | `Odyssey` (`136`), `Ezio Trilogy` (`121`), `Origins` (`100`), `Unity` (`90`), `AC1` (`84`), `AC3` (`84`) | 12 folders |
-| **Research Topics** | `History Memory` (`151`), `Pedagogy` (`134`), `Authenticity` (`117`), `Gender&Race` (`81`) | 19 folders |
+| **Installments** | `Odyssey` (`138`), `Ezio Trilogy` (`121`), `Origins` (`101`), `Unity` (`90`), `AC1` (`84`), `AC3` (`84`) | 12 folders |
+| **Research Topics** | `History Memory` (`152`), `Pedagogy` (`135`), `Authenticity` (`118`), `Gender&Race` (`81`) | 19 folders |
 | **Languages** | `English` (`402`), `Portuguese` (`70`), `French` (`62`), `Spanish` (`57`), `German` (`25`), `Chinese` (`6`), `Japanese` (`1`) | 11 folders |
 
 ### What's Inside Every Record

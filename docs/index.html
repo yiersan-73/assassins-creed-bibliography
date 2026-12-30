@@ -1350,6 +1350,74 @@
       display: inline-flex;
       gap: 4px;
     }
+    .search-suggestions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin: -4px 0 12px;
+      font-size: 12px;
+    }
+    .search-suggestions[hidden] { display: none; }
+    .suggest-label {
+      font-family: var(--font-mono);
+      color: var(--muted);
+      font-size: 11px;
+      letter-spacing: 0.03em;
+    }
+    .suggest-chip {
+      border: 1px solid var(--accent-line, var(--border));
+      background: var(--surface);
+      color: var(--text);
+      padding: 3px 9px;
+      font-size: 12px;
+      cursor: pointer;
+      border-radius: 2px;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .suggest-chip:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .suggest-chip.is-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .reading-list-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+      border: 1px solid var(--accent);
+      background: var(--surface);
+      border-radius: 2px;
+      font-size: 12px;
+    }
+    .reading-list-bar[hidden] { display: none; }
+    .reading-list-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-mono);
+      font-weight: 600;
+    }
+    .reading-list-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .btn-saved {
+      border-color: var(--accent) !important;
+      color: var(--accent) !important;
+      font-weight: 600;
+    }
+    .empty-hint-btn {
+      margin-top: 10px;
+    }
 
   </style>
 </head>
@@ -1464,6 +1532,7 @@
           <input class="search-input" id="search-input" type="search" placeholder="Search title, author, journal/venue, DOI, tags, or AI summary...">
           <span class="search-kbd" aria-hidden="true">/</span>
         </div>
+        <div class="search-suggestions" id="search-suggestions" hidden></div>
 
         <div class="toolbar">
           <div class="toolbar-left" id="result-count">Loading catalog...</div>
@@ -1474,12 +1543,14 @@
               <option value="cite_desc">Citations (High to Low)</option>
               <option value="title_asc">Title (A-Z)</option>
             </select>
+            <button class="btn btn-sm btn-mono" id="btn-share-filter" type="button">Share Link</button>
             <button class="btn btn-sm btn-mono" id="btn-export-bib" type="button">Export .bib</button>
             <button class="btn btn-sm btn-mono" id="btn-export-csv" type="button">Export .csv</button>
           </div>
         </div>
 
         <div class="active-filters" id="active-filters"></div>
+        <div class="reading-list-bar" id="reading-list-bar" hidden></div>
         <div class="cards" id="cards-container"></div>
         <div class="pagination" id="pagination"></div>
       </main>
@@ -1536,28 +1607,44 @@
         relTitle: "Relevance",
         yearTitle: "Year Window",
         doctypeTitle: "Document Type",
-        searchPh: "Search title, author, journal/venue, DOI, tags, or AI summary...",
-        exportBib: "Export .bib",
-        exportCsv: "Export .csv",
+        searchPh: "Search title, author, DOI, Zotero ID, or keywords (e.g. Unity authenticity)...",
+        shareFilter: "Share Link",
+        shareCopied: (snap, ver) => `Filter link copied! (Snapshot ${snap}, Zotero v${ver})`,
+        exportBib: "Export Matched .bib",
+        exportCsv: "Export Matched .csv",
         statWorks: "Curated Works",
         statCols: "4D Subcollections",
         statLangs: "Languages",
-        statRecent: "2024–2026 Works",
+        statRecent: "2024+ Works",
         statVer: "Zotero Snapshot",
         all: "All",
         core: "Core Study",
         case_study: "Case Study",
-        y24: "2024–2026",
+        y24: "2024+",
         y20: "2020–2023",
         y19: "≤ 2019",
         showing: (a, b, c) => `SHOWING <strong>${a}–${b}</strong> / <strong>${c}</strong> WORKS`,
         zero: "NO MATCHING RECORDS // Try clearing a filter or broadening your query.",
+        removeQuotesHint: (plain) => `Try without quotes: ${plain}`,
         aiPrefix: "AI TRIAGE //",
         aiNote: "Automated screening note (CC0 / as-is) — verify against original full text before citing.",
-        copyApa: "APA 7th",
-        copyGb: "GB/T 7714",
+        copyApa: "APA (Preview)",
+        copyGb: "GB/T (Preview)",
         copyBib: "BibTeX",
-        openSrc: "Open Source ↗",
+        citePreviewTip: "Citation preview — verify against Zotero or the original publication before submitting.",
+        openSrc: "Source Link ↗",
+        openDoi: "Open DOI ↗",
+        openIndex: "Index Record ↗",
+        addList: "+ List",
+        inList: "✓ Saved",
+        readingListLabel: (n) => `READING LIST: ${n} SELECTED`,
+        onlySelected: "View Selected Only",
+        showAllMatched: "Back to All Matched",
+        exportSelBib: (n) => `Export Selected ${n} (.bib)`,
+        exportSelCsv: (n) => `Export Selected ${n} (.csv)`,
+        clearList: "Clear List",
+        suggestPrefix: "FILTER SUGGESTIONS //",
+        applyAllSuggest: (n) => `Apply all (${n} works)`,
         reportBtn: "Report",
         copied: "Copied to clipboard!",
         exported: "Filtered export downloaded!",
@@ -1605,28 +1692,44 @@
         relTitle: "关联度 (Relevance)",
         yearTitle: "发表年份窗口",
         doctypeTitle: "文献类型",
-        searchPh: "检索标题、作者、期刊/出版社、DOI、标签或英文 AI 速读摘要...",
-        exportBib: "导出 .bib",
-        exportCsv: "导出 .csv",
+        searchPh: "检索标题、作者、DOI、条目编号，或多词组合（如 Unity authenticity / 大革命 真实性）...",
+        shareFilter: "分享筛选链接",
+        shareCopied: (snap, ver) => `已复制当前筛选链接（快照 ${snap} · Zotero v${ver}）`,
+        exportBib: "导出匹配 .bib",
+        exportCsv: "导出匹配 .csv",
         statWorks: "精选文献",
         statCols: "四维类目",
         statLangs: "学术语种",
-        statRecent: "2024–2026 前沿",
+        statRecent: "2024 年起文献",
         statVer: "Zotero 版本",
         all: "全部",
         core: "核心专论 (Core)",
         case_study: "案例研究 (Case Study)",
-        y24: "2024–2026",
+        y24: "2024 年起",
         y20: "2020–2023",
         y19: "2019 及以前",
         showing: (a, b, c) => `当前显示 <strong>${a}–${b}</strong> / 共匹配 <strong>${c}</strong> 篇`,
         zero: "NO MATCHING RECORDS // 未找到符合当前条件的文献，请尝试放宽筛选或重置。",
+        removeQuotesHint: (plain) => `尝试取消引号搜索：${plain}`,
         aiPrefix: "AI 速读 //",
         aiNote: "仅供快速初筛（CC0 / 按现状提供），正式论文引用前请务必核对原文全文。",
-        copyApa: "APA 7th",
-        copyGb: "GB/T 7714",
+        copyApa: "APA 预览",
+        copyGb: "GB/T 预览",
         copyBib: "BibTeX",
-        openSrc: "原文 / DOI ↗",
+        citePreviewTip: "引用预览 — 正式投稿前建议对照原文或 Zotero 标准样式核对。",
+        openSrc: "访问来源 ↗",
+        openDoi: "打开 DOI ↗",
+        openIndex: "查看索引记录 ↗",
+        addList: "+ 选读",
+        inList: "✓ 已选读",
+        readingListLabel: (n) => `选读清单：已选 ${n} 篇`,
+        onlySelected: "仅看已选",
+        showAllMatched: "返回全部匹配",
+        exportSelBib: (n) => `导出选中 ${n} 篇 (.bib)`,
+        exportSelCsv: (n) => `导出选中 ${n} 篇 (.csv)`,
+        clearList: "清空清单",
+        suggestPrefix: "分类快捷建议 //",
+        applyAllSuggest: (n) => `一键应用全部 (${n} 篇)`,
         reportBtn: "纠错",
         copied: "已复制到剪贴板",
         exported: "已导出当前筛选结果",
@@ -1673,6 +1776,46 @@
       book: "Monograph"
     };
 
+    function loadReadingList() {
+      try {
+        const raw = JSON.parse(localStorage.getItem("ac_bib_reading_list") || "[]");
+        return new Set(Array.isArray(raw) ? raw.filter((k) => typeof k === "string" && k.trim()) : []);
+      } catch (_) {
+        return new Set();
+      }
+    }
+
+    function persistReadingList() {
+      try {
+        localStorage.setItem("ac_bib_reading_list", JSON.stringify([...state.readingList]));
+      } catch (_) {}
+    }
+
+    const ALIAS_RULES = [
+      { dim: "Games", sub: "Unity", patterns: ["大革命", "unity"] },
+      { dim: "Games", sub: "Odyssey", patterns: ["奥德赛", "odyssey"] },
+      { dim: "Games", sub: "Origins", patterns: ["起源", "origins"] },
+      { dim: "Games", sub: "Valhalla", patterns: ["英灵殿", "valhalla"] },
+      { dim: "Games", sub: "Black Flag", patterns: ["黑旗", "black flag"] },
+      { dim: "Games", sub: "Syndicate", patterns: ["枭雄", "syndicate"] },
+      { dim: "Games", sub: "Mirage", patterns: ["幻景", "mirage"] },
+      { dim: "Games", sub: "Shadows", patterns: ["影", "shadows"] },
+      { dim: "Games", sub: "Ezio Trilogy", patterns: ["艾吉奥", "ezio"] },
+      { dim: "Games", sub: "AC1", patterns: ["刺客信条1", "一代", "ac1"] },
+      { dim: "Games", sub: "AC3", patterns: ["刺客信条3", "三代", "ac3"] },
+      { dim: "Topics", sub: "Authenticity", patterns: ["真实性", "历史还原", "考据", "authenticity"] },
+      { dim: "Topics", sub: "Game-Based Learning & Pedagogy", patterns: ["教学", "教育", "pedagogy", "discovery tour"] },
+      { dim: "Topics", sub: "Virtual Tourism", patterns: ["虚拟旅游", "旅游", "tourism"] },
+      { dim: "Topics", sub: "History Memory", patterns: ["历史记忆", "集体记忆"] },
+      { dim: "Topics", sub: "Mythology & Classical Reception", patterns: ["神话", "古典接受", "mythology"] },
+      { dim: "Topics", sub: "Gender&Race", patterns: ["性别", "种族", "女性"] },
+      { dim: "Topics", sub: "Archaeogaming", patterns: ["考古", "archaeogaming"] },
+      { dim: "Subjects", sub: "Heritage", patterns: ["文化遗产", "遗产", "heritage"] },
+      { dim: "Subjects", sub: "Religious Studies", patterns: ["宗教", "神学"] },
+      { dim: "Subjects", sub: "Architecture", patterns: ["建筑", "architecture"] },
+      { dim: "Subjects", sub: "Narrative", patterns: ["叙事", "narrative"] }
+    ];
+
     const state = {
       catalog: null,
       lang: localStorage.getItem("ac_bib_lang") || (navigator.language && navigator.language.startsWith("zh") ? "zh" : "en"),
@@ -1686,6 +1829,8 @@
       page: 1,
       pageSize: 25,
       filtered: [],
+      readingList: loadReadingList(),
+      onlyReadingList: false,
       activeReportItem: null
     };
 
@@ -1915,25 +2060,42 @@
     }
 
     function buildBibtex(it) {
-      const typeMap = {
-        journalArticle: "article",
-        thesis: "phdthesis",
-        bookSection: "incollection",
-        conferencePaper: "inproceedings",
-        book: "book"
-      };
-      const btype = typeMap[it.item_type] || "misc";
-      const firstLast = (it.authors && it.authors[0] && (it.authors[0].last || it.authors[0].name) || "work")
-        .toLowerCase().replace(/[^a-z0-9]/g, "");
+      let btype = "misc";
+      if (it.item_type === "journalArticle") btype = "article";
+      else if (it.item_type === "bookSection") btype = "incollection";
+      else if (it.item_type === "conferencePaper") btype = "inproceedings";
+      else if (it.item_type === "book") btype = "book";
+      else if (it.item_type === "thesis") {
+        if (it.thesis_level === "phd") btype = "phdthesis";
+        else if (it.thesis_level === "masters") btype = "mastersthesis";
+        else btype = "misc";
+      }
+
+      const firstCreator = (it.authors && it.authors[0]) || (it.editors && it.editors[0]);
+      const firstLast = (firstCreator && (firstCreator.last || firstCreator.name) || "work")
+        .toLowerCase().replace(/[^a-z0-9]/g, "") || "work";
       const citeKey = `${firstLast}_${it.year || "nd"}_${it.key.toLowerCase()}`;
-      const auth = (it.authors || []).map((a) => a.name || `${a.last || ""}, ${a.first || ""}`.replace(/^,\s*/, "")).join(" and ");
+      const fmtCreators = (list) => (list || []).map((a) => a.name || `${a.last || ""}, ${a.first || ""}`.replace(/^,\s*/, "")).filter(Boolean).join(" and ");
+      const auth = fmtCreators(it.authors);
+      const ed = fmtCreators(it.editors);
       const lines = [`@${btype}{${citeKey},`, `  title = {${it.title}},`];
       if (auth) lines.push(`  author = {${auth}},`);
+      if (ed && (it.item_type === "bookSection" || it.item_type === "book" || it.item_type === "conferencePaper")) {
+        lines.push(`  editor = {${ed}},`);
+      }
       if (it.year) lines.push(`  year = {${it.year}},`);
       if (it.item_type === "journalArticle" && it.venue) lines.push(`  journal = {${it.venue}},`);
       else if (it.item_type === "bookSection" && it.venue) lines.push(`  booktitle = {${it.venue}},`);
       else if (it.item_type === "conferencePaper" && it.venue) lines.push(`  booktitle = {${it.venue}},`);
-      else if (it.item_type === "thesis" && it.venue) lines.push(`  school = {${it.venue}},`);
+      else if (it.item_type === "thesis") {
+        if (btype === "misc") {
+          if (it.venue) lines.push(`  howpublished = {${it.venue}},`);
+          lines.push(`  type = {${it.thesis_type || "Thesis (degree level unverified)"}},`);
+        } else {
+          if (it.venue) lines.push(`  school = {${it.venue}},`);
+          if (it.thesis_type) lines.push(`  type = {${it.thesis_type}},`);
+        }
+      }
       if (it.publisher) lines.push(`  publisher = {${it.publisher}},`);
       if (it.volume) lines.push(`  volume = {${it.volume}},`);
       if (it.issue) lines.push(`  number = {${it.issue}},`);
@@ -1945,15 +2107,95 @@
       return lines.join("\n");
     }
 
-    function matchesFilters(it, omitDim) {
-      if (state.query) {
-        if (!it._searchBlob.includes(state.query)) return false;
+    function normalizeSearchInput(raw) {
+      return String(raw || "")
+        .replace(/[\u201c\u201d]/g, '"')
+        .replace(/[\u2018\u2019]/g, "'")
+        .replace(/\s+/g, " ")
+        .trim()
+        .toLowerCase();
+    }
+
+    function parseSearchQuery(rawQuery) {
+      const q = normalizeSearchInput(rawQuery);
+      if (!q) return { mode: "empty", phrases: [], terms: [], raw: "" };
+
+      const keyMatch = q.match(/^(?:id:)?([a-z0-9]{8})$/i);
+      if (keyMatch) {
+        return { mode: "key_or_text", key: keyMatch[1].toLowerCase(), phrases: [], terms: [q], raw: q };
       }
+
+      const doiMatch = q.match(/(?:https?:\/\/(?:dx\.)?doi\.org\/)?(10\.\d{4,9}\/[^\s"']+)/i);
+      if (doiMatch && q.replace(doiMatch[0], "").trim() === "") {
+        return { mode: "doi", doi: doiMatch[1].replace(/[.,;]+$/, "").toLowerCase(), phrases: [], terms: [], raw: q };
+      }
+
+      const phrases = [];
+      let rest = q.replace(/"([^"]+)"/g, (_, p) => {
+        const cleanP = p.trim();
+        if (cleanP) phrases.push(cleanP);
+        return " ";
+      });
+      const terms = rest.split(/\s+/).map((t) => t.trim()).filter(Boolean);
+      return { mode: "terms", phrases, terms, raw: q, hasQuotes: phrases.length > 0 };
+    }
+
+    function matchesParsedQuery(it, parsed) {
+      if (parsed.mode === "empty") return true;
+      if (parsed.mode === "doi") {
+        const itemDoi = (it.doi || "").toLowerCase();
+        const itemUrl = (it.url || "").toLowerCase();
+        return itemDoi === parsed.doi || itemUrl.includes(parsed.doi);
+      }
+      if (parsed.mode === "key_or_text") {
+        if ((it.key || "").toLowerCase() === parsed.key) return true;
+        return it._searchBlob.includes(parsed.key);
+      }
+      for (const ph of parsed.phrases) {
+        if (!it._searchBlob.includes(ph)) return false;
+      }
+      for (const term of parsed.terms) {
+        if (!it._searchBlob.includes(term)) return false;
+      }
+      return true;
+    }
+
+    function detectAliasSuggestions(rawQuery) {
+      const q = normalizeSearchInput(rawQuery);
+      if (!q || !state.catalog) return [];
+      const tree = state.catalog.taxonomy_tree || {};
+      const found = [];
+      const seen = new Set();
+      for (const rule of ALIAS_RULES) {
+        if (!tree[rule.dim] || !tree[rule.dim].includes(rule.sub)) continue;
+        if (state.dims[rule.dim] && state.dims[rule.dim].has(rule.sub)) continue;
+        for (const pat of rule.patterns) {
+          const isAscii = /^[a-z0-9 ]+$/.test(pat);
+          const matched = isAscii
+            ? new RegExp(`(?:^|\\s)${pat.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?:\\s|$)`).test(q)
+            : q.includes(pat);
+          if (matched) {
+            const id = `${rule.dim}::${rule.sub}`;
+            if (!seen.has(id)) {
+              seen.add(id);
+              found.push({ dim: rule.dim, sub: rule.sub, matchedPat: pat });
+            }
+            break;
+          }
+        }
+      }
+      return found;
+    }
+
+    function matchesFilters(it, omitDim, parsedQueryOverride) {
+      if (state.onlyReadingList && !state.readingList.has(it.key)) return false;
+      const parsed = parsedQueryOverride || parseSearchQuery(state.query);
+      if (!matchesParsedQuery(it, parsed)) return false;
       if (state.relevance && it.relevance !== state.relevance) return false;
       if (state.docType && it.doc_type !== state.docType) return false;
       if (state.yearWindow) {
         const y = it.year || 0;
-        if (state.yearWindow === "2024-2026" && y < 2024) return false;
+        if ((state.yearWindow === "2024+" || state.yearWindow === "2024-2026") && y < 2024) return false;
         if (state.yearWindow === "2020-2023" && (y < 2020 || y > 2023)) return false;
         if (state.yearWindow === "<=2019" && (y === 0 || y > 2019)) return false;
       }
@@ -1969,8 +2211,65 @@
       return true;
     }
 
+    const DIM_URL_KEYS = { Games: "g", Subjects: "s", Topics: "t", Languages: "l" };
+
+    function readUrlState() {
+      try {
+        const p = new URLSearchParams(window.location.search);
+        if (p.has("q")) {
+          state.query = normalizeSearchInput(p.get("q"));
+          document.getElementById("search-input").value = p.get("q") || "";
+        }
+        if (p.get("rel")) state.relevance = p.get("rel");
+        if (p.get("year")) {
+          const yw = p.get("year");
+          state.yearWindow = yw === "2024-2026" ? "2024+" : yw;
+        }
+        if (p.get("dt")) state.docType = p.get("dt");
+        if (p.get("sort")) {
+          const s = p.get("sort");
+          if (["year_desc", "year_asc", "cite_desc", "title_asc"].includes(s)) {
+            state.sort = s;
+            document.getElementById("sort-select").value = s;
+          }
+        }
+        if (p.get("page") && Number(p.get("page")) > 0) state.page = Number(p.get("page"));
+        for (const [dim, param] of Object.entries(DIM_URL_KEYS)) {
+          const vals = p.getAll(param).flatMap((v) => v.split("|")).map((v) => v.trim()).filter(Boolean);
+          if (vals.length) state.dims[dim] = new Set(vals);
+        }
+      } catch (_) {}
+    }
+
+    function buildShareUrl() {
+      const u = new URL(window.location.href);
+      const p = new URLSearchParams();
+      if (state.query) p.set("q", state.query);
+      if (state.relevance) p.set("rel", state.relevance);
+      if (state.yearWindow) p.set("year", state.yearWindow);
+      if (state.docType) p.set("dt", state.docType);
+      if (state.sort && state.sort !== "year_desc") p.set("sort", state.sort);
+      if (state.page > 1) p.set("page", String(state.page));
+      for (const [dim, param] of Object.entries(DIM_URL_KEYS)) {
+        const set = state.dims[dim];
+        if (set && set.size) p.set(param, [...set].join("|"));
+      }
+      u.search = p.toString();
+      return u.toString();
+    }
+
+    function syncUrlState() {
+      try {
+        const nextUrl = buildShareUrl();
+        if (nextUrl !== window.location.href) {
+          window.history.replaceState(null, "", nextUrl);
+        }
+      } catch (_) {}
+    }
+
     function applyFiltersAndSort() {
-      const res = state.catalog.items.filter((it) => matchesFilters(it, null));
+      const parsed = parseSearchQuery(state.query);
+      const res = state.catalog.items.filter((it) => matchesFilters(it, null, parsed));
       if (state.sort === "year_desc") res.sort((a, b) => (b.year || 0) - (a.year || 0) || a.title.localeCompare(b.title));
       else if (state.sort === "year_asc") res.sort((a, b) => (a.year || 9999) - (b.year || 9999) || a.title.localeCompare(b.title));
       else if (state.sort === "cite_desc") res.sort((a, b) => (b.citations || 0) - (a.citations || 0) || (b.year || 0) - (a.year || 0));
@@ -1978,6 +2277,7 @@
       state.filtered = res;
       const totalPages = Math.max(1, Math.ceil(res.length / state.pageSize));
       if (state.page > totalPages) state.page = 1;
+      syncUrlState();
       renderAll();
     }
 
@@ -2011,6 +2311,7 @@
       document.getElementById("ui-year-title").textContent = t.yearTitle;
       document.getElementById("ui-doctype-title").textContent = t.doctypeTitle;
       document.getElementById("search-input").placeholder = t.searchPh;
+      document.getElementById("btn-share-filter").textContent = t.shareFilter;
       document.getElementById("btn-export-bib").textContent = t.exportBib;
       document.getElementById("btn-export-csv").textContent = t.exportCsv;
       const opts = document.getElementById("sort-select").options;
@@ -2065,7 +2366,7 @@
         `<button type="button" class="chip ${state.relevance === val ? "active" : ""}" data-rel="${escapeHtml(val)}">${escapeHtml(lbl)}</button>`
       ).join("");
 
-      const yrOpts = [["", t.all], ["2024-2026", t.y24], ["2020-2023", t.y20], ["<=2019", t.y19]];
+      const yrOpts = [["", t.all], ["2024+", t.y24], ["2020-2023", t.y20], ["<=2019", t.y19]];
       document.getElementById("year-chips").innerHTML = yrOpts.map(([val, lbl]) =>
         `<button type="button" class="chip ${state.yearWindow === val ? "active" : ""}" data-year="${escapeHtml(val)}">${escapeHtml(lbl)}</button>`
       ).join("");
@@ -2128,6 +2429,67 @@
       document.getElementById("active-filters").innerHTML = pills.join("");
     }
 
+    function renderSearchSuggestions() {
+      const box = document.getElementById("search-suggestions");
+      if (!box) return;
+      const suggestions = detectAliasSuggestions(state.query);
+      if (!suggestions.length) {
+        box.hidden = true;
+        box.innerHTML = "";
+        return;
+      }
+      const t = I18N[state.lang];
+      const chips = suggestions.map((sg) =>
+        `<button type="button" class="suggest-chip" data-sg-dim="${escapeHtml(sg.dim)}" data-sg-sub="${escapeHtml(sg.sub)}" data-sg-pat="${escapeHtml(sg.matchedPat)}">+ ${escapeHtml(sg.dim)} · ${escapeHtml(sg.sub)}</button>`
+      );
+      if (suggestions.length >= 2) {
+        const previewCount = state.catalog.items.filter((it) =>
+          suggestions.every((sg) => ((it.dimensions && it.dimensions[sg.dim]) || []).includes(sg.sub))
+        ).length;
+        chips.unshift(`<button type="button" class="suggest-chip is-primary" data-sg-all="1">${escapeHtml(t.applyAllSuggest(previewCount))}</button>`);
+      }
+      box.innerHTML = `<span class="suggest-label">${escapeHtml(t.suggestPrefix)}</span>${chips.join("")}`;
+      box.hidden = false;
+    }
+
+    function renderReadingListBar() {
+      const bar = document.getElementById("reading-list-bar");
+      if (!bar || !state.catalog) return;
+      const validKeys = new Set(state.catalog.items.map((it) => it.key));
+      let pruned = false;
+      for (const k of [...state.readingList]) {
+        if (!validKeys.has(k)) { state.readingList.delete(k); pruned = true; }
+      }
+      if (pruned) persistReadingList();
+
+      const n = state.readingList.size;
+      if (n === 0) {
+        state.onlyReadingList = false;
+        bar.hidden = true;
+        bar.innerHTML = "";
+        return;
+      }
+      const t = I18N[state.lang];
+      bar.innerHTML = `
+        <div class="reading-list-left">
+          <span>${escapeHtml(t.readingListLabel(n))}</span>
+        </div>
+        <div class="reading-list-actions">
+          <button type="button" class="btn btn-sm ${state.onlyReadingList ? "btn-primary" : ""}" id="btn-toggle-only-list">${escapeHtml(state.onlyReadingList ? t.showAllMatched : t.onlySelected)}</button>
+          <button type="button" class="btn btn-sm btn-mono" id="btn-export-sel-bib">${escapeHtml(t.exportSelBib(n))}</button>
+          <button type="button" class="btn btn-sm btn-mono" id="btn-export-sel-csv">${escapeHtml(t.exportSelCsv(n))}</button>
+          <button type="button" class="btn btn-sm" id="btn-clear-list">${escapeHtml(t.clearList)}</button>
+        </div>
+      `;
+      bar.hidden = false;
+    }
+
+    function getSourceButtonLabel(it, href, t) {
+      if (it.doi || /^https?:\/\/(?:dx\.)?doi\.org\//i.test(href)) return t.openDoi;
+      if (/openalex\.org\//i.test(href)) return t.openIndex;
+      return t.openSrc;
+    }
+
     function renderCards() {
       const t = I18N[state.lang];
       const total = state.filtered.length;
@@ -2137,7 +2499,12 @@
 
       const container = document.getElementById("cards-container");
       if (!total) {
-        container.innerHTML = `<div class="empty-state">${escapeHtml(t.zero)}</div>`;
+        const parsed = parseSearchQuery(state.query);
+        const unquoted = parsed.hasQuotes ? state.query.replace(/"/g, "").trim() : "";
+        const quoteHintHtml = unquoted
+          ? `<div><button type="button" class="btn btn-sm empty-hint-btn" id="btn-remove-quotes" data-plain="${escapeHtml(unquoted)}">${escapeHtml(t.removeQuotesHint(unquoted))}</button></div>`
+          : "";
+        container.innerHTML = `<div class="empty-state">${escapeHtml(t.zero)}${quoteHintHtml}</div>`;
         document.getElementById("pagination").innerHTML = "";
         return;
       }
@@ -2157,7 +2524,7 @@
         const keyBadge = it.key ? `<span class="badge-key">ID:${escapeHtml(it.key)}</span>` : "";
 
         const bibBits = [
-          it.author_display,
+          it.author_display || (it.editor_display ? `Ed. ${it.editor_display}` : ""),
           it.venue,
           [it.volume ? `Vol. ${it.volume}` : "", it.issue ? `No. ${it.issue}` : "", it.pages ? `pp. ${it.pages}` : ""].filter(Boolean).join(", ")
         ].filter(Boolean).join(" · ");
@@ -2174,9 +2541,11 @@
           : "";
 
         const href = it.url || (it.doi ? `https://doi.org/${it.doi}` : "");
+        const srcLabel = href ? getSourceButtonLabel(it, href, t) : "";
         const titleHtml = href
           ? `<a href="${escapeHtml(href)}" target="_blank" rel="noopener">${escapeHtml(it.title)}</a>`
           : escapeHtml(it.title);
+        const isSaved = state.readingList.has(it.key);
 
         return `
           <article class="card ${cardMod}">
@@ -2186,10 +2555,11 @@
             ${summaryHtml}
             <div class="card-tags">${dimPills.join("")}</div>
             <div class="card-actions">
-              <button type="button" class="btn btn-sm" data-copy="apa" data-idx="${globalIdx}">${escapeHtml(t.copyApa)}</button>
-              <button type="button" class="btn btn-sm" data-copy="gb" data-idx="${globalIdx}">${escapeHtml(t.copyGb)}</button>
+              <button type="button" class="btn btn-sm ${isSaved ? "btn-saved" : ""}" data-toggle-save="${escapeHtml(it.key)}">${escapeHtml(isSaved ? t.inList : t.addList)}</button>
+              <button type="button" class="btn btn-sm" data-copy="apa" data-idx="${globalIdx}" title="${escapeHtml(t.citePreviewTip)}">${escapeHtml(t.copyApa)}</button>
+              <button type="button" class="btn btn-sm" data-copy="gb" data-idx="${globalIdx}" title="${escapeHtml(t.citePreviewTip)}">${escapeHtml(t.copyGb)}</button>
               <button type="button" class="btn btn-sm" data-copy="bib" data-idx="${globalIdx}">${escapeHtml(t.copyBib)}</button>
-              ${href ? `<a class="btn btn-sm" href="${escapeHtml(href)}" target="_blank" rel="noopener" data-open-src="1">${escapeHtml(t.openSrc)}</a>` : ""}
+              ${href ? `<a class="btn btn-sm" href="${escapeHtml(href)}" target="_blank" rel="noopener" data-open-src="1">${escapeHtml(srcLabel)}</a>` : ""}
               <button type="button" class="btn btn-sm btn-report" data-report="${globalIdx}">${escapeHtml(t.reportBtn)}</button>
             </div>
           </article>
@@ -2212,6 +2582,8 @@
       renderStats();
       renderFacetControls();
       renderActivePills();
+      renderSearchSuggestions();
+      renderReadingListBar();
       renderCards();
     }
 
@@ -2227,28 +2599,47 @@
       showToast(I18N[state.lang].exported);
     }
 
-    function exportFilteredCsv() {
-      trackEvent("export-csv", "Export Filtered CSV");
+    function exportItemsCsv(items, filename) {
       const dims = Object.keys(state.catalog.taxonomy_tree || {});
       const esc = (v) => `"${String(v ?? "").replace(/"/g, '""')}"`;
-      const header = ["zotero_key", "item_type", "title", "authors", "year", "venue", "doi", "url", "relevance", "doc_type", ...dims, "ai_summary"];
+      const header = ["zotero_key", "item_type", "title", "authors", "editors", "year", "venue", "doi", "url", "relevance", "doc_type", "thesis_type", ...dims, "ai_summary"];
       const rows = [header.map(esc).join(",")];
-      state.filtered.forEach((it) => {
+      items.forEach((it) => {
         const d = it.dimensions || {};
         rows.push([
-          it.key, it.item_type, it.title, it.author_display, it.year ?? "", it.venue,
-          it.doi, it.url, it.relevance, it.doc_type,
+          it.key, it.item_type, it.title, it.author_display, it.editor_display || "", it.year ?? "", it.venue,
+          it.doi, it.url, it.relevance, it.doc_type, it.thesis_type || "",
           ...dims.map((k) => (d[k] || []).join("; ")),
           it.ai_summary
         ].map(esc).join(","));
       });
-      downloadFile("filtered_bibliography.csv", "\uFEFF" + rows.join("\n"), "text/csv;charset=utf-8;");
+      downloadFile(filename, "\uFEFF" + rows.join("\n"), "text/csv;charset=utf-8;");
+    }
+
+    function exportFilteredCsv() {
+      trackEvent("export-csv", "Export Filtered CSV");
+      exportItemsCsv(state.filtered, "filtered_bibliography.csv");
     }
 
     function exportFilteredBib() {
       trackEvent("export-bib", "Export Filtered BibTeX");
       const content = state.filtered.map(buildBibtex).join("\n\n");
       downloadFile("filtered_bibliography.bib", content, "application/x-bibtex;charset=utf-8;");
+    }
+
+    function getSelectedReadingItems() {
+      return state.catalog.items.filter((it) => state.readingList.has(it.key));
+    }
+
+    function exportSelectedBib() {
+      trackEvent("export-selected-bib", "Export Reading List BibTeX");
+      const items = getSelectedReadingItems();
+      downloadFile("selected_reading_list.bib", items.map(buildBibtex).join("\n\n"), "application/x-bibtex;charset=utf-8;");
+    }
+
+    function exportSelectedCsv() {
+      trackEvent("export-selected-csv", "Export Reading List CSV");
+      exportItemsCsv(getSelectedReadingItems(), "selected_reading_list.csv");
     }
 
     async function copyText(txt, toastMsg) {
@@ -2393,7 +2784,75 @@
         state.page = 1;
         applyFiltersAndSort();
       });
+      document.getElementById("btn-share-filter").addEventListener("click", () => {
+        const m = (state.catalog && state.catalog.meta) || {};
+        const snap = (m.generated_at || "").slice(0, 10) || "latest";
+        const ver = m.zotero_library_version || "?";
+        copyText(buildShareUrl(), I18N[state.lang].shareCopied(snap, ver));
+        trackEvent("share-filter-url");
+      });
+      document.getElementById("search-suggestions").addEventListener("click", (e) => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        const suggestions = detectAliasSuggestions(state.query);
+        if (btn.dataset.sgAll === "1") {
+          let nextQ = normalizeSearchInput(state.query);
+          suggestions.forEach((sg) => {
+            if (!state.dims[sg.dim]) state.dims[sg.dim] = new Set();
+            state.dims[sg.dim].add(sg.sub);
+            nextQ = nextQ.replace(new RegExp(sg.matchedPat.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "ig"), " ");
+          });
+          state.query = normalizeSearchInput(nextQ);
+          document.getElementById("search-input").value = state.query;
+        } else if (btn.dataset.sgDim) {
+          if (!state.dims[btn.dataset.sgDim]) state.dims[btn.dataset.sgDim] = new Set();
+          state.dims[btn.dataset.sgDim].add(btn.dataset.sgSub);
+          const pat = btn.dataset.sgPat || "";
+          if (pat) {
+            state.query = normalizeSearchInput(state.query.replace(new RegExp(pat.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "ig"), " "));
+            document.getElementById("search-input").value = state.query;
+          }
+        }
+        state.page = 1;
+        applyFiltersAndSort();
+      });
+      document.getElementById("reading-list-bar").addEventListener("click", (e) => {
+        if (e.target.closest("#btn-toggle-only-list")) {
+          state.onlyReadingList = !state.onlyReadingList;
+          state.page = 1;
+          applyFiltersAndSort();
+        } else if (e.target.closest("#btn-export-sel-bib")) {
+          exportSelectedBib();
+        } else if (e.target.closest("#btn-export-sel-csv")) {
+          exportSelectedCsv();
+        } else if (e.target.closest("#btn-clear-list")) {
+          state.readingList.clear();
+          state.onlyReadingList = false;
+          persistReadingList();
+          state.page = 1;
+          applyFiltersAndSort();
+        }
+      });
       document.getElementById("cards-container").addEventListener("click", (e) => {
+        const rmQ = e.target.closest("#btn-remove-quotes");
+        if (rmQ) {
+          const plain = rmQ.dataset.plain || "";
+          state.query = normalizeSearchInput(plain);
+          document.getElementById("search-input").value = plain;
+          state.page = 1;
+          applyFiltersAndSort();
+          return;
+        }
+        const saveBtn = e.target.closest("[data-toggle-save]");
+        if (saveBtn) {
+          const k = saveBtn.dataset.toggleSave;
+          if (state.readingList.has(k)) state.readingList.delete(k);
+          else state.readingList.add(k);
+          persistReadingList();
+          if (state.onlyReadingList) applyFiltersAndSort();
+          else { renderReadingListBar(); renderCards(); }
+          return;
+        }
         const tagBtn = e.target.closest("[data-quick-dim]");
         if (tagBtn) {
           toggleDimOption(tagBtn.dataset.quickDim, tagBtn.dataset.quickSub);
@@ -2853,11 +3312,20 @@
         document.getElementById("lm-desc").textContent = isZh ? lm.descZh : lm.descEn;
         document.getElementById("lm-credit").textContent = lm.credit;
 
-        const gameCount = (state.catalog && state.catalog.stats && state.catalog.stats.dimensions && state.catalog.stats.dimensions.Games && state.catalog.stats.dimensions.Games[lm.game]) || 0;
+        const totalGameCount = (state.catalog && state.catalog.stats && state.catalog.stats.dimensions && state.catalog.stats.dimensions.Games && state.catalog.stats.dimensions.Games[lm.game]) || 0;
+        const matchedGameCount = state.catalog
+          ? state.catalog.items.filter((it) => ((it.dimensions && it.dimensions.Games) || []).includes(lm.game) && matchesFilters(it, "Games")).length
+          : totalGameCount;
         const filterBtn = document.getElementById("lm-filter-btn");
-        filterBtn.textContent = isZh
-          ? `筛选《${lm.game}》文献 (${gameCount} 篇) →`
-          : `Filter ${lm.game} Works (${gameCount}) →`;
+        if (matchedGameCount !== totalGameCount) {
+          filterBtn.textContent = isZh
+            ? `筛选《${lm.game}》(当前条件 ${matchedGameCount} / 共 ${totalGameCount} 篇) →`
+            : `Filter ${lm.game} (${matchedGameCount} matching / ${totalGameCount} total) →`;
+        } else {
+          filterBtn.textContent = isZh
+            ? `筛选《${lm.game}》文献 (${totalGameCount} 篇) →`
+            : `Filter ${lm.game} Works (${totalGameCount}) →`;
+        }
         filterBtn.dataset.game = lm.game;
 
         pinButtons.forEach((b, i) => b.classList.toggle("is-selected", i === idx));
@@ -3230,9 +3698,13 @@
         const data = await resp.json();
         data.items.forEach((it) => {
           const dimsFlat = Object.values(it.dimensions || {}).flat().join(" ");
-          it._searchBlob = [it.title, it.author_display, it.venue, it.doi, (it.tags || []).join(" "), dimsFlat, it.ai_summary].join(" ").toLowerCase();
+          it._searchBlob = normalizeSearchInput([
+            it.key, it.title, it.author_display, it.editor_display, it.venue,
+            it.doi, it.url, it.thesis_type, (it.tags || []).join(" "), dimsFlat, it.ai_summary
+          ].join(" "));
         });
         state.catalog = data;
+        readUrlState();
         applyFiltersAndSort();
       } catch (err) {
         document.getElementById("cards-container").innerHTML =

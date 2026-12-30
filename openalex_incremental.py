@@ -303,7 +303,14 @@ def fetch_incremental_papers(
         ):
             break
 
+        if page >= max_pages:
+            stats["complete"] = False
+            break
+
         page += 1
+
+    if total_hits is not None and stats.get("pages_scanned", 0) * per_page < total_hits:
+        stats["complete"] = False
 
     stats["selected"] = len(valid_papers)
     return valid_papers, stats
@@ -368,11 +375,36 @@ def classify_and_ingest(papers: List[dict], chunk_size: int = 50) -> Dict[str, i
                 source_type=source_type,
             )
 
-            relevance = ai_result.get("relevance") or "case_study"
+            decision = core.route_classification_decision(ai_result)
+            relevance = core.normalize_relevance(ai_result.get("relevance") or "")
             doc_type = ai_result.get("doc_type", "research-article")
-            print(f"🎯 Relevance: {relevance} | DocType: {doc_type}")
+            print(f"🎯 Decision: {decision} | Relevance: {relevance or 'invalid'} | DocType: {doc_type}")
 
-            if relevance == "passing_mention":
+            if decision == "pending_review":
+                print(
+                    f"⏸️ [Pending Review] Classification unvalidated/failed; queuing in {core.PENDING_REVIEW_FILE}"
+                )
+                ok_saved = core.save_pending_review_queue(
+                    [
+                        {
+                            "timestamp": datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+                            "source_id": paper.get("paperId") or "",
+                            "title": title,
+                            "doi": doi,
+                            "reason": ai_result.get("error") or f"invalid_relevance:{ai_result.get('relevance')!r}",
+                            "model": ai_result.get("model") or f"{core.LLM_PROVIDER}/{core.LLM_MODEL}",
+                            "attempts": ai_result.get("attempts") or 1,
+                        }
+                    ]
+                )
+                totals["pending_review"] = totals.get("pending_review", 0) + 1
+                if not ok_saved:
+                    totals["pending_save_failed"] = True
+                print("-" * 40)
+                time.sleep(0.3)
+                continue
+
+            if decision == "reject":
                 print(
                     f"🚫 [Gatekeeper] Classified as passing_mention; skipping Zotero and recording in {core.REJECTED_CACHE_FILE}"
                 )
@@ -574,7 +606,12 @@ def main(argv: Optional[List[str]] = None) -> None:
         )
         print(f"✅ {empty_msg}")
 
-    if stats.get("complete") and not quota_aborted and totals.get("failed_push", 0) == 0:
+    if (
+        stats.get("complete")
+        and not quota_aborted
+        and totals.get("failed_push", 0) == 0
+        and not totals.get("pending_save_failed", False)
+    ):
         today_str = datetime.date.today().isoformat()
         new_state = {
             "last_success_date": today_str,

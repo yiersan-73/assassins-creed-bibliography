@@ -1,15 +1,15 @@
 {
   "meta": {
-    "generated_at": "2026-12-23T03:21:00Z",
+    "generated_at": "2026-12-30T14:16:12Z",
     "zotero_group_id": "6777746",
     "zotero_group_url": "https://www.zotero.org/groups/6777746/assassins_creed_research/library",
-    "zotero_library_version": 853,
+    "zotero_library_version": 860,
     "total_works": 703,
     "total_collections": 60,
     "leaf_collections": 55,
     "total_tags": 43,
-    "content_sha256": "6469fb7e1a3ab5390c60117ce0b68bdffff9169e554424d01c413d29f5fef9a5",
-    "license_note": "Bibliographic metadata is shared under CC0 1.0; curated 4D taxonomy labels and original English AI triage summaries are shared under CC BY 4.0. Publisher abstracts and full-text PDFs are excluded."
+    "content_sha256": "3f9dfa545431de2d06a428e5162f24c9b41a24d9917cd7530fb9412b62e69519",
+    "license_note": "Objective bibliographic metadata is shared under CC0 1.0; human-designed 4D taxonomy labels are shared under CC BY 4.0; automated one-sentence English AI triage summaries (ai_summary) are provided as-is under CC0 1.0 with no copyright claim. Publisher abstracts and full-text PDFs are excluded."
   },
   "taxonomy_tree": {
     "Games": [
@@ -98,7 +98,7 @@
       "other": 2
     },
     "by_year_bucket": {
-      "2024-2026": 227,
+      "2024+": 227,
       "2020-2023": 246,
       "<=2019": 230
     },
@@ -194,6 +194,8 @@
       "url": "https://doi.org/10.1017/9781805439257.012",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -242,6 +244,8 @@
       "url": "https://doi.org/10.48487/pdh.2026.n22.43412",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -290,6 +294,8 @@
       "url": "https://doi.org/10.1177/15554120261509225",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -340,6 +346,8 @@
       "url": "https://doi.org/10.1201/9781003632269-4",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -389,6 +397,8 @@
       "url": "https://doi.org/10.5209/eslg.105134",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -443,6 +453,8 @@
       "url": "https://doi.org/10.30497/rc.2025.248051.2101",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -491,6 +503,8 @@
       "url": "https://openalex.org/W7225353613",
       "relevance": "case_study",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -541,6 +555,8 @@
       "url": "https://doi.org/10.25136/2409-8744.2026.3.78894",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -593,6 +609,8 @@
       "url": "https://doi.org/10.5281/zenodo.18303231",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -621,8 +639,13 @@
       "key": "LMQVDJ86",
       "item_type": "bookSection",
       "title": "Assassin’s Creed Odyssey",
-      "authors": [],
-      "author_display": "",
+      "authors": [
+        {
+          "first": "Alexander",
+          "last": "Vandewalle"
+        }
+      ],
+      "author_display": "Vandewalle, Alexander",
       "editors": [],
       "editor_display": "",
       "year": 2026,
@@ -636,6 +659,8 @@
       "url": "https://doi.org/10.5040/9781350565883.ch-003",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -686,6 +711,8 @@
       "url": "https://doi.org/10.4324/9781003663911-10",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -737,6 +764,8 @@
       "url": "https://doi.org/10.4324/9781003409663-26",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -787,6 +816,8 @@
       "url": "https://doi.org/10.5040/9781350565883",
       "relevance": "case_study",
       "doc_type": "book",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -841,6 +872,8 @@
       "url": "https://doi.org/10.3390/educsci16091548",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -897,6 +930,8 @@
       "url": "https://doi.org/10.32743/unipsy.2026.141.3.21976",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -926,8 +961,13 @@
       "key": "WLFH26I5",
       "item_type": "bookSection",
       "title": "Conclusion",
-      "authors": [],
-      "author_display": "",
+      "authors": [
+        {
+          "first": "Alexander",
+          "last": "Vandewalle"
+        }
+      ],
+      "author_display": "Vandewalle, Alexander",
       "editors": [],
       "editor_display": "",
       "year": 2026,
@@ -941,6 +981,8 @@
       "url": "https://doi.org/10.5040/9781350565883.0007",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -997,6 +1039,8 @@
       "url": "https://doi.org/10.61552/jibi.2026.03.001",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -1045,6 +1089,8 @@
       "url": "https://doi.org/10.46641/medeniyetsanat.1805085",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -1074,8 +1120,13 @@
       "key": "XAUCRMDZ",
       "item_type": "bookSection",
       "title": "Discussion: Mythology in Games",
-      "authors": [],
-      "author_display": "",
+      "authors": [
+        {
+          "first": "Alexander",
+          "last": "Vandewalle"
+        }
+      ],
+      "author_display": "Vandewalle, Alexander",
       "editors": [],
       "editor_display": "",
       "year": 2026,
@@ -1089,6 +1140,8 @@
       "url": "https://doi.org/10.5040/9781350565883.ch-008",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -1140,6 +1193,8 @@
       "url": "https://openalex.org/W7224145781",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -1192,6 +1247,8 @@
       "url": "https://openalex.org/W7223437426",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -1246,6 +1303,8 @@
       "url": "https://doi.org/10.3390/educsci16091512",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -1300,6 +1359,8 @@
       "url": "https://doi.org/10.36733/elysian.v6i2.13627",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -1350,6 +1411,8 @@
       "url": "https://openalex.org/W7235826871",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -1398,6 +1461,8 @@
       "url": "https://openalex.org/W7162050311",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -1446,6 +1511,8 @@
       "url": "https://doi.org/10.31274/td-20261111-176",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -1496,6 +1563,8 @@
       "url": "https://doi.org/10.4324/9781003409663-16",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -1548,6 +1617,8 @@
       "url": "https://doi.org/10.56083/rcv6n6-007",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -1601,6 +1672,8 @@
       "url": "https://doi.org/10.5281/zenodo.20518712",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -1629,8 +1702,13 @@
       "key": "55G8J7GX",
       "item_type": "bookSection",
       "title": "Introduction",
-      "authors": [],
-      "author_display": "",
+      "authors": [
+        {
+          "first": "Alexander",
+          "last": "Vandewalle"
+        }
+      ],
+      "author_display": "Vandewalle, Alexander",
       "editors": [],
       "editor_display": "",
       "year": 2026,
@@ -1644,6 +1722,8 @@
       "url": "https://doi.org/10.5040/9781350565883.0006",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -1696,6 +1776,8 @@
       "url": "https://doi.org/10.7410/1767",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -1748,6 +1830,8 @@
       "url": "https://openalex.org/W7215575318",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -1799,6 +1883,8 @@
       "url": "https://doi.org/10.5209/anha.107384",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -1855,6 +1941,8 @@
       "url": "https://doi.org/10.1093/9780197835210.003.0068",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -1908,6 +1996,8 @@
       "url": "https://doi.org/10.18162/ritpu-2026-v23n1-05",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -1956,6 +2046,8 @@
       "url": "https://doi.org/10.33806/ijaes1261",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -2005,6 +2097,8 @@
       "url": "https://openalex.org/W7215019506",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -2057,6 +2151,8 @@
       "url": "https://doi.org/10.29340/en.v9n17.441",
       "relevance": "core",
       "doc_type": "book-review",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -2117,6 +2213,8 @@
       "url": "https://doi.org/10.24123/gesdr.v30i1.8797",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -2181,6 +2279,8 @@
       "url": "https://doi.org/10.2139/ssrn.6855021",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -2231,6 +2331,8 @@
       "url": "https://doi.org/10.29327/5848652.1-7",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -2283,6 +2385,8 @@
       "url": "https://openalex.org/W7128653875",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -2332,6 +2436,8 @@
       "url": "https://openalex.org/W7168060494",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -2369,50 +2475,6 @@
       "author_display": "",
       "editors": [
         {
-          "first": "Angela",
-          "last": "Schwarz"
-        },
-        {
-          "first": "Carolyne",
-          "last": "Larrington"
-        },
-        {
-          "first": "Charlotte",
-          "last": "Braun"
-        },
-        {
-          "first": "Hans Rudolf",
-          "last": "Velten"
-        },
-        {
-          "first": "Helen",
-          "last": "Young"
-        },
-        {
-          "first": "Lukas",
-          "last": "Schrage"
-        },
-        {
-          "first": "Milan",
-          "last": "Weber"
-        },
-        {
-          "first": "Minjie",
-          "last": "Su"
-        },
-        {
-          "first": "Theresa",
-          "last": "Specht"
-        },
-        {
-          "first": "Tobias",
-          "last": "Winnerling"
-        },
-        {
-          "first": "Tom",
-          "last": "Pinsker"
-        },
-        {
           "first": "Carolyne",
           "last": "Larrington"
         },
@@ -2425,7 +2487,7 @@
           "last": "Young"
         }
       ],
-      "editor_display": "Schwarz, Angela; Larrington, Carolyne; Braun, Charlotte; Velten, Hans Rudolf; Young, Helen; Schrage, Lukas; Weber, Milan; Su, Minjie; Specht, Theresa; Winnerling, Tobias; Pinsker, Tom; Larrington, Carolyne; Velten, Hans Rudolf; Young, Helen",
+      "editor_display": "Larrington, Carolyne; Velten, Hans Rudolf; Young, Helen",
       "year": 2026,
       "date": "2026",
       "venue": "Boydell and Brewer",
@@ -2437,6 +2499,8 @@
       "url": "https://doi.org/10.1515/9781805439240",
       "relevance": "case_study",
       "doc_type": "book",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -2487,6 +2551,8 @@
       "url": "https://doi.org/10.13140/rg.2.2.32864.55",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -2548,6 +2614,8 @@
       "url": "https://doi.org/10.5281/zenodo.23557465",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -2608,6 +2676,8 @@
       "url": "https://doi.org/10.26503/dl.v2026i4.2961",
       "relevance": "core",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -2658,6 +2728,8 @@
       "url": "https://doi.org/10.4324/9781003409663-19",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -2707,6 +2779,8 @@
       "url": "https://openalex.org/W7202105710",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -2759,6 +2833,8 @@
       "url": "https://doi.org/10.1017/s2058631026101408",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -2818,6 +2894,8 @@
       "url": "https://doi.org/10.4324/9781003629542-15",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -2872,6 +2950,8 @@
       "url": "https://doi.org/10.35379/cusosbil.1640884",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -2925,6 +3005,8 @@
       "url": "https://doi.org/10.56597/kausbed.1856673",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -2975,6 +3057,8 @@
       "url": "https://openalex.org/W7214272675",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -3032,6 +3116,8 @@
       "url": "https://openalex.org/W7169925326",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -3091,6 +3177,8 @@
       "url": "https://doi.org/10.33351/mt.181032",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -3139,6 +3227,8 @@
       "url": "https://doi.org/10.1080/13642529.2026.2757439",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -3194,6 +3284,8 @@
       "url": "https://doi.org/10.14195/2183-5462_48_5",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -3248,6 +3340,8 @@
       "url": "https://openalex.org/W7154667971",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -3296,6 +3390,8 @@
       "url": "https://doi.org/10.11588/heidok.00038060",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -3348,6 +3444,8 @@
       "url": "https://doi.org/10.26456/vtfilol/2026.2.232",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -3396,6 +3494,8 @@
       "url": "https://doi.org/10.4324/9781003409663-31",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -3449,6 +3549,8 @@
       "url": "https://doi.org/10.4324/9781003409663-24",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -3500,6 +3602,8 @@
       "url": "https://openalex.org/W7164779718",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -3552,6 +3656,8 @@
       "url": "https://doi.org/10.21814/2i.6499",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -3600,6 +3706,8 @@
       "url": "https://openalex.org/W7114512485",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -3660,6 +3768,8 @@
       "url": "https://doi.org/10.18658/humancon.2025.03.143",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -3709,6 +3819,8 @@
       "url": "https://doi.org/10.5281/zenodo.15851778",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -3758,6 +3870,8 @@
       "url": "https://doi.org/10.1515/9783111534046",
       "relevance": "case_study",
       "doc_type": "book",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -3809,6 +3923,8 @@
       "url": "https://doi.org/10.1386/cjcs_00125_1",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -3865,6 +3981,8 @@
       "url": "https://doi.org/10.4324/9781003498506-8",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -3913,6 +4031,8 @@
       "url": "https://doi.org/10.33043/biarhs.6.1.52-63",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -3991,6 +4111,8 @@
       "url": "https://doi.org/10.26503/dl.v2025i3.2620",
       "relevance": "core",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -4041,6 +4163,8 @@
       "url": "https://doi.org/10.1515/9783839468258-004",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -4089,6 +4213,8 @@
       "url": "https://openalex.org/W7236873582",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -4137,6 +4263,8 @@
       "url": "https://doi.org/10.34135/actaludologica.2025-8-2.76-95",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -4203,6 +4331,8 @@
       "url": "https://doi.org/10.1093/crj/claf009",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -4253,6 +4383,8 @@
       "url": "https://doi.org/10.34190/ecgbl.19.2.4158",
       "relevance": "case_study",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -4301,6 +4433,8 @@
       "url": "https://doi.org/10.5902/2357797593184",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -4350,6 +4484,8 @@
       "url": "https://hal.science/hal-05455128v1",
       "relevance": "case_study",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -4400,6 +4536,8 @@
       "url": "https://doi.org/10.1515/9783111534046-009",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -4450,6 +4588,8 @@
       "url": "https://openalex.org/W7130626610",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -4499,6 +4639,8 @@
       "url": "https://openalex.org/W7219480520",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -4557,6 +4699,8 @@
       "url": "https://doi.org/10.34105/j.kmel.2026.18.003",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -4613,6 +4757,8 @@
       "url": "https://openalex.org/W7215504863",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -4663,6 +4809,8 @@
       "url": "https://doi.org/10.59616/cehd.v2i9.2357",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -4711,6 +4859,8 @@
       "url": "https://openalex.org/W7112917050",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -4759,6 +4909,8 @@
       "url": "https://doi.org/10.4324/9781003507024-27",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -4808,6 +4960,8 @@
       "url": "https://doi.org/10.4324/9781003613220-5",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -4858,6 +5012,8 @@
       "url": "https://doi.org/10.5749/9781452973630",
       "relevance": "core",
       "doc_type": "book",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -4922,6 +5078,8 @@
       "url": "https://doi.org/10.1075/dt.24013.alb",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 7,
       "dimensions": {
         "Games": [
@@ -4992,6 +5150,8 @@
       "url": "https://doi.org/10.24071/joll.v25i1.9899",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -5040,6 +5200,8 @@
       "url": "https://doi.org/10.70267/jlce.2025.v2n6.4959",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -5088,6 +5250,8 @@
       "url": "https://doi.org/10.1515/9780776641454-012",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -5137,6 +5301,8 @@
       "url": "https://doi.org/10.35204/2520-6419-2025-1-18-28-33",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -5187,6 +5353,8 @@
       "url": "https://doi.org/10.26181/31174006",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -5242,6 +5410,8 @@
       "url": "https://doi.org/10.23971/altarib.v13i1.9376",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -5294,6 +5464,8 @@
       "url": "https://doi.org/10.5772/intechopen.1010395",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -5347,6 +5519,8 @@
       "url": "https://openalex.org/W7117438768",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -5398,6 +5572,8 @@
       "url": "https://openalex.org/W7117444561",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -5451,6 +5627,8 @@
       "url": "https://doi.org/10.5117/9789463725682_ch08",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -5504,6 +5682,8 @@
       "url": "https://doi.org/10.1515/9783111622750-012",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -5553,6 +5733,8 @@
       "url": "https://doi.org/10.14746/aq.2025.36.8",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -5603,10 +5785,12 @@
       "volume": "",
       "issue": "",
       "pages": "145-158",
-      "doi": "",
+      "doi": "10.5040/9781350419124.ch-010",
       "url": "https://doi.org/10.5040/9781350419124.ch-010",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": null,
       "dimensions": {
         "Games": [
@@ -5634,7 +5818,7 @@
         "rel:case-study",
         "type:book-chapter"
       ],
-      "ai_summary": ""
+      "ai_summary": "This chapter examines how digital reconstructions of ancient worlds—including historical video games like Assassin's Creed Odyssey and virtual reality experiences—create 'virtual antiquity' through paratexts, spatial construction, interactivity, and embodied presence."
     },
     {
       "key": "VPPMNZG3",
@@ -5660,6 +5844,8 @@
       "url": "https://doi.org/10.1515/9781478061496",
       "relevance": "case_study",
       "doc_type": "book",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 5,
       "dimensions": {
         "Games": [
@@ -5712,6 +5898,8 @@
       "url": "https://openalex.org/W7117191877",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -5764,6 +5952,8 @@
       "url": "https://openalex.org/W7236976752",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -5843,6 +6033,8 @@
       "url": "https://doi.org/10.36557/2009-3578.2025v11n2p5827-5848",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -5891,6 +6083,8 @@
       "url": "https://openalex.org/W7124672000",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -5939,6 +6133,8 @@
       "url": "https://doi.org/10.4000/14900",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -5988,6 +6184,8 @@
       "url": "https://doi.org/10.1201/9781003646082-35",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -6038,6 +6236,8 @@
       "url": "https://openalex.org/W7236879838",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -6091,6 +6291,8 @@
       "url": "https://doi.org/10.14361/dcs-2025-0107",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -6144,6 +6346,8 @@
       "url": "https://doi.org/10.1353/sif.2025.a970185",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -6196,6 +6400,8 @@
       "url": "https://doi.org/10.4324/9781003569695-12",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -6244,6 +6450,8 @@
       "url": "https://doi.org/10.4324/9781003621089-5",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -6296,6 +6504,8 @@
       "url": "https://doi.org/10.13140/rg.2.2.23259.63529",
       "relevance": "core",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -6359,6 +6569,8 @@
       "url": "https://doi.org/10.14361/dcs-2025-0112",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -6412,6 +6624,8 @@
       "url": "https://openalex.org/W7215326787",
       "relevance": "core",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -6460,6 +6674,8 @@
       "url": "https://openalex.org/W7135601301",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -6508,6 +6724,8 @@
       "url": "https://doi.org/10.32782/2710-4656/2025.5.2/09",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -6559,6 +6777,8 @@
       "url": "https://openalex.org/W7236983208",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -6615,6 +6835,8 @@
       "url": "https://doi.org/10.34010/0bxg3s63",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -6663,6 +6885,8 @@
       "url": "https://doi.org/10.5281/zenodo.17276249",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -6719,6 +6943,8 @@
       "url": "https://doi.org/10.35784/jcsi.7482",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -6769,6 +6995,8 @@
       "url": "https://openalex.org/W7113757154",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -6821,6 +7049,8 @@
       "url": "https://doi.org/10.6007/ijarbss/v15-i12/27219",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -6871,6 +7101,8 @@
       "url": "https://doi.org/10.35211/19943520_2025_3_5",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -6924,6 +7156,8 @@
       "url": "https://doi.org/10.33083/joghat.2025.508",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -6976,6 +7210,8 @@
       "url": "https://doi.org/10.1553/gw-unterricht176s52",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -7029,6 +7265,8 @@
       "url": "https://doi.org/10.5771/9783748962380-189",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -7077,6 +7315,8 @@
       "url": "https://openalex.org/W7112005033",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -7129,6 +7369,8 @@
       "url": "https://doi.org/10.25136/2409-8698.2025.9.75746",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -7183,6 +7425,8 @@
       "url": "https://doi.org/10.4324/9781003498506",
       "relevance": "case_study",
       "doc_type": "book",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 7,
       "dimensions": {
         "Games": [
@@ -7233,6 +7477,8 @@
       "url": "https://doi.org/10.1515/sem-2024-0086",
       "relevance": "case_study",
       "doc_type": "book-review",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -7281,6 +7527,8 @@
       "url": "https://hdl.handle.net/20.500.12556/RUL-174561",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -7333,6 +7581,8 @@
       "url": "https://doi.org/10.31392/cult.alm.2025.2.32",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -7388,6 +7638,8 @@
       "url": "https://doi.org/10.1177/13548565251360506",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -7436,6 +7688,8 @@
       "url": "https://doi.org/10.1007/978-3-031-87507-6_2",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -7485,6 +7739,8 @@
       "url": "https://doi.org/10.1515/9783111534046-002",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -7533,6 +7789,8 @@
       "url": "https://doi.org/10.2307/jj.34178641.9",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -7589,6 +7847,8 @@
       "url": "https://doi.org/10.23925/2176-4174.34.2025e71669",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -7637,6 +7897,8 @@
       "url": "https://doi.org/10.70693/rwsk.v1i5.936",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -7688,6 +7950,8 @@
       "url": "https://tkuir.lib.tku.edu.tw/dspace/handle/987654321/128835",
       "relevance": "case_study",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -7738,6 +8002,8 @@
       "url": "https://doi.org/10.14631/978-3-96317-959-4",
       "relevance": "case_study",
       "doc_type": "book",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -7800,6 +8066,8 @@
       "url": "https://doi.org/10.11647/obp.0400.09",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -7856,6 +8124,8 @@
       "url": "https://doi.org/10.69849/revistaft/pa10202412181151",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -7908,6 +8178,8 @@
       "url": "https://ceur-ws.org/Vol-3669/paper7.pdf",
       "relevance": "core",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -7956,6 +8228,8 @@
       "url": "https://avesis.yeniyuzyil.edu.tr/advisingTheses/details/7a82e1dd-e5fa-4690-8419-86e7219e0d44/oai",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -8014,6 +8288,8 @@
       "url": "https://doi.org/10.59616/cehd.v1i5.1159",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -8067,6 +8343,8 @@
       "url": "https://doi.org/10.59616/cehd.v1i5.968",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -8136,6 +8414,8 @@
       "url": "https://doi.org/10.4000/1320z",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -8184,6 +8464,8 @@
       "url": "https://doi.org/10.61299/di456tey",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -8239,6 +8521,8 @@
       "url": "https://doi.org/10.18226/22362762.v22.n43.11",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -8288,6 +8572,8 @@
       "url": "https://doi.org/10.1353/not.2024.a919040",
       "relevance": "case_study",
       "doc_type": "book-review",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -8340,6 +8626,8 @@
       "url": "https://openalex.org/W7111527106",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -8396,6 +8684,8 @@
       "url": "https://doi.org/10.51359/2177-9309.2024.264026",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -8452,6 +8742,8 @@
       "url": "https://doi.org/10.24071/joll.v24i1.8392",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -8500,6 +8792,8 @@
       "url": "https://openalex.org/W7120502529",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -8549,6 +8843,8 @@
       "url": "https://doi.org/10.1007/978-3-662-69537-1_17",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -8598,6 +8894,8 @@
       "url": "https://uvadoc.uva.es/handle/10324/72815",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "Bachelor's thesis (Trabajo de Fin de Grado)",
+      "thesis_level": "bachelor",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -8646,6 +8944,8 @@
       "url": "https://doi.org/10.5209/eiko.91002",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -8696,6 +8996,8 @@
       "url": "https://openalex.org/W7140351008",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -8750,6 +9052,8 @@
       "url": "https://technicotop.hypotheses.org/4635",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -8804,6 +9108,8 @@
       "url": "https://doi.org/10.2307/jj.16598664.26",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -8864,6 +9170,8 @@
       "url": "https://doi.org/10.5753/sbgames.2024.241340",
       "relevance": "case_study",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -8935,6 +9243,8 @@
       "url": "https://doi.org/10.29327/5444133.1-6",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -8990,6 +9300,8 @@
       "url": "https://openalex.org/W7215505590",
       "relevance": "case_study",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -9059,6 +9371,8 @@
       "url": "https://doi.org/10.1016/j.teler.2024.100150",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 172,
       "dimensions": {
         "Games": [
@@ -9111,6 +9425,8 @@
       "url": "https://doi.org/10.82465/6138",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -9162,6 +9478,8 @@
       "url": "https://doi.org/10.1353/vcr.2024.a970814",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -9226,6 +9544,8 @@
       "url": "https://doi.org/10.17398/2531-0968.15.149",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -9281,6 +9601,8 @@
       "url": "https://doi.org/10.5281/zenodo.18755043",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -9336,6 +9658,8 @@
       "url": "https://doi.org/10.5040/9781350418653.ch-005",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -9390,6 +9714,8 @@
       "url": "https://doi.org/10.14361/9783839461655-015",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -9444,6 +9770,8 @@
       "url": "https://doi.org/10.9771/gmed.v16i2.58256",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -9500,6 +9828,8 @@
       "url": "https://openalex.org/W7119261117",
       "relevance": "case_study",
       "doc_type": "book",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -9549,6 +9879,8 @@
       "url": "https://openalex.org/W4407316004",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -9601,6 +9933,8 @@
       "url": "https://doi.org/10.59616/cehd.v1i5.1153",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -9649,6 +9983,8 @@
       "url": "https://repository.vu.lt/VU:ELABAETD210586648&prefLang=en_US",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -9707,6 +10043,8 @@
       "url": "https://doi.org/10.20527/jlc.v7i1.206",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -9760,6 +10098,8 @@
       "url": "https://doi.org/10.46898/home.9786560891739.3",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -9813,6 +10153,8 @@
       "url": "https://doi.org/10.1007/978-981-97-0730-0_4",
       "relevance": "core",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -9864,6 +10206,8 @@
       "url": "https://doi.org/10.63028/10067/2078130151162165141",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -9926,6 +10270,8 @@
       "url": "https://doi.org/10.33645/cnc.2024.01.46.01.233",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -9984,6 +10330,8 @@
       "url": "https://doi.org/10.4324/9781003216155-11",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -10038,6 +10386,8 @@
       "url": "https://doi.org/10.9728/dcs.2024.25.9.2657",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -10089,6 +10439,8 @@
       "url": "https://openalex.org/W7166622112",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -10146,6 +10498,8 @@
       "url": "https://doi.org/10.1177/15554120241291087",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -10214,6 +10568,8 @@
       "url": "https://doi.org/10.1525/jsmg.2024.5.2.116",
       "relevance": "case_study",
       "doc_type": "book-review",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -10268,6 +10624,8 @@
       "url": "https://doi.org/10.26503/dl.v2024i2.2306",
       "relevance": "core",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -10316,6 +10674,8 @@
       "url": "https://doi.org/10.18860/lilics.v2i2.3731",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -10364,6 +10724,8 @@
       "url": "https://doi.org/10.24908/iqurcp18015",
       "relevance": "case_study",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -10414,6 +10776,8 @@
       "url": "https://doi.org/10.4324/9781003275305-3",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -10472,6 +10836,8 @@
       "url": "https://doi.org/10.5040/9781350433939",
       "relevance": "case_study",
       "doc_type": "book",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -10526,6 +10892,8 @@
       "url": "https://doi.org/10.1017/s1752196323000408",
       "relevance": "core",
       "doc_type": "book-review",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -10582,6 +10950,8 @@
       "url": "https://doi.org/10.52698/sjmy2397",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -10630,6 +11000,8 @@
       "url": "https://doi.org/10.5334/jcaa.139",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -10678,6 +11050,8 @@
       "url": "https://doi.org/10.21209/1996-7853-2024-19-4-151-161",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -10730,6 +11104,8 @@
       "url": "https://doi.org/10.7551/mitpress/15539.003.0008",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -10778,6 +11154,8 @@
       "url": "https://doi.org/10.7551/mitpress/15539.003.0009",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -10839,6 +11217,8 @@
       "url": "https://doi.org/10.1017/s0020743824000795",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -10897,6 +11277,8 @@
       "url": "https://doi.org/10.5281/zenodo.8309653",
       "relevance": "case_study",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -10956,6 +11338,8 @@
       "url": "https://doi.org/10.5814/j.issn.1674-764x.2024.02.022",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 14,
       "dimensions": {
         "Games": [
@@ -11004,6 +11388,8 @@
       "url": "https://doi.org/10.1163/9789004707603_027",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -11054,6 +11440,8 @@
       "url": "https://openalex.org/W7166606354",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -11106,6 +11494,8 @@
       "url": "https://openalex.org/W7220282084",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -11154,6 +11544,8 @@
       "url": "https://doi.org/10.4324/9781003354420-4",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -11209,6 +11601,8 @@
       "url": "https://doi.org/10.1177/15554120241246575",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 5,
       "dimensions": {
         "Games": [
@@ -11286,6 +11680,8 @@
       "url": "https://doi.org/10.1177/10468781241287900",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 5,
       "dimensions": {
         "Games": [
@@ -11335,6 +11731,8 @@
       "url": "https://doi.org/10.7202/1111257ar",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 5,
       "dimensions": {
         "Games": [
@@ -11386,6 +11784,8 @@
       "url": "https://doi.org/10.1017/s2058631024000400",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -11437,6 +11837,8 @@
       "url": "https://doi.org/10.31848/arcade.v8i2.3398",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -11498,6 +11900,8 @@
       "url": "https://doi.org/10.5433/1679-0383.2024v45n2p245",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -11552,6 +11956,8 @@
       "url": "https://hdl.handle.net/10481/90011",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -11601,6 +12007,8 @@
       "url": "https://doi.org/10.4324/9781003111115-12",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -11658,6 +12066,8 @@
       "url": "https://openalex.org/W7110625014",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -11706,6 +12116,8 @@
       "url": "https://doi.org/10.34010/visualita.v12i1.10645",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -11758,6 +12170,8 @@
       "url": "https://doi.org/10.1109/icaml64299.2024.00079",
       "relevance": "case_study",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -11807,6 +12221,8 @@
       "url": "https://doi.org/10.14361/9783839467978-003",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -11869,6 +12285,8 @@
       "url": "https://doi.org/10.1080/13500775.2024.2473209",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -11917,6 +12335,8 @@
       "url": "https://doi.org/10.26881/sgg.2024.50.51.09",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -11967,6 +12387,8 @@
       "url": "https://doi.org/10.1386/jivs_00095_7",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -12019,6 +12441,8 @@
       "url": "https://doi.org/10.17471/2499-4324/1399",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -12067,6 +12491,8 @@
       "url": "https://doi.org/10.5771/9783987401527-147",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -12119,6 +12545,8 @@
       "url": "https://doi.org/10.1080/14680777.2024.2409363",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -12168,6 +12596,8 @@
       "url": "https://openalex.org/W7204610361",
       "relevance": "core",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -12226,6 +12656,8 @@
       "url": "https://doi.org/10.22478/ufpb.1807-8931.2023v19n2.65776",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -12274,6 +12706,8 @@
       "url": "https://doi.org/10.54254/2754-1169/18/20230094",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -12338,6 +12772,8 @@
       "url": "https://doi.org/10.1177/15554120231162428",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 30,
       "dimensions": {
         "Games": [
@@ -12398,6 +12834,8 @@
       "url": "https://openalex.org/W7215446509",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -12446,6 +12884,8 @@
       "url": "https://openalex.org/W7120769133",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -12497,6 +12937,8 @@
       "url": "https://doi.org/10.1177/15554120231152755",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 5,
       "dimensions": {
         "Games": [
@@ -12547,6 +12989,8 @@
       "url": "https://spectrum.library.concordia.ca/id/eprint/992024/",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": null,
       "dimensions": {
         "Games": [
@@ -12576,7 +13020,7 @@
         "rel:core",
         "type:thesis"
       ],
-      "ai_summary": ""
+      "ai_summary": "This Concordia University PhD dissertation develops the concepts of 'blockbuster resonance' and 'resonant simulation' through four case studies—Assassin's Creed Origins, Assassin's Creed Odyssey, and Magic: The Gathering's Amonkhet and Theros: Beyond Death—to examine how AAA entertainment franchises adapt and commercialize classical Egyptian and Greek antiquity."
     },
     {
       "key": "ZLWUTNNN",
@@ -12615,6 +13059,8 @@
       "url": "https://doi.org/10.1515/9783111253275-002",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -12673,6 +13119,8 @@
       "url": "https://doi.org/10.1515/9783111253275-011",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -12739,6 +13187,8 @@
       "url": "https://doi.org/10.1515/9783111253275-012",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -12798,6 +13248,8 @@
       "url": "https://doi.org/10.1515/9783111253275-013",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -12870,6 +13322,8 @@
       "url": "https://doi.org/10.1515/9783111253275-003",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -12937,6 +13391,8 @@
       "url": "https://doi.org/10.1515/9783111253275-004",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -12996,6 +13452,8 @@
       "url": "https://doi.org/10.1515/9783111253275-005",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -13055,6 +13513,8 @@
       "url": "https://doi.org/10.1515/9783111253275-006",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -13113,6 +13573,8 @@
       "url": "https://doi.org/10.1515/9783111253275-007",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 3,
       "dimensions": {
         "Games": [
@@ -13172,6 +13634,8 @@
       "url": "https://doi.org/10.1515/9783111253275-009",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -13240,6 +13704,8 @@
       "url": "https://doi.org/10.1515/9783111253275-010",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 3,
       "dimensions": {
         "Games": [
@@ -13298,6 +13764,8 @@
       "url": "https://doi.org/10.4000/13kd0",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -13346,6 +13814,8 @@
       "url": "https://doi.org/10.1515/9782763757612-008",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -13396,6 +13866,8 @@
       "url": "https://doi.org/10.14746/i.2023.33.42.20",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -13453,6 +13925,8 @@
       "url": "https://doi.org/10.1515/9782763757612-012",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -13505,6 +13979,8 @@
       "url": "https://openalex.org/W7215566943",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -13553,6 +14029,8 @@
       "url": "https://doi.org/10.2307/jj.14638132.14",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -13602,6 +14080,8 @@
       "url": "https://doi.org/10.14361/9783839461921-013",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -13650,6 +14130,8 @@
       "url": "https://doi.org/10.21125/inted.2023.2241",
       "relevance": "case_study",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -13699,6 +14181,8 @@
       "url": "https://openalex.org/W7236875616",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -13747,6 +14231,8 @@
       "url": "https://doi.org/10.4324/9781003404590-3",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -13805,6 +14291,8 @@
       "url": "https://doi.org/10.1515/9782763757612-004",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -13854,6 +14342,8 @@
       "url": "https://doi.org/10.1515/9782763757612-005",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -13902,6 +14392,8 @@
       "url": "https://doi.org/10.24072/pci.archaeo.100391",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -13955,6 +14447,8 @@
       "url": "https://doi.org/10.1515/9782763757612-009",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -14009,6 +14503,8 @@
       "url": "https://doi.org/10.14375/np.9791037030269",
       "relevance": "core",
       "doc_type": "book",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -14057,6 +14553,8 @@
       "url": "https://doi.org/10.25365/thesis.74027",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "Master's thesis (Masterarbeit)",
+      "thesis_level": "masters",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -14110,6 +14608,8 @@
       "url": "https://doi.org/10.1515/9782763757612-013",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -14166,6 +14666,8 @@
       "url": "https://doi.org/10.2307/jj.11102935.16",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -14218,6 +14720,8 @@
       "url": "https://doi.org/10.1515/9782763757612-010",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -14268,6 +14772,8 @@
       "url": "https://doi.org/10.26503/dl.v2023i2.1963",
       "relevance": "core",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -14320,6 +14826,8 @@
       "url": "https://doi.org/10.2307/jj.1640540.6",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -14382,6 +14890,8 @@
       "url": "https://doi.org/10.59287/pcsshas.147",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -14430,6 +14940,8 @@
       "url": "https://openalex.org/W4392865610",
       "relevance": "case_study",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -14482,6 +14994,8 @@
       "url": "https://doi.org/10.29327/cb-historia-memoria-turismo-e-poder-1.613233",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -14531,6 +15045,8 @@
       "url": "https://doi.org/10.1108/s1047-00422023000018a005",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -14581,6 +15097,8 @@
       "url": "https://doi.org/10.25365/thesis.74964",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -14633,6 +15151,8 @@
       "url": "https://openalex.org/W7236541781",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -14681,6 +15201,8 @@
       "url": "https://doi.org/10.14746/i.2023.33.42.18",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -14740,6 +15262,8 @@
       "url": "https://openalex.org/W7213718546",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -14794,6 +15318,8 @@
       "url": "https://openalex.org/W7197518459",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -14847,6 +15373,8 @@
       "url": "https://doi.org/10.35869/reined.v21i3.4982",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -14898,6 +15426,8 @@
       "url": "https://doi.org/10.1484/m.em-eb.5.134841",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -14947,6 +15477,8 @@
       "url": "https://doi.org/10.46298/slovo.2023.11355",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -15001,6 +15533,8 @@
       "url": "https://doi.org/10.1515/9789048555130",
       "relevance": "case_study",
       "doc_type": "book",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 10,
       "dimensions": {
         "Games": [
@@ -15049,6 +15583,8 @@
       "url": "https://doi.org/10.1177/15554120231202720",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 7,
       "dimensions": {
         "Games": [
@@ -15118,6 +15654,8 @@
       "url": "https://dumas.ccsd.cnrs.fr/dumas-04309283v1",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -15171,6 +15709,8 @@
       "url": "https://doi.org/10.1515/9782763757612-011",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -15232,6 +15772,8 @@
       "url": "https://doi.org/10.1007/978-3-031-28993-4_18",
       "relevance": "core",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 8,
       "dimensions": {
         "Games": [
@@ -15281,6 +15823,8 @@
       "url": "https://doi.org/10.35376/10324/60806",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -15332,6 +15876,8 @@
       "url": "https://openalex.org/W7115387620",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -15380,6 +15926,8 @@
       "url": "https://doi.org/10.14631/978-3-96317-881-8",
       "relevance": "case_study",
       "doc_type": "book",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 3,
       "dimensions": {
         "Games": [
@@ -15430,6 +15978,8 @@
       "url": "https://doi.org/10.24093/awejtls/vol7no1.7",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -15478,6 +16028,8 @@
       "url": "https://ojs.novus.no/index.php/DIN/article/view/2204",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -15529,6 +16081,8 @@
       "url": "https://openalex.org/W7213820796",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -15583,6 +16137,8 @@
       "url": "https://doi.org/10.7238/artnodes.v0i31.411211",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -15637,6 +16193,8 @@
       "url": "https://openalex.org/W7220339556",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -15686,6 +16244,8 @@
       "url": "https://doi.org/10.14232/suc.2022.3.463-493",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -15734,6 +16294,8 @@
       "url": "https://doi.org/10.26503/dl.v2023i2.1987",
       "relevance": "core",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -15786,6 +16348,8 @@
       "url": "https://doi.org/10.1515/9783111253275",
       "relevance": "core",
       "doc_type": "book",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 7,
       "dimensions": {
         "Games": [
@@ -15859,6 +16423,8 @@
       "url": "https://doi.org/10.1515/9783110712032-003",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -15907,6 +16473,8 @@
       "url": "https://doi.org/10.11606/issn.2448-1750.revmae.2022.169880",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -15955,6 +16523,8 @@
       "url": "https://doi.org/10.24825/si.70.6",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -16007,6 +16577,8 @@
       "url": "https://doi.org/10.1353/nar.2022.0011",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -16056,6 +16628,8 @@
       "url": "https://urn.nsk.hr/urn:nbn:hr:137:164707",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -16105,6 +16679,8 @@
       "url": "https://doi.org/10.3828/liverpool/9781800856318.001.0001",
       "relevance": "case_study",
       "doc_type": "book",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -16155,6 +16731,8 @@
       "url": "https://doi.org/10.14361/9783839462034-007",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -16207,6 +16785,8 @@
       "url": "https://doi.org/10.22005/bcu.328796",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -16257,6 +16837,8 @@
       "url": "https://doi.org/10.1515/9783110724257-002",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 8,
       "dimensions": {
         "Games": [
@@ -16306,6 +16888,8 @@
       "url": "https://doi.org/10.5040/9781350152342.ch-3",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -16354,6 +16938,8 @@
       "url": "https://doi.org/10.5771/9781793647368-111",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -16403,6 +16989,8 @@
       "url": "https://doi.org/10.1215/00029831-9697029",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -16462,6 +17050,8 @@
       "url": "https://doi.org/10.33751/albion.v4i1.5248",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -16514,6 +17104,8 @@
       "url": "https://doi.org/10.37467/revvisual.v9.3736",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -16574,6 +17166,8 @@
       "url": "https://doi.org/10.1177/15554120221115404",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 13,
       "dimensions": {
         "Games": [
@@ -16639,6 +17233,8 @@
       "url": "https://openalex.org/W7236523383",
       "relevance": "core",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -16693,6 +17289,8 @@
       "url": "https://openalex.org/W7217765457",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -16744,6 +17342,8 @@
       "url": "https://doi.org/10.20873/uft.2763-9533/2022.2.3",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -16813,6 +17413,8 @@
       "url": "https://doi.org/10.5281/zenodo.10234727",
       "relevance": "core",
       "doc_type": "other",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -16861,6 +17463,8 @@
       "url": "https://doi.org/10.21267/aquilo.2022.81.81.017",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -16925,6 +17529,8 @@
       "url": "https://doi.org/10.4324/9781003272229-3",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -16978,6 +17584,8 @@
       "url": "https://doi.org/10.14325/mississippi/9781496836625.003.0012",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -17028,6 +17636,8 @@
       "url": "https://openalex.org/W7119244289",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -17094,6 +17704,8 @@
       "url": "https://openalex.org/W7217973134",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -17147,6 +17759,8 @@
       "url": "https://doi.org/10.5040/9781350241954.ch-013",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 4,
       "dimensions": {
         "Games": [
@@ -17195,6 +17809,8 @@
       "url": "https://hdl.handle.net/11250/3006628",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -17245,6 +17861,8 @@
       "url": "https://dumas.ccsd.cnrs.fr/dumas-03798422v1",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -17294,6 +17912,8 @@
       "url": "https://doi.org/10.4000/narratologie.14053",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -17348,6 +17968,8 @@
       "url": "https://doi.org/10.21494/iste.op.2022.0816",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -17400,6 +18022,8 @@
       "url": "https://doi.org/10.4000/clio.22909",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -17463,6 +18087,8 @@
       "url": "https://doi.org/10.18485/arhe_iahip.2022.ch11",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -17517,6 +18143,8 @@
       "url": "https://doi.org/10.1177/15554120221115403",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 17,
       "dimensions": {
         "Games": [
@@ -17567,6 +18195,8 @@
       "url": "https://doi.org/10.1515/9783110724257-006",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 3,
       "dimensions": {
         "Games": [
@@ -17618,6 +18248,8 @@
       "url": "https://doi.org/10.1353/nar.2022.0020",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -17667,6 +18299,8 @@
       "url": "https://hdl.handle.net/20.500.12608/40935",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -17721,6 +18355,8 @@
       "url": "http://repository.unj.ac.id/33214/7/Lampiran.pdf",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -17771,6 +18407,8 @@
       "url": "https://hal.science/hal-04090002v1",
       "relevance": "core",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -17819,6 +18457,8 @@
       "url": "https://doi.org/10.5040/9781350241954.ch-011",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -17869,6 +18509,8 @@
       "url": "https://doi.org/10.5040/9781350269743.ch-14",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -17918,6 +18560,8 @@
       "url": "https://doi.org/10.1353/nar.2022.0019",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -17967,6 +18611,8 @@
       "url": "https://openalex.org/W4303577538",
       "relevance": "case_study",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -18018,6 +18664,8 @@
       "url": "https://doi.org/10.21494/iste.op.2022.0817",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 3,
       "dimensions": {
         "Games": [
@@ -18069,6 +18717,8 @@
       "url": "http://urn.kb.se/resolve?urn=urn:nbn:se:hj:diva-58552",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -18117,6 +18767,8 @@
       "url": "https://openalex.org/W7110694422",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -18165,6 +18817,8 @@
       "url": "https://doi.org/10.1017/s0009840x2200049x",
       "relevance": "case_study",
       "doc_type": "book-review",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -18215,6 +18869,8 @@
       "url": "https://doi.org/10.1353/nef.2022.0021",
       "relevance": "case_study",
       "doc_type": "book-review",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -18267,6 +18923,8 @@
       "url": "https://doi.org/10.4324/9781003327585-14",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 3,
       "dimensions": {
         "Games": [
@@ -18315,6 +18973,8 @@
       "url": "https://doi.org/10.3102/1891289",
       "relevance": "case_study",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -18365,6 +19025,8 @@
       "url": "https://doi.org/10.15826/tetm.2022.3.026",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -18413,6 +19075,8 @@
       "url": "https://doi.org/10.5040/9781350152342",
       "relevance": "case_study",
       "doc_type": "book",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 58,
       "dimensions": {
         "Games": [
@@ -18464,6 +19128,8 @@
       "url": "https://doi.org/10.18860/lilics.v1i1.2344",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -18524,6 +19190,8 @@
       "url": "https://doi.org/10.36941/ajis-2022-0076",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -18575,6 +19243,8 @@
       "url": "https://doi.org/10.1353/nar.2022.0038",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -18629,6 +19299,8 @@
       "url": "https://doi.org/10.26754/ojs_clio/clio.2022487263",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -18697,6 +19369,8 @@
       "url": "https://doi.org/10.1007/978-3-030-94751-4_1",
       "relevance": "case_study",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 14,
       "dimensions": {
         "Games": [
@@ -18745,6 +19419,8 @@
       "url": "https://doi.org/10.3828/liverpool/9781800856318.003.0005",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -18798,6 +19474,8 @@
       "url": "https://doi.org/10.5040/9781350241954",
       "relevance": "case_study",
       "doc_type": "book",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 24,
       "dimensions": {
         "Games": [
@@ -18861,6 +19539,8 @@
       "url": "https://doi.org/10.21125/edulearn.2022.1160",
       "relevance": "case_study",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -18909,6 +19589,8 @@
       "url": "https://doi.org/10.5040/9781350241954.ch-014",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 5,
       "dimensions": {
         "Games": [
@@ -18959,6 +19641,8 @@
       "url": "https://doi.org/10.14361/9783839454213-003",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -19007,6 +19691,8 @@
       "url": "https://doi.org/10.4000/books.efr.28610",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -19058,6 +19744,8 @@
       "url": "https://doi.org/10.7358/ijtl-2019-003-otte",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -19108,6 +19796,8 @@
       "url": "https://doi.org/10.17951/nh.2021.6.92-110",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -19162,6 +19852,8 @@
       "url": "https://doi.org/10.1007/978-3-030-81538-7_16",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 3,
       "dimensions": {
         "Games": [
@@ -19210,6 +19902,8 @@
       "url": "https://openalex.org/W3185921567",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -19262,6 +19956,8 @@
       "url": "https://doi.org/10.31219/osf.io/nb3j6",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -19314,6 +20010,8 @@
       "url": "https://doi.org/10.4025/actascieduc.v43i0.53951",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -19363,6 +20061,8 @@
       "url": "https://repozitorij.ffzg.unizg.hr/islandora/object/ffzg:5402/datastream/PDF",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -19435,6 +20135,8 @@
       "url": "https://doi.org/10.17645/mac.v9i1.3205",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 32,
       "dimensions": {
         "Games": [
@@ -19486,6 +20188,8 @@
       "url": "https://doi.org/10.1093/ahr/rhab004",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -19534,6 +20238,8 @@
       "url": "https://doi.org/10.1093/ahr/rhab003",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -19582,6 +20288,8 @@
       "url": "https://doi.org/10.1086/713365",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 28,
       "dimensions": {
         "Games": [
@@ -19632,6 +20340,8 @@
       "url": "https://doi.org/10.1086/712580",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 16,
       "dimensions": {
         "Games": [
@@ -19682,6 +20392,8 @@
       "url": "https://doi.org/10.1093/ahr/rhab005",
       "relevance": "core",
       "doc_type": "book-review",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -19732,6 +20444,8 @@
       "url": "https://doi.org/10.29173/af29416",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -19782,6 +20496,8 @@
       "url": "https://openalex.org/W7236979233",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -19833,6 +20549,8 @@
       "url": "https://doi.org/10.1177/15554120211017044",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 5,
       "dimensions": {
         "Games": [
@@ -19885,6 +20603,8 @@
       "url": "https://doi.org/10.17879/mittelalterdigi-2020-3292",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -19941,6 +20661,8 @@
       "url": "https://doi.org/10.1037/tms0000046",
       "relevance": "core",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -19993,6 +20715,8 @@
       "url": "https://doi.org/10.3917/tdm.037.0183",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 10,
       "dimensions": {
         "Games": [
@@ -20058,6 +20782,8 @@
       "url": "https://doi.org/10.1515/9782763744711-019",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -20111,6 +20837,8 @@
       "url": "https://doi.org/10.1177/15554120211061853",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 23,
       "dimensions": {
         "Games": [
@@ -20159,6 +20887,8 @@
       "url": "https://openalex.org/W3206310385",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -20207,6 +20937,8 @@
       "url": "https://doi.org/10.5944/etfvii.9.2021.31815",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 4,
       "dimensions": {
         "Games": [
@@ -20255,6 +20987,8 @@
       "url": "https://doi.org/10.21512/jggag.v2i2.7192",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -20303,6 +21037,8 @@
       "url": "https://doi.org/10.1177/15554120211005369",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 68,
       "dimensions": {
         "Games": [
@@ -20355,6 +21091,8 @@
       "url": "https://doi.org/10.15210/cdl.v0i40.20213",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -20403,6 +21141,8 @@
       "url": "https://openalex.org/W4392243295",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -20455,6 +21195,8 @@
       "url": "https://openalex.org/W3195147084",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -20515,6 +21257,8 @@
       "url": "https://openalex.org/W3217650359",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -20565,6 +21309,8 @@
       "url": "https://doi.org/10.5840/techne2021120130",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -20617,6 +21363,8 @@
       "url": "https://doi.org/10.13130/2724-3346/16049",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -20667,6 +21415,8 @@
       "url": "https://doi.org/10.1515/9782763744711-018",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -20716,6 +21466,8 @@
       "url": "https://doi.org/10.14746/pt.2021.35.17",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 3,
       "dimensions": {
         "Games": [
@@ -20769,6 +21521,8 @@
       "url": "https://doi.org/10.1177/14695405211062060",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 9,
       "dimensions": {
         "Games": [
@@ -20835,6 +21589,8 @@
       "url": "https://openalex.org/W3150971517",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -20886,6 +21642,8 @@
       "url": "https://doi.org/10.31338/uw.9788323552888.pp.131-144",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -20935,6 +21693,8 @@
       "url": "https://doi.org/10.24310/trasvasestlc.vi3.12337",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 3,
       "dimensions": {
         "Games": [
@@ -20988,6 +21748,8 @@
       "url": "https://doi.org/10.11606/issn.2448-1750.revmae.2021.163762",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -21040,6 +21802,8 @@
       "url": "https://doi.org/10.18682/cdc.vi142.5127",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -21090,6 +21854,8 @@
       "url": "https://doi.org/10.14325/mississippi/9781496833105.003.0010",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -21155,6 +21921,8 @@
       "url": "https://doi.org/10.30691/relus.v4i2.2559",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -21215,6 +21983,8 @@
       "url": "https://doi.org/10.29327/eneqpe2020.248233",
       "relevance": "core",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -21272,6 +22042,8 @@
       "url": "https://doi.org/10.25969/mediarep/16845",
       "relevance": "case_study",
       "doc_type": "book",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -21323,6 +22095,8 @@
       "url": "https://doi.org/10.31178/cicsa.2021.7.3",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -21373,6 +22147,8 @@
       "url": "https://doi.org/10.17879/mittelalterdigi-2020-3291",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -21421,6 +22197,8 @@
       "url": "https://doi.org/10.3390/h10010056",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 4,
       "dimensions": {
         "Games": [
@@ -21473,6 +22251,8 @@
       "url": "https://openalex.org/W7135838339",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -21522,6 +22302,8 @@
       "url": "https://doi.org/10.14325/mississippi/9781496833105.001.0001",
       "relevance": "case_study",
       "doc_type": "book",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 12,
       "dimensions": {
         "Games": [
@@ -21578,6 +22360,8 @@
       "url": "https://doi.org/10.1353/jch.2021.0006",
       "relevance": "case_study",
       "doc_type": "book-review",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -21630,6 +22414,8 @@
       "url": "https://doi.org/10.17977/um037v6i12021p22-34",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 7,
       "dimensions": {
         "Games": [
@@ -21679,6 +22465,8 @@
       "url": "https://openalex.org/W3177587206",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -21730,6 +22518,8 @@
       "url": "https://doi.org/10.18603/sanatvetasarim.1137942",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -21778,6 +22568,8 @@
       "url": "https://doi.org/10.1017/aap.2021.1",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 7,
       "dimensions": {
         "Games": [
@@ -21827,6 +22619,8 @@
       "url": "https://doi.org/10.7916/d8-4vnq-d355",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -21894,6 +22688,8 @@
       "url": "https://openalex.org/W7215359137",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -21937,6 +22733,8 @@
       "url": "https://doi.org/10.1093/ahr/rhab188",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -21986,6 +22784,8 @@
       "url": "https://doi.org/10.26686/wgtn.16571606.v1",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -22038,6 +22838,8 @@
       "url": "https://doi.org/10.4324/9781003164791-9",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -22086,6 +22888,8 @@
       "url": "https://doi.org/10.1525/jsmg.2021.2.3.34",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -22152,6 +22956,8 @@
       "url": "https://doi.org/10.4324/9780429264924-14",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -22202,6 +23008,8 @@
       "url": "https://doi.org/10.7202/1089288ar",
       "relevance": "core",
       "doc_type": "book-review",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -22250,6 +23058,8 @@
       "url": "https://doi.org/10.4324/9780429293269-4",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -22298,6 +23108,8 @@
       "url": "https://doi.org/10.1007/978-3-030-73823-5_3",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -22348,6 +23160,8 @@
       "url": "https://doi.org/10.1515/9783839453292-015",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -22396,6 +23210,8 @@
       "url": "https://openalex.org/W3085954038",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -22446,6 +23262,8 @@
       "url": "https://doi.org/10.3989/chdj.2020.004",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 3,
       "dimensions": {
         "Games": [
@@ -22511,6 +23329,8 @@
       "url": "https://doi.org/10.1007/978-981-15-7707-9_9",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 16,
       "dimensions": {
         "Games": [
@@ -22565,6 +23385,8 @@
       "url": "https://openalex.org/W3150385604",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -22625,6 +23447,8 @@
       "url": "https://doi.org/10.58079/b8co",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -22674,6 +23498,8 @@
       "url": "https://doi.org/10.30827/e-rph.v0i25.17889",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 4,
       "dimensions": {
         "Games": [
@@ -22725,6 +23551,8 @@
       "url": "https://doi.org/10.3390/h9040145",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 4,
       "dimensions": {
         "Games": [
@@ -22779,6 +23607,8 @@
       "url": "https://doi.org/10.5040/9781350066663",
       "relevance": "case_study",
       "doc_type": "book",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 11,
       "dimensions": {
         "Games": [
@@ -22829,6 +23659,8 @@
       "url": "https://openalex.org/W3168694904",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -22877,6 +23709,8 @@
       "url": "https://doi.org/10.1145/3414831",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 29,
       "dimensions": {
         "Games": [
@@ -22927,6 +23761,8 @@
       "url": "https://openalex.org/W3116524705",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -22978,6 +23814,8 @@
       "url": "https://doi.org/10.3366/vic.2020.0397",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -23026,6 +23864,8 @@
       "url": "https://openalex.org/W3044703203",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -23074,6 +23914,8 @@
       "url": "https://openalex.org/W4301147549",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -23141,6 +23983,8 @@
       "url": "https://hal.science/hal-04971304v1",
       "relevance": "core",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -23190,6 +24034,8 @@
       "url": "https://openalex.org/W3084284481",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -23246,6 +24092,8 @@
       "url": "https://doi.org/10.17230/co-herencia.17.33.2",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -23295,6 +24143,8 @@
       "url": "https://openalex.org/W3090706844",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -23344,6 +24194,8 @@
       "url": "https://doi.org/10.4000/inmedia.2031",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -23392,6 +24244,8 @@
       "url": "https://openalex.org/W3110701033",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -23442,6 +24296,8 @@
       "url": "https://doi.org/10.4000/angles.2818",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -23500,6 +24356,8 @@
       "url": "https://openalex.org/W3119880846",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -23548,6 +24406,8 @@
       "url": "https://openalex.org/W3089402948",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -23608,6 +24468,8 @@
       "url": "https://doi.org/10.2423/i22394303v10n2p117",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -23657,6 +24519,8 @@
       "url": "https://doi.org/10.1080/16522354.2020.1768637",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 9,
       "dimensions": {
         "Games": [
@@ -23706,6 +24570,8 @@
       "url": "https://openalex.org/W7119319354",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -23755,6 +24621,8 @@
       "url": "https://doi.org/10.18226/19844921.v12.n28.07",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -23803,6 +24671,8 @@
       "url": "https://doi.org/10.5749/9781452965550",
       "relevance": "case_study",
       "doc_type": "book",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -23855,6 +24725,8 @@
       "url": "https://doi.org/10.30872/jbssb.v4i4.3136",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -23907,6 +24779,8 @@
       "url": "https://doi.org/10.33871/23580437.2020.7.1.258-269",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -23957,6 +24831,8 @@
       "url": "https://doi.org/10.1386/ts_00005_1",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -24014,6 +24890,8 @@
       "url": "https://openalex.org/W4390898106",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -24062,6 +24940,8 @@
       "url": "https://openalex.org/W3040674542",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -24111,6 +24991,8 @@
       "url": "https://doi.org/10.4025/notandum.vi54.52969",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -24163,6 +25045,8 @@
       "url": "https://doi.org/10.21776/ub.sosiologi.jkrsb.2020.004.1.02",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -24211,6 +25095,8 @@
       "url": "https://doi.org/10.13140/rg.2.2.32599.70560/1",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 8,
       "dimensions": {
         "Games": [
@@ -24270,6 +25156,8 @@
       "url": "https://doi.org/10.34624/jdmi.v3i7.15559",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -24320,6 +25208,8 @@
       "url": "https://openalex.org/W3012502926",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 3,
       "dimensions": {
         "Games": [
@@ -24374,6 +25264,8 @@
       "url": "https://doi.org/10.14198/medcom2020.11.1.4",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 3,
       "dimensions": {
         "Games": [
@@ -24423,6 +25315,8 @@
       "url": "https://openalex.org/W3095046395",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -24471,6 +25365,8 @@
       "url": "https://openalex.org/W7120871319",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -24522,6 +25418,8 @@
       "url": "https://doi.org/10.12957/logos.2019.45341",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -24572,6 +25470,8 @@
       "url": "https://doi.org/10.3917/herm.086.0283",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -24621,6 +25521,8 @@
       "url": "https://openalex.org/W3044926784",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -24673,6 +25575,8 @@
       "url": "https://doi.org/10.26220/rev.3278",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 12,
       "dimensions": {
         "Games": [
@@ -24739,10 +25643,12 @@
       "volume": "",
       "issue": "",
       "pages": "27-44",
-      "doi": "",
+      "doi": "10.5334/bch.c",
       "url": "https://doi.org/10.5334/bch.c",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": null,
       "dimensions": {
         "Games": [
@@ -24767,7 +25673,7 @@
         "rel:case-study",
         "type:book-chapter"
       ],
-      "ai_summary": ""
+      "ai_summary": "Drawing on experiential learning theory, a Steam dataset of historical games, and four archaeological teaching case studies (Twine, classroom use of commercial historical games including Assassin's Creed, game streaming, and RoMeincraft), this chapter outlines practical methods for teaching critically about the past through video games."
     },
     {
       "key": "RLQ9T4Y4",
@@ -24793,6 +25699,8 @@
       "url": "https://openalex.org/W3046690707",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -24842,6 +25750,8 @@
       "url": "https://doi.org/10.29327/vsdhufpb.240065",
       "relevance": "case_study",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -24896,6 +25806,8 @@
       "url": "https://openalex.org/W3164200040",
       "relevance": "case_study",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -24945,6 +25857,8 @@
       "url": "https://openalex.org/W3113625385",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -24996,6 +25910,8 @@
       "url": "https://openalex.org/W3120528579",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -25065,6 +25981,8 @@
       "url": "https://openalex.org/W3025117564",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -25113,6 +26031,8 @@
       "url": "https://doi.org/10.5749/j.ctv1c5cs0v.7",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -25174,6 +26094,8 @@
       "url": "https://doi.org/10.1558/cj.41119",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 18,
       "dimensions": {
         "Games": [
@@ -25236,6 +26158,8 @@
       "url": "https://doi.org/10.14361/9783839450505-005",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 11,
       "dimensions": {
         "Games": [
@@ -25307,6 +26231,8 @@
       "url": "https://openalex.org/W2998006273",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -25356,6 +26282,8 @@
       "url": "https://openalex.org/W3117462125",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -25416,6 +26344,8 @@
       "url": "https://doi.org/10.7551/mitpress/11352.001.0001",
       "relevance": "case_study",
       "doc_type": "book",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 104,
       "dimensions": {
         "Games": [
@@ -25464,6 +26394,8 @@
       "url": "https://doi.org/10.7551/mitpress/11352.003.0016",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -25512,6 +26444,8 @@
       "url": "https://doi.org/10.46499/953",
       "relevance": "case_study",
       "doc_type": "book",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -25561,6 +26495,8 @@
       "url": "https://openalex.org/W2973442261",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -25609,6 +26545,8 @@
       "url": "https://openalex.org/W2981980657",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -25657,6 +26595,8 @@
       "url": "https://openalex.org/W3168722272",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -25709,6 +26649,8 @@
       "url": "https://doi.org/10.20396/rap.v13i1.8654795",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -25758,6 +26700,8 @@
       "url": "https://doi.org/10.1002/9781119602262.ch11",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -25806,6 +26750,8 @@
       "url": "https://doi.org/10.26449/sssj.1365",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -25855,6 +26801,8 @@
       "url": "https://hal.science/hal-04971297v1",
       "relevance": "core",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -25903,6 +26851,8 @@
       "url": "https://doi.org/10.26457/mclidi.v5i2.1607",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -25955,6 +26905,8 @@
       "url": "https://www.semanticscholar.org/paper/e3d07840118cb18fa3e0e943138234cab087c31b",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -26003,6 +26955,8 @@
       "url": "https://doi.org/10.26522/tg.v4i0.2115",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -26051,6 +27005,8 @@
       "url": "https://hdl.handle.net/1956/19842",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -26112,6 +27068,8 @@
       "url": "https://doi.org/10.4102/ids.v53i2.2431",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 9,
       "dimensions": {
         "Games": [
@@ -26161,6 +27119,8 @@
       "url": "https://doi.org/10.5965/2175180311272019304",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 3,
       "dimensions": {
         "Games": [
@@ -26234,6 +27194,8 @@
       "url": "https://doi.org/10.3917/rbnf.059.0104",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 5,
       "dimensions": {
         "Games": [
@@ -26282,6 +27244,8 @@
       "url": "https://hal.science/hal-03903941v1",
       "relevance": "core",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -26331,6 +27295,8 @@
       "url": "https://openalex.org/W2999855731",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -26380,6 +27346,8 @@
       "url": "https://doi.org/10.3828/cfc.2019.5",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 3,
       "dimensions": {
         "Games": [
@@ -26432,6 +27400,8 @@
       "url": "https://doi.org/10.4000/essais.1377",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -26497,6 +27467,8 @@
       "url": "https://openalex.org/W3094997185",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -26545,6 +27517,8 @@
       "url": "https://openalex.org/W2945832776",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -26593,6 +27567,8 @@
       "url": "https://doi.org/10.4324/9780429265280-13",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -26645,6 +27621,8 @@
       "url": "https://doi.org/10.1016/j.poetic.2019.01.004",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 5,
       "dimensions": {
         "Games": [
@@ -26695,6 +27673,8 @@
       "url": "https://openalex.org/W7112236921",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -26748,6 +27728,8 @@
       "url": "https://openalex.org/W3014633803",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -26824,6 +27806,8 @@
       "url": "https://doi.org/10.1109/acii.2019.8925502",
       "relevance": "core",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 11,
       "dimensions": {
         "Games": [
@@ -26874,6 +27858,8 @@
       "url": "https://doi.org/10.4324/9780429282775-4",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 6,
       "dimensions": {
         "Games": [
@@ -26922,6 +27908,8 @@
       "url": "https://doi.org/10.7551/mitpress/11550.003.0017",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -26979,6 +27967,8 @@
       "url": "https://doi.org/10.20961/hsb.v3i1.32790",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -27027,6 +28017,8 @@
       "url": "https://doi.org/10.5281/zenodo.8352121",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -27096,6 +28088,8 @@
       "url": "https://doi.org/10.1201/9780429397998-18",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 7,
       "dimensions": {
         "Games": [
@@ -27144,6 +28138,8 @@
       "url": "https://openalex.org/W3090465559",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -27194,6 +28190,8 @@
       "url": "https://doi.org/10.12795/ambitos.2019.i45.12",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -27255,6 +28253,8 @@
       "url": "https://doi.org/10.15122/isbn.978-2-406-09160-8.p.0117",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -27303,6 +28303,8 @@
       "url": "https://openalex.org/W2984819734",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -27354,6 +28356,8 @@
       "url": "https://doi.org/10.5204/mcj.1549",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -27406,6 +28410,8 @@
       "url": "https://openalex.org/W2948917421",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -27454,6 +28460,8 @@
       "url": "https://doi.org/10.24411/2587-6619-2019-00018",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -27502,6 +28510,8 @@
       "url": "https://doi.org/10.1080/00933104.2018.1560713",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 62,
       "dimensions": {
         "Games": [
@@ -27565,6 +28575,8 @@
       "url": "https://doi.org/10.1017/aap.2019.30",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 54,
       "dimensions": {
         "Games": [
@@ -27615,6 +28627,8 @@
       "url": "https://doi.org/10.36770/bp.121",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -27663,6 +28677,8 @@
       "url": "https://doi.org/10.24310/eviternare.v0i0.8223",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -27711,6 +28727,8 @@
       "url": "https://openalex.org/W3089154667",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -27759,6 +28777,8 @@
       "url": "https://openalex.org/W2963815123",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -27808,6 +28828,8 @@
       "url": "https://doi.org/10.1145/3278625.3278652",
       "relevance": "core",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -27856,6 +28878,8 @@
       "url": "https://openalex.org/W2801550764",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -27904,6 +28928,8 @@
       "url": "https://doi.org/10.7202/1044475ar",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 5,
       "dimensions": {
         "Games": [
@@ -27970,6 +28996,8 @@
       "url": "https://doi.org/10.26754/ojs_clio/clio.2018448670",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -28019,6 +29047,8 @@
       "url": "https://doi.org/10.1515/phw-2018-12190",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -28087,6 +29117,8 @@
       "url": "https://doi.org/10.1080/15213269.2018.1507827",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 50,
       "dimensions": {
         "Games": [
@@ -28138,6 +29170,8 @@
       "url": "https://doi.org/10.24310/trans.2018.v1i22.2966",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -28186,6 +29220,8 @@
       "url": "https://openalex.org/W2915950626",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -28243,6 +29279,8 @@
       "url": "https://doi.org/10.5747/ch.2018.v15.n2.h357",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -28314,6 +29352,8 @@
       "url": "https://openalex.org/W2911540482",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 6,
       "dimensions": {
         "Games": [
@@ -28364,6 +29404,8 @@
       "url": "https://doi.org/10.1386/jgvw.10.2.115_1",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -28412,6 +29454,8 @@
       "url": "https://doi.org/10.14198/qdcine.2018.13.08",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -28460,6 +29504,8 @@
       "url": "https://doi.org/10.1515/9782763740065-015",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -28514,6 +29560,8 @@
       "url": "https://openalex.org/W2994246213",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -28562,6 +29610,8 @@
       "url": "https://openalex.org/W2793693101",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -28610,6 +29660,8 @@
       "url": "https://doi.org/10.1515/9783839440025-023",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 3,
       "dimensions": {
         "Games": [
@@ -28658,6 +29710,8 @@
       "url": "https://doi.org/10.15517/rehmlac.v10i2.35295",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -28724,6 +29778,8 @@
       "url": "https://doi.org/10.7557/23.6164",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 5,
       "dimensions": {
         "Games": [
@@ -28775,6 +29831,8 @@
       "url": "https://doi.org/10.5040/9781350987401",
       "relevance": "case_study",
       "doc_type": "book",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 111,
       "dimensions": {
         "Games": [
@@ -28825,6 +29883,8 @@
       "url": "https://doi.org/10.1093/oso/9780190265250.003.0003",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -28876,6 +29936,8 @@
       "url": "https://openalex.org/W7139604996",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -28925,6 +29987,8 @@
       "url": "https://openalex.org/W2810124801",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -28973,6 +30037,8 @@
       "url": "https://openalex.org/W2949369671",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 16,
       "dimensions": {
         "Games": [
@@ -29027,6 +30093,8 @@
       "url": "https://doi.org/10.1387/zer.20179",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -29075,6 +30143,8 @@
       "url": "https://doi.org/10.4000/ebc.4378",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -29123,6 +30193,8 @@
       "url": "https://openalex.org/W2792386099",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -29177,6 +30249,8 @@
       "url": "https://doi.org/10.2478/mik-2018-0008",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -29229,6 +30303,8 @@
       "url": "https://openalex.org/W7132896978",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -29277,6 +30353,8 @@
       "url": "https://doi.org/10.3390/rel9070209",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 14,
       "dimensions": {
         "Games": [
@@ -29348,6 +30426,8 @@
       "url": "https://openalex.org/W3213137182",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -29396,6 +30476,8 @@
       "url": "https://doi.org/10.2991/icobest-18.2018.60",
       "relevance": "core",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -29451,6 +30533,8 @@
       "url": "https://doi.org/10.1108/tr-07-2017-0115",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 124,
       "dimensions": {
         "Games": [
@@ -29506,6 +30590,8 @@
       "url": "https://doi.org/10.26754/ojs_clio/clio.2018448669",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 7,
       "dimensions": {
         "Games": [
@@ -29555,6 +30641,8 @@
       "url": "https://doi.org/10.3390/rel9050167",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 3,
       "dimensions": {
         "Games": [
@@ -29619,6 +30707,8 @@
       "url": "https://openalex.org/W2952651923",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -29667,6 +30757,8 @@
       "url": "https://doi.org/10.16583/j.cnki.52-1014/j.2018.04.034",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -29715,6 +30807,8 @@
       "url": "https://openalex.org/W2943421119",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -29763,6 +30857,8 @@
       "url": "https://doi.org/10.4000/questionsdecommunication.11278",
       "relevance": "case_study",
       "doc_type": "book-review",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -29811,6 +30907,8 @@
       "url": "https://openalex.org/W2790967276",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -29859,6 +30957,8 @@
       "url": "https://openalex.org/W2963995331",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -29907,6 +31007,8 @@
       "url": "https://openalex.org/W7120564729",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -29955,6 +31057,8 @@
       "url": "https://openalex.org/W2945511458",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -30004,6 +31108,8 @@
       "url": "https://doi.org/10.1111/rsr.12931",
       "relevance": "core",
       "doc_type": "book-review",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -30053,6 +31159,8 @@
       "url": "https://openalex.org/W2761473123",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -30109,6 +31217,8 @@
       "url": "https://doi.org/10.1145/3116595.3116625",
       "relevance": "case_study",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 27,
       "dimensions": {
         "Games": [
@@ -30158,6 +31268,8 @@
       "url": "https://openalex.org/W2610939767",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -30212,6 +31324,8 @@
       "url": "https://doi.org/10.22409/cadletrasuff.2017n54a395",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -30264,6 +31378,8 @@
       "url": "https://doi.org/10.23925/1983-4373.2017i18p78-97",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -30328,6 +31444,8 @@
       "url": "https://doi.org/10.7916/d8db8d8s",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 8,
       "dimensions": {
         "Games": [
@@ -30382,6 +31500,8 @@
       "url": "https://doi.org/10.11606/t.48.2017.tde-30082016-161232",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -30436,6 +31556,8 @@
       "url": "https://doi.org/10.17932/iau.ejnm.25480200.2025/ejnm_v9i3005",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -30484,6 +31606,8 @@
       "url": "https://doi.org/10.15642/nobel.2017.8.1.35-48",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -30534,6 +31658,8 @@
       "url": "https://doi.org/10.5380/rv.v0i39.43766",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -30582,6 +31708,8 @@
       "url": "https://openalex.org/W2762295206",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -30636,6 +31764,8 @@
       "url": "https://openalex.org/W2920326607",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -30698,6 +31828,8 @@
       "url": "https://openalex.org/W2770391028",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -30746,6 +31878,8 @@
       "url": "https://openalex.org/W2910953753",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 3,
       "dimensions": {
         "Games": [
@@ -30798,6 +31932,8 @@
       "url": "https://openalex.org/W2611830080",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 21,
       "dimensions": {
         "Games": [
@@ -30847,6 +31983,8 @@
       "url": "https://hal.univ-lorraine.fr/hal-01723690v1",
       "relevance": "core",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -30899,6 +32037,8 @@
       "url": "https://doi.org/10.5209/chco.56282",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 6,
       "dimensions": {
         "Games": [
@@ -30958,6 +32098,8 @@
       "url": "https://doi.org/10.19195/quart.2017.0.68670",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 3,
       "dimensions": {
         "Games": [
@@ -31010,6 +32152,8 @@
       "url": "https://openalex.org/W3183670891",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -31059,6 +32203,8 @@
       "url": "https://doi.org/10.1017/s0954586718000046",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 10,
       "dimensions": {
         "Games": [
@@ -31113,6 +32259,8 @@
       "url": "https://openalex.org/W2754342306",
       "relevance": "case_study",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -31162,6 +32310,8 @@
       "url": "https://doi.org/10.1201/9780429055096-18",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -31211,6 +32361,8 @@
       "url": "https://openalex.org/W7217055998",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -31261,6 +32413,8 @@
       "url": "https://openalex.org/W2801066722",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -31315,6 +32469,8 @@
       "url": "https://doi.org/10.14198/qdcine.2017.12.05",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -31363,6 +32519,8 @@
       "url": "https://openalex.org/W2769268449",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -31416,6 +32574,8 @@
       "url": "https://doi.org/10.12973/ejmste/80932",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 18,
       "dimensions": {
         "Games": [
@@ -31465,6 +32625,8 @@
       "url": "https://doi.org/10.3138/jrpc.29.1.3976",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 6,
       "dimensions": {
         "Games": [
@@ -31513,6 +32675,8 @@
       "url": "https://openalex.org/W2772580334",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -31566,6 +32730,8 @@
       "url": "https://doi.org/10.7256/2454-0757.2017.9.24153",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 11,
       "dimensions": {
         "Games": [
@@ -31619,6 +32785,8 @@
       "url": "https://openalex.org/W2757474718",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -31669,6 +32837,8 @@
       "url": "https://doi.org/10.1057/978-1-137-52346-4_19",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 10,
       "dimensions": {
         "Games": [
@@ -31717,6 +32887,8 @@
       "url": "https://openalex.org/W7119367547",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -31765,6 +32937,8 @@
       "url": "https://doi.org/10.4018/ijgcms.2016040101",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 13,
       "dimensions": {
         "Games": [
@@ -31819,6 +32993,8 @@
       "url": "https://openalex.org/W3009826705",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -31867,6 +33043,8 @@
       "url": "https://openalex.org/W2626083820",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -31915,6 +33093,8 @@
       "url": "https://doi.org/10.1080/13642529.2016.1256622",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 62,
       "dimensions": {
         "Games": [
@@ -31968,6 +33148,8 @@
       "url": "https://doi.org/10.62875/tk.v3i0.739",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -32030,6 +33212,8 @@
       "url": "https://openalex.org/W2522751743",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -32081,6 +33265,8 @@
       "url": "https://doi.org/10.29327/4261574",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -32129,6 +33315,8 @@
       "url": "https://doi.org/10.22409/ppgmc.v10i10.9794",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -32179,6 +33367,8 @@
       "url": "https://doi.org/10.3726/978-3-653-05224-4/16",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -32229,6 +33419,8 @@
       "url": "https://doi.org/10.46752/anphlac.21.2016.2496",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -32279,6 +33471,8 @@
       "url": "https://openalex.org/W2626392188",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 6,
       "dimensions": {
         "Games": [
@@ -32331,6 +33525,8 @@
       "url": "https://openalex.org/W3126185127",
       "relevance": "case_study",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 5,
       "dimensions": {
         "Games": [
@@ -32380,6 +33576,8 @@
       "url": "https://openalex.org/W2594291590",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 3,
       "dimensions": {
         "Games": [
@@ -32430,6 +33628,8 @@
       "url": "https://openalex.org/W2948648318",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -32481,6 +33681,8 @@
       "url": "https://openalex.org/W2537199833",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -32529,6 +33731,8 @@
       "url": "https://doi.org/10.5151/despro-ped2016-0300",
       "relevance": "core",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -32577,6 +33781,8 @@
       "url": "https://doi.org/10.11606/d.8.2016.tde-19122016-103439",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 17,
       "dimensions": {
         "Games": [
@@ -32628,6 +33834,8 @@
       "url": "https://openalex.org/W2774954060",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -32684,6 +33892,8 @@
       "url": "https://doi.org/10.1386/jgvw.8.1.3_1",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 14,
       "dimensions": {
         "Games": [
@@ -32732,6 +33942,8 @@
       "url": "https://www.semanticscholar.org/paper/45cd4299a11ed3a0aba2364d29e8f2eca42772a4",
       "relevance": "core",
       "doc_type": "other",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -32784,6 +33996,8 @@
       "url": "https://doi.org/10.4018/ijgcms.2016040102",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 3,
       "dimensions": {
         "Games": [
@@ -32832,6 +34046,8 @@
       "url": "https://openalex.org/W2890954621",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -32884,6 +34100,8 @@
       "url": "https://openalex.org/W2810225453",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -32932,6 +34150,8 @@
       "url": "https://openalex.org/W2573427911",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 6,
       "dimensions": {
         "Games": [
@@ -32980,6 +34200,8 @@
       "url": "https://openalex.org/W2563543936",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -33041,6 +34263,8 @@
       "url": "https://doi.org/10.26881/ae.2016.13.05",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 3,
       "dimensions": {
         "Games": [
@@ -33093,6 +34317,8 @@
       "url": "https://openalex.org/W2336972035",
       "relevance": "case_study",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -33141,6 +34367,8 @@
       "url": "https://openalex.org/W2595100726",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -33194,6 +34422,8 @@
       "url": "https://doi.org/10.3726/978-3-653-03236-9/10",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -33243,6 +34473,8 @@
       "url": "https://doi.org/10.26503/todigra.v2i3.60",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 5,
       "dimensions": {
         "Games": [
@@ -33295,6 +34527,8 @@
       "url": "https://doi.org/10.6035/forumrecerca.2016.21.16",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -33343,6 +34577,8 @@
       "url": "https://doi.org/10.17885/heiup.rel.23546",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 4,
       "dimensions": {
         "Games": [
@@ -33395,6 +34631,8 @@
       "url": "https://doi.org/10.1080/00933104.2017.1228812",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 41,
       "dimensions": {
         "Games": [
@@ -33443,6 +34681,8 @@
       "url": "https://openalex.org/W7137651644",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -33492,6 +34732,8 @@
       "url": "https://openalex.org/W2620107167",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -33545,6 +34787,8 @@
       "url": "https://doi.org/10.26503/dl.v2015i1.721",
       "relevance": "case_study",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 21,
       "dimensions": {
         "Games": [
@@ -33601,6 +34845,8 @@
       "url": "https://doi.org/10.14375/np.9782363581730",
       "relevance": "core",
       "doc_type": "book",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 25,
       "dimensions": {
         "Games": [
@@ -33649,6 +34895,8 @@
       "url": "https://openalex.org/W2275351258",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -33698,6 +34946,8 @@
       "url": "https://openalex.org/W3109392429",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -33753,6 +35003,8 @@
       "url": "https://doi.org/10.5433/2237-9126.2015v9n17p257",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -33809,6 +35061,8 @@
       "url": "https://doi.org/10.1201/b18805-17",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -33861,6 +35115,8 @@
       "url": "https://openalex.org/W2602518335",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -33909,6 +35165,8 @@
       "url": "https://openalex.org/W2346880954",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -33957,6 +35215,8 @@
       "url": "https://doi.org/10.3917/admed.146.0075",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -34006,6 +35266,8 @@
       "url": "https://doi.org/10.1093/gerhis/ghv104",
       "relevance": "case_study",
       "doc_type": "book-review",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -34057,6 +35319,8 @@
       "url": "https://openalex.org/W611681649",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -34105,6 +35369,8 @@
       "url": "https://doi.org/10.4000/lectures.17934",
       "relevance": "core",
       "doc_type": "book-review",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -34153,6 +35419,8 @@
       "url": "https://openalex.org/W2740434257",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -34202,6 +35470,8 @@
       "url": "https://doi.org/10.1177/1555412015596271",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 11,
       "dimensions": {
         "Games": [
@@ -34250,6 +35520,8 @@
       "url": "https://doi.org/10.1007/978-94-017-9404-6_45",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -34303,6 +35575,8 @@
       "url": "https://doi.org/10.6018/j/233191",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 9,
       "dimensions": {
         "Games": [
@@ -34363,6 +35637,8 @@
       "url": "https://openalex.org/W2278360768",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 33,
       "dimensions": {
         "Games": [
@@ -34413,6 +35689,8 @@
       "url": "https://openalex.org/W1903305347",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -34462,6 +35740,8 @@
       "url": "https://openalex.org/W314172125",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -34514,6 +35794,8 @@
       "url": "https://doi.org/10.14220/9783737003759.667",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -34567,6 +35849,8 @@
       "url": "https://openalex.org/W2292638300",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -34617,6 +35901,8 @@
       "url": "https://openalex.org/W2232784517",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -34678,6 +35964,8 @@
       "url": "https://openalex.org/W1539486822",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -34726,6 +36014,8 @@
       "url": "https://doi.org/10.58079/d2k0",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -34779,6 +36069,8 @@
       "url": "https://doi.org/10.26503/dl.v2013i1.657",
       "relevance": "core",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -34828,6 +36120,8 @@
       "url": "https://openalex.org/W2748718392",
       "relevance": "core",
       "doc_type": "book",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -34876,6 +36170,8 @@
       "url": "https://openalex.org/W2248615387",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -34924,6 +36220,8 @@
       "url": "https://doi.org/10.1515/transcript.9783839425480.211",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 4,
       "dimensions": {
         "Games": [
@@ -34974,6 +36272,8 @@
       "url": "https://openalex.org/W845280756",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -35026,6 +36326,8 @@
       "url": "https://doi.org/10.1080/10714421.2014.930277",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 5,
       "dimensions": {
         "Games": [
@@ -35074,6 +36376,8 @@
       "url": "https://doi.org/10.1080/13642529.2014.973714",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 156,
       "dimensions": {
         "Games": [
@@ -35122,6 +36426,8 @@
       "url": "https://doi.org/10.5040/9781628928259.ch-014",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 30,
       "dimensions": {
         "Games": [
@@ -35172,6 +36478,8 @@
       "url": "https://doi.org/10.1515/transcript.9783839425480.159",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -35224,6 +36532,8 @@
       "url": "https://openalex.org/W603212559",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -35272,6 +36582,8 @@
       "url": "https://openalex.org/W1824879821",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -35320,6 +36632,8 @@
       "url": "https://openalex.org/W144411112",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -35368,6 +36682,8 @@
       "url": "https://openalex.org/W2626356546",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 6,
       "dimensions": {
         "Games": [
@@ -35421,6 +36737,8 @@
       "url": "https://hdl.handle.net/20.500.12556/RUL-75600",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -35480,6 +36798,8 @@
       "url": "https://doi.org/10.1163/9781848882959_014",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 3,
       "dimensions": {
         "Games": [
@@ -35528,6 +36848,8 @@
       "url": "https://openalex.org/W2219236693",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -35576,6 +36898,8 @@
       "url": "https://doi.org/10.1515/transcript.9783839425480.227",
       "relevance": "core",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -35628,6 +36952,8 @@
       "url": "https://doi.org/10.17280/jdd.2013.13.2.001",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -35678,6 +37004,8 @@
       "url": "https://doi.org/10.1145/2503541.2503547",
       "relevance": "core",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 16,
       "dimensions": {
         "Games": [
@@ -35726,6 +37054,8 @@
       "url": "https://openalex.org/W198532933",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -35774,6 +37104,8 @@
       "url": "https://doi.org/10.21243/mi-02-13-21",
       "relevance": "core",
       "doc_type": "book-review",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -35825,6 +37157,8 @@
       "url": "https://openalex.org/W201403898",
       "relevance": "core",
       "doc_type": "book-review",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -35874,6 +37208,8 @@
       "url": "https://doi.org/10.4324/9780203097236",
       "relevance": "case_study",
       "doc_type": "book",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 68,
       "dimensions": {
         "Games": [
@@ -35926,6 +37262,8 @@
       "url": "https://riunet.upv.es/handle/10251/34448",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -35974,6 +37312,8 @@
       "url": "https://openalex.org/W630010871",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -36024,6 +37364,8 @@
       "url": "https://doi.org/10.25365/thesis.24859",
       "relevance": "core",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -36072,6 +37414,8 @@
       "url": "https://doi.org/10.4324/9780203097236-29",
       "relevance": "case_study",
       "doc_type": "book-chapter",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -36122,6 +37466,8 @@
       "url": "https://openalex.org/W1567688640",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -36170,6 +37516,8 @@
       "url": "https://openalex.org/W793182026",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -36225,6 +37573,8 @@
       "url": "https://openalex.org/W1657350457",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -36277,6 +37627,8 @@
       "url": "https://doi.org/10.7202/1117050ar",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 3,
       "dimensions": {
         "Games": [
@@ -36325,6 +37677,8 @@
       "url": "https://openalex.org/W748178835",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 4,
       "dimensions": {
         "Games": [
@@ -36373,6 +37727,8 @@
       "url": "https://doi.org/10.1515/transcript.9783839421048",
       "relevance": "case_study",
       "doc_type": "book",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 19,
       "dimensions": {
         "Games": [
@@ -36436,6 +37792,8 @@
       "url": "https://openalex.org/W2302491805",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 0,
       "dimensions": {
         "Games": [
@@ -36488,6 +37846,8 @@
       "url": "https://openalex.org/W2997679162",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 3,
       "dimensions": {
         "Games": [
@@ -36545,6 +37905,8 @@
       "url": "https://openalex.org/W2993858309",
       "relevance": "case_study",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 7,
       "dimensions": {
         "Games": [
@@ -36595,6 +37957,8 @@
       "url": "https://openalex.org/W1494321100",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 5,
       "dimensions": {
         "Games": [
@@ -36644,6 +38008,8 @@
       "url": "https://openalex.org/W2955650314",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 2,
       "dimensions": {
         "Games": [
@@ -36696,6 +38062,8 @@
       "url": "https://doi.org/10.1145/1900264.1900265",
       "relevance": "core",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 6,
       "dimensions": {
         "Games": [
@@ -36744,6 +38112,8 @@
       "url": "https://openalex.org/W2595644383",
       "relevance": "case_study",
       "doc_type": "thesis",
+      "thesis_type": "",
+      "thesis_level": "unknown",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -36796,6 +38166,8 @@
       "url": "https://doi.org/10.1386/jgvw.2.3.281_4",
       "relevance": "core",
       "doc_type": "book-review",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -36852,6 +38224,8 @@
       "url": "https://doi.org/10.1145/1920778.1920804",
       "relevance": "case_study",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 35,
       "dimensions": {
         "Games": [
@@ -36902,6 +38276,8 @@
       "url": "https://doi.org/10.1145/1665208.1665212",
       "relevance": "core",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 1,
       "dimensions": {
         "Games": [
@@ -36950,6 +38326,8 @@
       "url": "https://openalex.org/W603962114",
       "relevance": "core",
       "doc_type": "book",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 10,
       "dimensions": {
         "Games": [
@@ -36998,6 +38376,8 @@
       "url": "https://openalex.org/W2182030010",
       "relevance": "case_study",
       "doc_type": "conference-paper",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 3,
       "dimensions": {
         "Games": [
@@ -37059,6 +38439,8 @@
       "url": "https://openalex.org/W1594919516",
       "relevance": "core",
       "doc_type": "research-article",
+      "thesis_type": "",
+      "thesis_level": "",
       "citations": 36,
       "dimensions": {
         "Games": [
